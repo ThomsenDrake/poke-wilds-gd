@@ -16,6 +16,7 @@ const WorldGenDungeons := preload("res://scripts/domain/world_gen_dungeons.gd")
 # Re-exposed domain statics (the app reaches these here, never via a direct domain preload).
 const Landmarks := preload("res://scripts/domain/landmarks.gd")
 const LegendaryPlacement := preload("res://scripts/domain/legendary_placement.gd")
+const HarvestResolver := preload("res://scripts/runtime/harvest_resolver.gd")
 
 
 static func run_audit(seeds: Array, species: Dictionary, biome_encounters) -> Dictionary:
@@ -30,7 +31,7 @@ static func run_audit(seeds: Array, species: Dictionary, biome_encounters) -> Di
 		var gen = WorldGenerator.new()
 		gen.setup(seed_int)
 		var per_seed := [["cohesion", WorldGenCohesion.audit(gen, seed_int, WorldGenAudit.SCAN_RADIUS)],
-			["dungeons", WorldGenDungeons.audit(gen, seed_int, species, Callable(biome_encounters, "is_battle_viable"))]] # chain frozen at origin (seamless plane)
+			["dungeons", WorldGenDungeons.audit(gen, seed_int, species, Callable(biome_encounters, "is_battle_viable"), Callable(HarvestResolver, "action_for_tile"))]] # chain frozen at origin (seamless plane)
 		for entry in per_seed:
 			var goal := str(entry[0])
 			var result: Dictionary = entry[1]
@@ -83,22 +84,31 @@ static func _worst(cur: Variant, new: Variant) -> Variant:
 
 
 # De-duplicate a per-seed advisory by kind: `seeds` lists every seed the finding OCCURRED on;
-# numeric values fold to the WORST (max); dict/array values keep the FIRST seed's value and
-# `value_seed` names which seed the shown value is from (representative — the per-seed detail
-# rides the JSON artifact), so a dict-valued finding never masquerades as an all-seed aggregate.
+# numeric values fold to the WORST (max); arrays with `merge == "union"` concatenate unique
+# entries across every affected seed; other dict/array values keep the FIRST seed's value and
+# `value_seed` names which seed the shown value is from (representative), so a single-seed
+# dict never masquerades as an all-seed aggregate.
 static func _merge_advisory(agg: Dictionary, advisories: Array, seed_value: int) -> void:
 	for item in advisories:
 		var kind := str(item.get("kind", "finding"))
+		var union_arrays := str(item.get("merge", "")) == "union"
 		if not agg.has(kind):
 			var entry: Dictionary = item.duplicate(true)
+			entry.erase("merge")
 			entry["seeds"] = [seed_value]
-			entry["value_seed"] = seed_value
+			if not union_arrays:
+				entry["value_seed"] = seed_value
 			agg[kind] = entry
 			continue
 		var existing: Dictionary = agg[kind]
 		(existing["seeds"] as Array).append(seed_value)
 		var cur: Variant = existing.get("value", null)
 		var new: Variant = item.get("value", null)
-		if (cur is int or cur is float) and (new is int or new is float) and float(new) > float(cur):
+		if union_arrays and cur is Array and new is Array:
+			var merged: Array = cur as Array
+			for v in new:
+				if not merged.has(v):
+					merged.append(v)
+		elif (cur is int or cur is float) and (new is int or new is float) and float(new) > float(cur):
 			existing["value"] = maxi(int(cur), int(new)) if (cur is int and new is int) else maxf(float(cur), float(new))
 			existing["value_seed"] = seed_value
