@@ -9,6 +9,7 @@ export interface Env {
   };
   ENVIRONMENT: string;
   GITHUB_REPOSITORY: string;
+  PRIVATE_FEEDBACK_REPOSITORY?: string;
   GITHUB_APP_ID: string;
   GITHUB_INSTALLATION_ID: string;
   GITHUB_PRIVATE_KEY: string;

@@ -5,8 +5,20 @@ import { MAX_COMPRESSED_BYTES, MAX_METADATA_BYTES, sha256Hex } from "../src/secu
 import type { Env } from "../src/types";
 
 const findOrCreateIssue = vi.hoisted(() => vi.fn());
+const storeGitHubBundle = vi.hoisted(() => vi.fn());
+const deleteGitHubBundles = vi.hoisted(() => vi.fn());
 vi.mock("../src/github", () => ({ findOrCreateIssue }));
+vi.mock("../src/github_bundles", async (importOriginal) => ({
+  ...await importOriginal<typeof import("../src/github_bundles")>(), storeGitHubBundle, deleteGitHubBundles,
+}));
+const githubKey = "github:owner/private-feedback:feedback-test-public-2026-08-18:01234567-89ab-cdef-0123-456789abcdef";
+const bundleLink = { repo: "owner/private-feedback", id: 421, url: "https://github.com/owner/private-feedback/releases/download/test/bundle.zip" };
 let currentBundleHash = "";
+
+beforeEach(() => {
+  storeGitHubBundle.mockReset().mockResolvedValue(bundleLink);
+  deleteGitHubBundles.mockReset().mockResolvedValue(undefined);
+});
 
 function env(rateAllowed: boolean): Env {
   return {
@@ -19,6 +31,7 @@ function env(rateAllowed: boolean): Env {
     REPORT_RATE_LIMITER: { limit: async () => ({ success: rateAllowed }) } as RateLimit,
     WORKER_VERSION: { id: "version-test", tag: "commit-test", timestamp: "2026-08-18T00:00:00Z" },
     ENVIRONMENT: "test", GITHUB_REPOSITORY: "owner/repo", GITHUB_APP_ID: "", GITHUB_INSTALLATION_ID: "",
+    PRIVATE_FEEDBACK_REPOSITORY: "owner/private-feedback",
     GITHUB_PRIVATE_KEY: "", ADMIN_TOKEN: "",
   };
 }
@@ -234,6 +247,22 @@ describe("feedback report route boundaries", () => {
     expect(get).not.toHaveBeenCalled();
   });
 
+  it("does not serve a GitHub bundle via the legacy admin endpoint", async () => {
+    const scoped = env(true);
+    const get = vi.fn();
+    scoped.ADMIN_TOKEN = "a".repeat(32);
+    scoped.REPORTS = { get } as unknown as R2Bucket;
+    scoped.DB = { prepare: () => ({ bind: () => ({
+      first: async () => ({ status: "completed", bundle_key: githubKey, bundle_sha256: "hash" }),
+    }) }) } as unknown as D1Database;
+    const response = await worker.fetch(new Request(
+      "https://relay.test/v1/admin/reports/01234567-89ab-cdef-0123-456789abcdef/bundle",
+      { headers: { Authorization: `Bearer ${"a".repeat(32)}` } },
+    ), scoped);
+    expect(response.status).toBe(404);
+    expect(get).not.toHaveBeenCalled();
+  });
+
   it("keeps a fresh issuing report in progress without touching R2 or issue creation", async () => {
     const { metadata, bundle } = await uploadPayload();
     const scoped = env(true);
@@ -262,19 +291,39 @@ describe("feedback report route boundaries", () => {
     expect(response.status).toBe(429);
     expect(await response.json()).toMatchObject({ error: "daily_limit" });
     expect(harness.put).not.toHaveBeenCalled();
+    expect(storeGitHubBundle).not.toHaveBeenCalled();
     expect(findOrCreateIssue).not.toHaveBeenCalled();
   });
 
-  it("leaves an admitted report received when R2 fails and does not create an issue", async () => {
+  it("leaves a legacy report received when R2 fails and does not create an issue", async () => {
     const put = vi.fn().mockRejectedValue(new Error("r2 unavailable"));
-    const harness = routeHarness({ put });
+    const harness = routeHarness({ put, existing: reportRow("received") });
     const response = await submit(harness.env);
     expect(response.status).toBe(500);
     expect(await response.json()).toEqual({ ok: false, error: "internal_error" });
-		expect(harness.queries.some((query) => query.startsWith("INSERT OR IGNORE"))).toBe(true);
+		expect(harness.queries.some((query) => query.startsWith("INSERT OR IGNORE"))).toBe(false);
 		expect(harness.queries.some((query) => query.startsWith("UPDATE reports SET status='stored'"))).toBe(false);
     expect(put).toHaveBeenCalledOnce();
     expect(findOrCreateIssue).not.toHaveBeenCalled();
+  });
+
+  it("does not open an issue or fall back to R2 if private GitHub storage fails", async () => {
+    const harness = routeHarness();
+    storeGitHubBundle.mockRejectedValueOnce(new Error("GitHub unavailable"));
+    const response = await submit(harness.env);
+    expect(response.status).toBe(500);
+    expect(harness.queries.some((query) => query.includes("SET status='received'"))).toBe(true);
+    expect(harness.put).not.toHaveBeenCalled();
+    expect(findOrCreateIssue).not.toHaveBeenCalled();
+  });
+
+  it("reuses the original GitHub key on retry across a date or config change", async () => {
+    const harness = routeHarness({ existing: { ...reportRow("stored"), bundle_key: githubKey } });
+    harness.env.PRIVATE_FEEDBACK_REPOSITORY = "owner/new-feedback";
+    findOrCreateIssue.mockResolvedValueOnce({ number: 103, html_url: "https://github.com/o/r/issues/103" });
+    expect((await submit(harness.env)).status).toBe(201);
+    expect(storeGitHubBundle).toHaveBeenCalledWith(harness.env, githubKey, expect.any(Uint8Array), currentBundleHash);
+    expect(harness.put).not.toHaveBeenCalled();
   });
 
   it("retries received and stored reports without quota admission and completes each once", async () => {
@@ -337,13 +386,15 @@ describe("anonymous alpha reports", () => {
     expect(response.status).toBe(201);
     expect(await response.json()).toMatchObject({ ok: true, issue_number: 101 });
     expect(harness.queries.some((query) => query.includes("FROM invites"))).toBe(false);
-    expect(harness.put).toHaveBeenCalledWith(
-      `reports/${channel}/01234567-89ab-cdef-0123-456789abcdef/bundle.zip`,
-      expect.any(Uint8Array), expect.anything(),
+    expect(harness.put).not.toHaveBeenCalled();
+    expect(storeGitHubBundle).toHaveBeenCalledWith(
+      harness.env, expect.stringMatching(`^github:owner/private-feedback:feedback-test-${channel}-`),
+      expect.any(Uint8Array), currentBundleHash,
     );
     expect(findOrCreateIssue).toHaveBeenCalledWith(harness.env,
       expect.objectContaining({ tester_id: "PUBLIC-ALPHA", build: expect.objectContaining({ channel }) }),
-      expect.any(String));
+      expect.any(String), bundleLink);
+    expect(storeGitHubBundle.mock.invocationCallOrder[0]).toBeLessThan(findOrCreateIssue.mock.invocationCallOrder[0]);
     expect(JSON.stringify(harness.bindings)).not.toContain(address);
   });
 
@@ -356,7 +407,8 @@ describe("anonymous alpha reports", () => {
     expect(first.status).toBe(201);
     expect(second.status).toBe(200);
     expect(await second.json()).toMatchObject({ ok: true, issue_number: 102 });
-    expect(harness.put).toHaveBeenCalledOnce();
+    expect(harness.put).not.toHaveBeenCalled();
+    expect(storeGitHubBundle).toHaveBeenCalledOnce();
     expect(findOrCreateIssue).toHaveBeenCalledOnce();
     expect(harness.queries.filter((query) => query.startsWith("INSERT OR IGNORE"))).toHaveLength(1);
   });
@@ -496,6 +548,18 @@ describe("expired report cleanup", () => {
     await expect(cleanupExpiredReports(harness.env)).rejects.toThrow("storage delete failed");
     expect(harness.claimed).toEqual([cleanupIds(1, 0)]);
     expect(harness.updated).toEqual([]);
+  });
+
+  it("deletes GitHub assets and legacy objects before finalizing a mixed expiry page", async () => {
+    const rows = [...cleanupRows(1, 0), { report_id: "github-report", bundle_key: githubKey }];
+    const harness = cleanupHarness([rows, rows]);
+    deleteGitHubBundles.mockRejectedValueOnce(new Error("GitHub unavailable"));
+    await expect(cleanupExpiredReports(harness.env)).rejects.toThrow("GitHub unavailable");
+    expect(harness.updated).toEqual([]);
+    await expect(cleanupExpiredReports(harness.env)).resolves.toEqual({ batches: 1, processed: 2, limited: false });
+    expect(deleteGitHubBundles).toHaveBeenLastCalledWith(harness.env, [githubKey]);
+    expect(harness.deleted).toHaveBeenLastCalledWith([rows[0].bundle_key]);
+    expect(harness.updated).toEqual([["report-0", "github-report"]]);
   });
 
   it("does not touch R2 when the cleanup claim fails", async () => {

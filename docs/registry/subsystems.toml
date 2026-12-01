@@ -2052,7 +2052,7 @@ quality_bucket = "feedback"
 # Packaged-player diagnostics: real F input captures before the pause-modal,
 # current-launch trace slicing prevents historical-log leakage, full save/UI/
 # screenshot state is checksummed into a private bundle, and a revocable
-# optional legacy token reaches the R2/D1/GitHub-App relay without shipping any
+# optional legacy token reaches the D1/GitHub-App relay without shipping any
 # GitHub credential. feedback_flow drives the seven player-facing contexts, pins
 # their distinct capture labels, and parses the private ZIP through an injected
 # transport to verify the 100-action history cap and live combatant/turn diagnostics;
@@ -2077,7 +2077,8 @@ quality_bucket = "feedback"
 # multi-page expiry cleanup, normalized ISO timestamp comparisons, code-point-safe
 # public truncation, Markdown/HTML-safe issue composition, atomic expiring/uploading
 # ownership, terminal expired-row retries,
-# cleanup failure recovery, stale-read rejection, and admin denial during cleanup;
+# private release upload/digest reuse, GitHub and legacy R2 expiry, cleanup failure
+# recovery, stale-read rejection, and legacy admin denial during cleanup;
 # both dry-runs gate the relay. The path-filtered GitHub Actions deployment then
 # applies D1 migrations, deploys and health-checks staging, and only after that
 # succeeds repeats the migration/deploy/health sequence for production.
