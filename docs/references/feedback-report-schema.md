@@ -27,6 +27,24 @@ Anonymous alpha reports use `tester_id: "PUBLIC-ALPHA"` with channel `public` or
 endpoint belong only to embedded configuration and the local private route. The
 schema version, exact ZIP allowlist, and manifest agreement checks remain v1.
 
+New captures include two additive `game` fields. Older v1 bundles may omit them:
+
+- `recent_actions`: up to 100 entries, oldest first, each with exactly
+  `action`, `t_ms` (nondecreasing monotonic milliseconds since engine start), and
+  `tile` (integer `[x, y]` sampled before dispatch). Action names are
+  `move_up`, `move_down`, `move_left`, `move_right`, `action_a`, `action_b`,
+  `run`, `start`, and `build_toggle`. A shared binding can match multiple
+  actions; these are mapped presses, not a record of what the game executed.
+  Raw keycodes, text, releases, echoes, and feedback-dialog input are excluded.
+- `battle`: `null` when `battle_active` is false; otherwise an object with
+  `type` (`wild`, `legendary`, or `shadow`), `turn` (starts at zero and
+  advances for each move round or item counterattack), and `player` and
+  `enemy` objects with `species_id`, `level`, `hp`, `max_hp`, `status`, and
+  `moves` (up to four `{move_id, pp, max_pp}` entries). Identifiers are bounded
+  catalog IDs, and status is the current battle status code or an empty string.
+
+Both fields are private diagnostics, not public GitHub issue fields.
+
 `POST /v1/reports` metadata repeats the private manifest identity/capture fields, including
 `capture.screen` and `capture.screenshot_available`, and adds
 `bundle_sha256`/`bundle_bytes`. The relay requires schema, report UUID, message,

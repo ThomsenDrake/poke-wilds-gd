@@ -36,6 +36,28 @@ export interface RuntimeMetadata {
 
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
+export interface FeedbackAction {
+  action: string;
+  t_ms: number;
+  tile: [number, number];
+}
+
+export interface FeedbackCombatant {
+  species_id: string;
+  level: number;
+  hp: number;
+  max_hp: number;
+  status: string;
+  moves: { move_id: string; pp: number; max_pp: number }[];
+}
+
+export interface FeedbackBattle {
+  type: string;
+  turn: number;
+  player: FeedbackCombatant;
+  enemy: FeedbackCombatant;
+}
+
 export interface GameMetadata {
   current_screen: string;
   world_seed: number;
@@ -46,6 +68,8 @@ export interface GameMetadata {
   party: JsonValue[];
   bag: { [key: string]: JsonValue };
   battle_active: boolean;
+  recent_actions?: FeedbackAction[];
+  battle?: FeedbackBattle | null;
 }
 
 export interface CaptureMetadata {

@@ -10,6 +10,9 @@ const REQUIRED = new Set([
   "README.txt", "engine.log", "report.json", "save.json", "trace.jsonl", "ui-tree.json",
 ]);
 const OPTIONAL = new Set(["screenshot.png"]);
+const PLAYER_ACTIONS = new Set([
+  "move_up", "move_down", "move_left", "move_right", "action_a", "action_b", "run", "start", "build_toggle",
+]);
 const REPORT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const EOCD_SIGNATURE = 0x06054b50;
@@ -149,7 +152,40 @@ function isGame(value: unknown): value is GameMetadata {
     value.current_screen.length <= 128 && Number.isInteger(value.world_seed) && isIntegerPair(value.player_tile) &&
     typeof value.active_area === "string" && typeof value.time_of_day_minutes === "number" &&
     Number.isFinite(value.time_of_day_minutes) && Number.isInteger(value.total_steps) && Array.isArray(value.party) &&
-    isObject(value.bag) && isJsonValue(value.party) && isJsonValue(value.bag) && typeof value.battle_active === "boolean";
+    isObject(value.bag) && isJsonValue(value.party) && isJsonValue(value.bag) && typeof value.battle_active === "boolean" &&
+    (!Object.hasOwn(value, "recent_actions") || isActionHistory(value.recent_actions)) &&
+    (!Object.hasOwn(value, "battle") || (value.battle_active ? isBattle(value.battle) : value.battle === null));
+}
+
+function isActionHistory(value: unknown): boolean {
+  return Array.isArray(value) && value.length <= 100 && value.every((entry, i) =>
+    isObject(entry) && Object.keys(entry).length === 3 &&
+    typeof entry.action === "string" && PLAYER_ACTIONS.has(entry.action) &&
+    isNonnegativeInteger(entry.t_ms) && (i === 0 || entry.t_ms >= value[i - 1].t_ms) && isIntegerPair(entry.tile));
+}
+
+function isBattle(value: unknown): boolean {
+  return isObject(value) && Object.keys(value).length === 4 &&
+    (value.type === "wild" || value.type === "legendary" || value.type === "shadow") &&
+    isNonnegativeInteger(value.turn) && isCombatant(value.player) && isCombatant(value.enemy);
+}
+
+function isCombatant(value: unknown): boolean {
+  return isObject(value) && Object.keys(value).length === 6 && isDiagnosticId(value.species_id) &&
+    isNonnegativeInteger(value.level) && value.level > 0 && isNonnegativeInteger(value.hp) &&
+    isNonnegativeInteger(value.max_hp) && value.hp <= value.max_hp &&
+    typeof value.status === "string" && value.status.length <= 16 &&
+    Array.isArray(value.moves) && value.moves.length <= 4 && value.moves.every((move) =>
+      isObject(move) && Object.keys(move).length === 3 && isDiagnosticId(move.move_id) &&
+      isNonnegativeInteger(move.pp) && isNonnegativeInteger(move.max_pp) && move.pp <= move.max_pp);
+}
+
+function isDiagnosticId(value: unknown): boolean {
+  return typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(value);
+}
+
+function isNonnegativeInteger(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 }
 
 function isCapture(value: unknown, game: unknown): value is CaptureMetadata {

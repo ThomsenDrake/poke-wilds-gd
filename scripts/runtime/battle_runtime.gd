@@ -19,10 +19,10 @@ var _anims = AttackAnims.new()
 var _rng = RandomNumberGenerator.new()
 
 var _active = false
+var _turn := 0
 var _player_party_index = -1
 var _player_mon: Dictionary = {}
 var _enemy_mon: Dictionary = {}
-
 
 func _init() -> void:
 	_rng.randomize()
@@ -55,8 +55,10 @@ func start_wild_battle(wild_mon: Dictionary) -> Dictionary:
 	if int(_enemy_mon.get("attack_stages", 0)) > 0: # Phase 6 provoked-mon buff (:284); entry-stamped by overworld_mons_runtime, never rolled
 		_enemy_mon["stages"] = {"atk": clampi(int(_enemy_mon.get("attack_stages", 0)), 0, 6)} # ensure_stages fills the rest
 	_active = true
+	_turn = 0
 	return _response("A wild %s appeared!" % str(_enemy_mon.get("name", "Pokemon")), "action")
 
+func feedback_turn() -> int: return _turn if _active else -1
 
 func get_snapshot() -> Dictionary:
 	return {"player_mon": _player_mon.duplicate(true), "enemy_mon": _enemy_mon.duplicate(true),
@@ -142,6 +144,7 @@ func run_from_battle() -> Dictionary:
 
 # One round in priority/speed order (player wins ties), then end-of-turn ticks.
 func _resolve_round(player_move_index: int, lines: Array, turns: Array) -> Dictionary:
+	_turn += 1
 	var enemy_index = _rules.choose_enemy_move_index(_enemy_mon, _rng)
 	var enemy_move: Dictionary = (_enemy_mon.get("moves", []) as Array)[enemy_index] if enemy_index >= 0 else {}
 	var player_move: Dictionary = (_player_mon.get("moves", []) as Array)[player_move_index]
@@ -160,6 +163,7 @@ func _resolve_round(player_move_index: int, lines: Array, turns: Array) -> Dicti
 			return finished
 	return _apply_end_of_turn(lines)
 func _enemy_counterattack(lines: Array, turns: Array) -> Dictionary:
+	_turn += 1
 	_act("enemy", _rules.choose_enemy_move_index(_enemy_mon, _rng), lines, turns)
 	var finished = _check_knockout(lines)
 	if not finished.is_empty():
@@ -216,7 +220,6 @@ func _apply_end_of_turn(lines: Array) -> Dictionary:
 				return _handle_victory("victory", lines)
 			return _handle_player_faint(lines)
 	return {}
-
 
 # Attaches the round's per-action turns so the battle view can animate them
 # before showing the resulting snapshot/message. Additive response key.

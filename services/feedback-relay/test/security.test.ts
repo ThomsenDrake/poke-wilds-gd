@@ -48,6 +48,27 @@ describe("feedback relay contracts", () => {
     expect((await inspectBundle(await bundle(), meta)).report_id).toBe(reportId);
   });
 
+  it("accepts additive v1 diagnostics and checks manifest agreement", async () => {
+    const input = metadata();
+    const player = { species_id: "MACHOP", level: 12, hp: 24, max_hp: 30, status: "PAR",
+      moves: [{ move_id: "KARATE_CHOP", pp: 22, max_pp: 25 }] };
+    input.game = { ...input.game, battle_active: true,
+      recent_actions: [{ action: "action_a", t_ms: 1200, tile: [17, 28] }],
+      battle: { type: "shadow", turn: 2, player, enemy: { ...player, species_id: "GEODUDE" } } };
+    const meta = validateMetadata(input);
+    expect((await inspectBundle(await bundle(input), meta)).game).toEqual(input.game);
+    expect(issueBody(meta)).not.toContain("GEODUDE");
+    await expect(inspectBundle(await bundle(input, undefined, { game: { ...input.game, recent_actions: [] } }),
+      meta)).rejects.toThrow("manifest_mismatch");
+    for (const game of [
+      { ...input.game, recent_actions: [{ action: "typed text", t_ms: 1, tile: [0, 0] }] },
+      { ...input.game, recent_actions: Array(101).fill(input.game.recent_actions?.[0]) },
+      { ...input.game, battle_active: false },
+      { ...input.game, battle: { ...input.game.battle, enemy: { ...player, hp: 31 } } },
+    ]) expect(() => validateMetadata({ ...input, game })).toThrow("invalid_runtime_or_game");
+    expect(validateMetadata({ ...input, game: { ...input.game, battle_active: false, battle: null } }).game.battle).toBeNull();
+  });
+
   it("rejects traversal, missing entries, and manifest mismatches", async () => {
     const meta = validateMetadata(metadata());
     await expect(inspectBundle(zipSync({ "../report.json": strToU8("{}") }), meta)).rejects.toThrow();

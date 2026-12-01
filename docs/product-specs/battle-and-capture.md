@@ -13,6 +13,9 @@ Source review (2026-09-07): the listed battle sources are unchanged since the pr
 - Battle presentation uses a native-resolution Crystal-style battle surface that scales to the largest INTEGER factor that fits, centered — fractional scales alias the pixel font.
 - Move turns play their source animation sets (per-frame layer scripts, sprite translations, and per-move sound) when one exists for the move — 157 of 299 catalog moves — with a synthesized lunge/flash fallback for the rest; each played animation emits an `attack_animation_played` trace.
 - The player may select one of up to four moves, use a Poke Ball, use a Potion, or run.
+- The private feedback snapshot reports a zero-based turn counter for live battles.
+  It starts at zero and advances for a resolved move round or an item use that
+  triggers an enemy counterattack. Rejected commands do not advance it.
 - The action box uses the baked `battle_screen2.png` command text for `FIGHT`, disabled `PKMN`, `ITEM`, and `RUN`.
 - Battle menu selection supports both directional input plus `Z`/`X` and direct mouse clicks.
 - HUD name plates show the full species display name when it fits at the battle font, falling back to the base-species first token for long alternate-form names; the `:L` level marker is redrawn dynamically after the measured name width, and a visible status tag reserves its width so level and status never collide.

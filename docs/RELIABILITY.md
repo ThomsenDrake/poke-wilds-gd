@@ -291,6 +291,10 @@ permanent-upload `blocked` bundles, so the player is never told a missing bundle
 The bundle writer treats entry-write, entry-close, and final-close errors as build
 failures, and the journey seeds a malformed isolated install-ID file and proves it is
 atomically replaced with the relay's exact 32-lowercase-hex identity format.
+The diagnostics probe wraps the 100-action ring, drives mapped and unmapped
+input before `F`, and checks the live battle turn and both combatants against
+the ZIP and upload metadata. The relay and offline validators cover additive v1
+fields without making older reports invalid.
 Its reduction loop enforces both the 16 MiB compressed and 24 MiB uncompressed relay
 limits before outbox commit; the Python contract test pins both conditions. Worker tests
 also pin code-point-safe body/title truncation after message validation.
