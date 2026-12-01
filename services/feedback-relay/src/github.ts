@@ -108,7 +108,7 @@ function base64Url(bytes: Uint8Array): string {
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
-export function githubFetch(env: Env, path: string, token: string, init: RequestInit = {}, upload = false): Promise<Response> {
+export async function githubFetch(env: Env, path: string, token: string, init: RequestInit = {}, upload = false): Promise<Response> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/vnd.github+json");
   headers.set("Authorization", `Bearer ${token}`);
@@ -116,5 +116,7 @@ export function githubFetch(env: Env, path: string, token: string, init: Request
   headers.set("User-Agent", "poke-wilds-feedback-relay");
   if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
   const base = env.GITHUB_API_BASE ?? (upload ? "https://uploads.github.com" : "https://api.github.com");
-  return fetch(`${base}${path}`, { ...init, headers, redirect: "error" });
+  const response = await fetch(`${base}${path}`, { ...init, headers, redirect: "manual" });
+  if (response.status >= 300 && response.status < 400) throw upstreamUnavailable();
+  return response;
 }

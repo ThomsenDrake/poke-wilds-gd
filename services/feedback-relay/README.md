@@ -3,6 +3,8 @@
 Cloudflare Worker that accepts anonymous alpha and legacy invited reports, stores
 the validated ZIP as a private GitHub release asset, and opens one public issue
 through a repository-scoped GitHub App. The game never receives GitHub credentials.
+GitHub requests refuse redirects with HTTP 502; the relay never forwards tokens
+or bundle bytes to redirect targets.
 
 Production and staging are already provisioned. Their successful end-to-end
 canaries created issues #32 and #33, which were closed after verification.
