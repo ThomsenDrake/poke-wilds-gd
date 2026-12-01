@@ -17,5 +17,8 @@
     "typescript": "7.0.2",
     "vitest": "4.1.10",
     "wrangler": "4.122.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }
