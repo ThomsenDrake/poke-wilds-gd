@@ -2013,7 +2013,9 @@ status = "active"
 layer = "app"
 code_paths = [
   "scripts/app/feedback_controller.gd",
+  "scripts/app/feedback_action_history.gd",
   "scripts/app/feedback_flow_scenario.gd",
+  "scripts/app/feedback_flow_diagnostic_checks.gd",
   "scripts/app/feedback_flow_resilience_checks.gd",
   "scripts/app/feedback_flow_stamp_checks.gd",
   "scripts/app/feedback_flow_legacy_checks.gd",
@@ -2050,7 +2052,8 @@ quality_bucket = "feedback"
 # screenshot state is checksummed into a private bundle, and a revocable
 # optional legacy token reaches the R2/D1/GitHub-App relay without shipping any
 # GitHub credential. feedback_flow drives the seven player-facing contexts, pins
-# their distinct capture labels, and parses the ZIP through an injected transport;
+# their distinct capture labels, and parses the private ZIP through an injected
+# transport to verify the 100-action history cap and live combatant/turn diagnostics;
 # its overlay/menu case pins aggregation of every visible UI sibling. display_matrix
 # opens the responsive dialog at all six sizes. Desktop preset tests pin self-contained Linux/Windows
 # executables, untracked-resource cleanliness, shared package/fetch HTTPS endpoint plus

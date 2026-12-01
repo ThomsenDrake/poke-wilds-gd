@@ -20,6 +20,10 @@ REQUIRED = {
     "README.txt", "engine.log", "report.json", "save.json", "trace.jsonl", "ui-tree.json"
 }
 OPTIONAL = {"screenshot.png"}
+PLAYER_ACTIONS = {
+    "move_up", "move_down", "move_left", "move_right", "action_a", "action_b", "run", "start", "build_toggle",
+}
+DIAGNOSTIC_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 MAX_UNCOMPRESSED = 24 * 1024 * 1024
 MAX_COMPRESSED = 16 * 1024 * 1024
 REPORT_ID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -122,6 +126,48 @@ def _validate_game(value: object) -> None:
             type(value.get("total_steps")) is not int or not isinstance(value.get("party"), list) or \
             not isinstance(value.get("bag"), dict) or type(value.get("battle_active")) is not bool:
         raise ValueError("invalid game")
+    if "recent_actions" in value and not _is_action_history(value["recent_actions"]):
+        raise ValueError("invalid recent actions")
+    if "battle" in value:
+        battle = value["battle"]
+        if not (_is_battle(battle) if value["battle_active"] else battle is None):
+            raise ValueError("invalid battle snapshot")
+
+
+def _is_action_history(value: object) -> bool:
+    if not isinstance(value, list) or len(value) > 100:
+        return False
+    previous = 0
+    for entry in value:
+        if (not isinstance(entry, dict) or entry.keys() != {"action", "t_ms", "tile"} or
+                not isinstance(entry["action"], str) or entry["action"] not in PLAYER_ACTIONS or
+                not _is_nonnegative_integer(entry["t_ms"]) or entry["t_ms"] < previous or
+                not _is_integer_pair(entry["tile"])):
+            return False
+        previous = entry["t_ms"]
+    return True
+
+
+def _is_battle(value: object) -> bool:
+    return isinstance(value, dict) and value.keys() == {"type", "turn", "player", "enemy"} and \
+        value["type"] in ("wild", "legendary", "shadow") and _is_nonnegative_integer(value["turn"]) and \
+        _is_combatant(value["player"]) and _is_combatant(value["enemy"])
+
+
+def _is_combatant(value: object) -> bool:
+    return isinstance(value, dict) and value.keys() == {"species_id", "level", "hp", "max_hp", "status", "moves"} and \
+        _matches(DIAGNOSTIC_ID, value["species_id"]) and _is_nonnegative_integer(value["level"]) and value["level"] > 0 and \
+        _is_nonnegative_integer(value["hp"]) and _is_nonnegative_integer(value["max_hp"]) and value["hp"] <= value["max_hp"] and \
+        isinstance(value["status"], str) and len(value["status"].encode("utf-16-le", "surrogatepass")) <= 32 and \
+        isinstance(value["moves"], list) and len(value["moves"]) <= 4 and all(
+            isinstance(move, dict) and move.keys() == {"move_id", "pp", "max_pp"} and _matches(DIAGNOSTIC_ID, move["move_id"]) and
+            _is_nonnegative_integer(move["pp"]) and _is_nonnegative_integer(move["max_pp"]) and move["pp"] <= move["max_pp"]
+            for move in value["moves"]
+        )
+
+
+def _is_nonnegative_integer(value: object) -> bool:
+    return type(value) is int and 0 <= value <= 2**53 - 1
 
 
 def _validate_capture(value: object, game: object, names: set[str]) -> None:

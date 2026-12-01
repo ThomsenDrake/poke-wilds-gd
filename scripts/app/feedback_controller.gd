@@ -6,6 +6,7 @@ const UiTreeDumpWriter := preload("res://scripts/app/ui_tree_dump_writer.gd")
 const Redactor := preload("res://scripts/core/feedback_redactor.gd")
 const FeedbackBundle := preload("res://scripts/runtime/feedback_bundle.gd")
 const FeedbackSnapshot := preload("res://scripts/runtime/feedback_snapshot.gd")
+const FeedbackActionHistory := preload("res://scripts/app/feedback_action_history.gd")
 
 @export var dialog_path: NodePath
 
@@ -13,6 +14,9 @@ var _dialog: Control
 var _reporter: Node
 var _capture: Dictionary = {}
 var _previous_paused := false
+
+
+var _action_history := FeedbackActionHistory.new()
 
 
 func _ready() -> void:
@@ -25,10 +29,14 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _dialog.visible or not event.is_action_pressed("feedback_report"):
+	if _dialog.visible:
 		return
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit:
+		return
+	if not event.is_action_pressed("feedback_report"):
+		if not get_tree().paused and event.is_pressed() and not event.is_echo():
+			_action_history.record(event, get_node("/root/GameRuntime").session.player_tile)
 		return
 	if _feedback_disabled():
 		return
@@ -52,7 +60,7 @@ func _begin_capture() -> void:
 		var image := texture.get_image() if texture != null else null
 		if image != null and not image.is_empty():
 			screenshot = image.save_png_to_buffer()
-	var snapshot := FeedbackSnapshot.capture(runtime, screen)
+	var snapshot := FeedbackSnapshot.capture(runtime, screen, _action_history.snapshot())
 	var ui_tree := _capture_ui_tree(screen)
 	runtime.emit_trace("feedback_capture_requested", "FeedbackController", {
 		"report_id": report_id, "screen": screen, "screenshot_available": not screenshot.is_empty()})

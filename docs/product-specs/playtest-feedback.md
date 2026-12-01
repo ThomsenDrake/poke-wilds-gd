@@ -16,13 +16,21 @@ bare editor/export stamp remains silent; a partially configured invited stamp op
 but returns `feedback_not_configured` before writing an outbox entry. If a `LineEdit` or `TextEdit` already owns keyboard
 focus, `F` remains text and does not open the report. The report captures the
 screen, screenshot, UI tree, in-memory save, runtime/game summaries, current-session
-trace, and sanitized engine-log tail before the modal becomes visible, then presents one
+trace, sanitized engine-log tail, recent action names, and live battle state before the
+modal becomes visible, then presents one
 1–1000 character field. Enter sends, Shift+Enter inserts a newline, and Escape
 cancels. X is ordinary text, including while the field owns focus. Submission ignores
 further send/cancel/reopen input. Results stay visible until Enter or Escape dismisses
 them, and that acknowledgement must not leak into gameplay input. The dialog says
 that the message is public while the screenshot, save, and diagnostics stay
 private, using the exact disclosure text shown in the dialog.
+
+The private bundle includes the last 100 mapped gameplay action presses in order,
+with elapsed process time and the pre-action tile. It does not store raw keys or
+text, repeats, presses while a text field owns focus, or feedback-dialog input.
+If combat is active, it records the battle type and turn and both combatants'
+species, level, HP, status, and move IDs with remaining and maximum PP. This data
+never appears in the public issue.
 
 The exact prior `SceneTree.paused` value is restored after cancel, success, or
 queueing. A network/429/5xx failure leaves the ZIP, public metadata, and a local-only

@@ -79,6 +79,26 @@ class FeedbackBundleTests(unittest.TestCase):
             extract_bundle(bundle, output)
             self.assertEqual((output / "trace.jsonl").read_bytes(), b'{"event":"boot"}\n')
 
+    def test_v1_diagnostics_are_optional_and_validated_when_present(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            game = inspect_bundle(self._bundle(root))["game"]
+            player = {"species_id": "MACHOP", "level": 12, "hp": 24, "max_hp": 30, "status": "PAR",
+                      "moves": [{"move_id": "KARATE_CHOP", "pp": 22, "max_pp": 25}]}
+            action = {"action": "action_a", "t_ms": 1200, "tile": [17, 28]}
+            battle = {"type": "shadow", "turn": 2, "player": player, "enemy": {**player, "species_id": "GEODUDE"}}
+            game.update(recent_actions=[action], battle=battle, battle_active=True)
+            self.assertEqual(inspect_bundle(self._bundle(root, report_patch={"game": game}))["game"], game)
+            for patch, expected in (
+                ({"recent_actions": [action] * 101}, "invalid recent actions"),
+                ({"recent_actions": [{**action, "keycode": 90}]}, "invalid recent actions"),
+                ({"recent_actions": [{**action, "t_ms": 1201}, action]}, "invalid recent actions"),
+                ({"battle_active": False}, "invalid battle snapshot"),
+                ({"battle": {**battle, "enemy": {**player, "hp": 31}}}, "invalid battle snapshot"),
+            ):
+                with self.subTest(patch=patch), self.assertRaisesRegex(ValueError, expected):
+                    inspect_bundle(self._bundle(root, report_patch={"game": {**game, **patch}}))
+
     def test_corrupt_artifact_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as raw:
             with self.assertRaisesRegex(ValueError, "mismatch"):

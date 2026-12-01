@@ -12,6 +12,7 @@ const SmokeTap := preload("res://scripts/app/smoke_tap.gd")
 const TraceCursorChecks := preload("res://scripts/app/trace_cursor_checks.gd")
 const LegacyChecks := preload("res://scripts/app/feedback_flow_legacy_checks.gd")
 const StampChecks := preload("res://scripts/app/feedback_flow_stamp_checks.gd")
+const DiagnosticChecks := preload("res://scripts/app/feedback_flow_diagnostic_checks.gd")
 const OUTBOX_DIR := "user://feedback_outbox"
 const ENGINE_TAIL_TEST_PATH := "user://feedback-flow-engine-tail.log"
 
@@ -60,6 +61,7 @@ func run(controller: Node, dialog: Control, tree: SceneTree) -> Array[String]:
 	await _controller.smoke_retry(report_id)
 	_check(_transport_calls == 2, "quarantined permanent rejection uploaded again")
 	await _sent_cleanup_contract()
+	_failures.append_array(await DiagnosticChecks.new().run(_controller, _dialog, _tree))
 	_controller.smoke_set_build_info({})
 	for suffix in [".blocked-write-failed.json", ".blocked-write-failed.zip"]:
 		_remove(stem + suffix)

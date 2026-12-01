@@ -6,9 +6,10 @@ const PerformanceMonitors := preload("res://scripts/runtime/performance_monitors
 # so capture does not require a marker Node or expand the autoload tree.
 
 
-static func capture(runtime: Node, screen: String) -> Dictionary:
+static func capture(runtime: Node, screen: String, recent_actions: Array) -> Dictionary:
 	var game := state_summary(runtime)
 	game["current_screen"] = screen
+	game["recent_actions"] = recent_actions
 	return {"save": save_payload(runtime), "runtime": environment_summary(runtime), "game": game}
 
 
@@ -31,6 +32,7 @@ static func state_summary(runtime: Node) -> Dictionary:
 			"max_hp": int(mon.get("max_hp", 0)),
 			"status": str(mon.get("status", "")),
 		})
+	var battle = _battle_snapshot(runtime)
 	return {
 		"current_screen": PerformanceMonitors.screen_label_for(runtime),
 		"world_seed": session.world_seed,
@@ -40,7 +42,31 @@ static func state_summary(runtime: Node) -> Dictionary:
 		"total_steps": session.total_steps,
 		"party": party,
 		"bag": session.bag.duplicate(true),
-		"battle_active": not runtime.battle_runtime.get_snapshot().is_empty(),
+		"battle_active": battle != null,
+		"battle": battle,
+	}
+
+
+static func _battle_snapshot(runtime: Node) -> Variant:
+	var turn: int = runtime.battle_runtime.feedback_turn()
+	if turn < 0:
+		return null
+	var snapshot: Dictionary = runtime.battle_runtime.get_snapshot()
+	var enemy: Dictionary = snapshot["enemy_mon"]
+	var kind := "shadow" if runtime.night_system.battle_is_shadow() else str(enemy.get("battle_kind", "wild"))
+	return {"type": kind, "turn": turn, "player": _combatant(snapshot["player_mon"]),
+		"enemy": _combatant(enemy)}
+
+
+static func _combatant(mon: Dictionary) -> Dictionary:
+	var moves: Array = []
+	for move in mon.get("moves", []):
+		moves.append({"move_id": str(move.get("move_id", "")), "pp": int(move.get("pp", 0)),
+			"max_pp": int(move.get("max_pp", 0))})
+	return {
+		"species_id": str(mon.get("species_id", "")), "level": int(mon.get("level", 1)),
+		"hp": int(mon.get("current_hp", 0)), "max_hp": int(mon.get("max_hp", 0)),
+		"status": str(mon.get("status", "")), "moves": moves,
 	}
 
 

@@ -202,6 +202,11 @@ the dialog and proves its panel/editor stay inside the viewport down to 438x383.
 expiry comparisons normalize stored ISO timestamps through SQLite `datetime()` so the
 daily cleanup does not miss already-expired same-day rows.
 
+Feedback diagnostics: scores remain unchanged. The feedback journey verifies
+the action ring's bound and ordering and compares both combatants' live state
+to an actual pre-dialog ZIP. The relay and offline validator check enriched
+reports while still accepting older v1 bundles.
+
 Feedback size/Unicode follow-up (2026-08-17): scores remain unchanged. Runtime bundle
 reduction now enforces the relay's 16 MiB compressed and 24 MiB uncompressed caps before
 outbox commit, while public issue body and title truncation count Unicode code points and
