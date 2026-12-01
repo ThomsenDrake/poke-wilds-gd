@@ -31,7 +31,6 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 USER_AGENT = "poke-wilds-feedback-fetch/1.0"
 REPOSITORY = r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*"
 BUNDLE_MARKER = re.compile(r"^<!-- feedback-bundle:(%s):([1-9][0-9]*):([0-9a-f]{64}) -->$" % REPOSITORY, re.MULTILINE)
-DEFAULT_REPOSITORY = "ThomsenDrake/poke-wilds-feedback"
 
 
 @dataclass(frozen=True)
@@ -46,7 +45,7 @@ def resolve_report_id(report: str, *, urlopen=urllib.request.urlopen) -> str:
     return resolve_report(report, urlopen=urlopen)[0]
 
 
-def resolve_report(report: str, repository: str = DEFAULT_REPOSITORY, *, urlopen=open_no_redirect
+def resolve_report(report: str, repository: str | None = None, *, urlopen=open_no_redirect
                    ) -> tuple[str, GitHubBundle | None]:
     if REPORT_ID.fullmatch(report):
         return report.lower(), None
@@ -72,13 +71,23 @@ def resolve_report(report: str, repository: str = DEFAULT_REPOSITORY, *, urlopen
     assets = BUNDLE_MARKER.findall(body)
     if not assets:
         return markers[0].lower(), None
-    if len(assets) != 1 or assets[0][0].lower() != repository.lower():
+    if len(assets) != 1:
+        raise ValueError("GitHub issue does not identify a unique asset")
+    asset_repo = assets[0][0].lower()
+    if repository is not None and asset_repo != repository.lower():
         raise ValueError("GitHub issue does not identify a unique asset in the configured private feedback repository")
+    if asset_repo.split("/")[0] != issue["owner"].lower() or asset_repo == f'{issue["owner"]}/{issue["repo"]}'.lower():
+        raise ValueError("GitHub issue must point to a separate feedback repository with the same owner")
     return markers[0].lower(), GitHubBundle(*assets[0])
 
 
 def download_github_bundle(bundle: GitHubBundle, *, run=subprocess.run) -> bytes:
-    command = ["gh", "api", "--hostname", "github.com", f"repos/{bundle.repo}/releases/assets/{bundle.asset_id}"]
+    command = ["gh", "api", "--hostname", "github.com"]
+    private = run([*command, f"repos/{bundle.repo}", "--jq", ".private"],
+                  check=True, stdout=subprocess.PIPE, timeout=30).stdout
+    if private.strip() != b"true":
+        raise ValueError("GitHub feedback repository is not private")
+    command.append(f"repos/{bundle.repo}/releases/assets/{bundle.asset_id}")
     size = run([*command, "--jq", ".size"], check=True, stdout=subprocess.PIPE, timeout=30).stdout
     if not size.strip().isdigit() or not 0 < int(size) <= MAX_COMPRESSED:
         raise ValueError("GitHub asset exceeds the compressed size limit or has unknown size")
@@ -112,7 +121,7 @@ def download_bundle(request: urllib.request.Request, *, urlopen=open_no_redirect
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", help="Public feedback issue URL (or legacy R2 report UUID)")
-    parser.add_argument("--repo", default=os.environ.get("PRIVATE_FEEDBACK_REPOSITORY", DEFAULT_REPOSITORY))
+    parser.add_argument("--repo", help="Require this repository instead of accepting the issue's repository marker")
     parser.add_argument("--endpoint", default=os.environ.get("PLAYTEST_FEEDBACK_ENDPOINT", ""), help="Legacy R2 reports only")
     parser.add_argument("--output", type=Path, default=Path(".feedback-reports"))
     args = parser.parse_args()

@@ -112,7 +112,9 @@ python3 tools/fetch_feedback_report.py <issue-url>
 
 Use an authenticated `gh` session whose account can read the private repo
 (or a repository-restricted Contents: read token for the Cursor runtime).
-With a nondefault repository, pass `--repo OWNER/REPO` to the fetch tool.
+The fetch tool uses the private repository named in the issue marker, including
+for reports stored before a repository change. Use `--repo OWNER/REPO` only to
+require a specific repository.
 
 The daily cron claims expired rows in 100-row pages, deletes GitHub release
 assets or legacy R2 objects, then marks those rows expired. If the App loses

@@ -570,10 +570,14 @@ class FeedbackBundleTests(unittest.TestCase):
             return lambda *_args, **_kwargs: io.BytesIO(data)
 
         self.assertEqual(resolve_report(url, github.repo, urlopen=open_with(marker)), (report_id, github))
+        self.assertEqual(resolve_report(url, urlopen=open_with(marker)), (report_id, github))
         with self.assertRaisesRegex(ValueError, "configured private feedback repository"):
             resolve_report(url, "example/other", urlopen=open_with(marker))
         with self.assertRaisesRegex(ValueError, "unique asset"):
             resolve_report(url, github.repo, urlopen=open_with(marker + "\n" + marker))
+        for target in ("unrelated/private", "example/poke-wilds"):
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, "separate feedback repository"):
+                resolve_report(url, urlopen=open_with(marker.replace(github.repo, target)))
 
     def test_github_download_uses_gh_and_rejects_oversized_assets_before_download(self) -> None:
         bundle = GitHubBundle("example/private", "42", "a" * 64)
@@ -582,17 +586,27 @@ class FeedbackBundleTests(unittest.TestCase):
         def run(args, *, check, stdout, timeout):
             commands.append(args)
             self.assertTrue(check and timeout)
+            if args[-1] == ".private":
+                return SimpleNamespace(stdout=b"true\n")
             if "--jq" in args:
                 return SimpleNamespace(stdout=b"3\n")
             stdout.write(b"ZIP")
 
         self.assertEqual(download_github_bundle(bundle, run=run), b"ZIP")
         base = ["gh", "api", "--hostname", "github.com", "repos/example/private/releases/assets/42"]
-        self.assertEqual(commands, [base + ["--jq", ".size"], base + ["-H", "Accept: application/octet-stream"]])
-        oversize = mock.Mock(return_value=SimpleNamespace(stdout=b"16777217"))
+        self.assertEqual(commands, [base[:4] + ["repos/example/private", "--jq", ".private"],
+                                    base + ["--jq", ".size"], base + ["-H", "Accept: application/octet-stream"]])
+        oversize = mock.Mock(side_effect=[SimpleNamespace(stdout=b"true"), SimpleNamespace(stdout=b"16777217")])
         with self.assertRaisesRegex(ValueError, "size limit"):
             download_github_bundle(bundle, run=oversize)
-        oversize.assert_called_once()
+        self.assertEqual(oversize.call_count, 2)
+
+    def test_github_download_refuses_a_public_repository_before_requesting_the_asset(self) -> None:
+        bundle = GitHubBundle("example/private", "42", "a" * 64)
+        public = mock.Mock(return_value=SimpleNamespace(stdout=b"false"))
+        with self.assertRaisesRegex(ValueError, "repository is not private"):
+            download_github_bundle(bundle, run=public)
+        public.assert_called_once()
 
 
 def _central_offset(payload: bytes) -> int:
