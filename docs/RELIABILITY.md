@@ -37,7 +37,7 @@ playtests in the same checkout at the same time: the game reads shared
 
 Open `summary.md` in the new output directory for scenario results, skip
 counts, evidence links and repro commands (run from the repo root). The
-bundle contains scenario logs and ordered JSONL traces, the explorer
+bundle contains a suite log and ordered per-scenario JSONL traces, the explorer
 transcript and any candidate replay packs, plus a recording when ffmpeg
 can capture. A candidate needs review before filing; a standalone repro
 may differ if it depends on earlier scenarios, so repeat the full bundle

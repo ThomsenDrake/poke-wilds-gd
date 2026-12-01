@@ -21,13 +21,12 @@ class PlaytestRunTests(unittest.TestCase):
     def write_report(self, path, report):
         path.write_text(json.dumps(report), encoding="utf-8")
 
-    def test_counts_and_links_preserve_first_attempt_but_do_not_count_skips(self):
-        (self.root / "logs").mkdir()
-        (self.root / "logs/boot.log").touch()
-        (self.root / "logs/boot-retry.log").touch()
+    def test_counts_and_trace_links_show_retries_but_do_not_count_skips(self):
+        (self.root / "traces").mkdir()
+        (self.root / "traces/boot.jsonl").touch()
         self.write_report(self.root / "scenarios.json", {"scenarios": [
             {"scenario": "boot", "transport": "headless", "ok": True,
-             "first_attempt": {"error": {"code": "timeout"}}},
+             "quarantine_attempts": 2},
             {"scenario": "visual_sweep", "transport": "skipped-headless", "ok": True},
             {"scenario": "menu_save", "transport": "headless", "ok": False},
         ]})
@@ -36,10 +35,9 @@ class PlaytestRunTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("1 passed, 1 failed, 0 quarantined, 1 skipped", text)
         self.assertIn("Passed on retry", text)
-        self.assertIn("(logs/boot.log)", text)
-        self.assertIn("(logs/boot-retry.log)", text)
+        self.assertIn("(traces/boot.jsonl)", text)
         self.assertIn("--godot-bin '/opt/Godot Bin' --scenario menu_save", text)
-        self.assertNotIn("(logs/menu_save.log)", text)
+        self.assertNotIn("(traces/menu_save.jsonl)", text)
 
     def test_explorer_findings_are_standalone_replay_packs(self):
         self.write_report(self.root / "explorer.json", {

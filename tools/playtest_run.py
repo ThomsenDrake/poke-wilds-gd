@@ -49,22 +49,19 @@ def scenario_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
         f"{skipped} skipped (windowed-only) · {links}"
     ]
     for result in results:
-        first = result.get("first_attempt")
-        if result["ok"] and not first:
+        retried = result.get("quarantine_attempts", 0) > 1
+        if result["ok"] and not retried:
             continue
         name = result["scenario"]
         status = ("Passed on retry" if result["ok"] else
                   "Quarantined" if result.get("quarantined") else "Failed")
-        error = (first if result["ok"] and first else result).get("error") or {}
-        stems = [name, f"{name}-retry"] if first else [name]
-        evidence = [f"[{path}]({path})"
-                    for stem in stems
-                    for path in (f"logs/{stem}.log", f"traces/{stem}.jsonl")
-                    if (out / path).is_file()]
+        error = result.get("error") or {}
+        trace = f"traces/{name}.jsonl"
+        evidence = f" [Trace]({trace})." if (out / trace).is_file() else ""
         repro = shlex.join(["python3", "tools/run_playtests.py", "--fresh-save",
                             "--godot-bin", godot, "--scenario", name])
         lines.extend(["", f"- **{name}: {status}** ({error.get('code', 'see report')}). "
-                      + " · ".join(evidence),
+                      + evidence,
                       f"  Repro: `XDG_DATA_HOME=\"$(mktemp -d)\" PLAYTEST_FORCE_HEADLESS=1 {repro}`"])
     return lines, 1 if code or failed else 0
 
@@ -126,7 +123,6 @@ def main() -> int:
         code = run_lane("run_playtests.py", [
             "--include-smoke", "--fresh-save", "--godot-bin", godot,
             "--report", str(out / "scenarios.json"), "--trace-dir", str(out / "traces"),
-            "--log-dir", str(out / "logs"),
         ], out / "scenarios.log", env)
         scenarios, status = scenario_summary(out, code, godot)
         if args.headless_only:
