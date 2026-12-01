@@ -55,7 +55,7 @@ func run(ctx: Dictionary, runner, failures: Array, tile_c: Vector2i) -> void:
 	if not _ensure(_message_box().is_confirming(), "mouse: injection witness: RELEASE did not open the confirm box"):
 		return
 	var cursor: int = _runner.trace_log_line_count()
-	_click_action_row(0) # the still-visible WITHDRAW row, mid-confirm
+	await _click_action_row(0) # the still-visible WITHDRAW row, mid-confirm
 	_ensure(not _runner.trace_log_has_since("mon_withdrawn", cursor), "mouse: a click mid-confirm withdrew a mon (the _on_entry_clicked gate is missing)")
 	_ensure(runtime.storage_runtime.box_snapshot(_tile).size() == base_count + 2, "mouse: the mid-confirm click mutated the box")
 	await _press("action_a") # the keyboard confirm: must release M1, the mon the confirm NAMED
