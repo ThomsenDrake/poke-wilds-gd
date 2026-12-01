@@ -23,7 +23,11 @@ const SITE_SCAN_STRIDE := 2 # site-scan sampling step (keeps the footprint sweep
 const SPAWN_DISC := 24 # world_generator.SPAWN_SEARCH_RADIUS — footprints must stay outside
 
 # --- analysis constants ---
-const REACH_BUDGET := 5000 # BFS flood budget for spawn/landmark reachability
+const REACH_BUDGET := 5000 # BFS flood budget for spawn connectivity
+const LANDMARK_REACH_RADIUS := 96 # Manhattan disc covering all origin landmarks + detour margin (matches SITE_SCAN_RADIUS)
+const LANDMARK_REACH_BUDGET := 19000 # > 18,625 tiles in the radius-96 disc (never truncates inside the disc)
+const DUNGEON_REACH_BUDGET := 8000 # bounded greedy best-first expansion cap for distant dungeon entrances (ring <= 512)
+const ORTHO_DIRS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const SPAWN_REACH_MIN := 12 # mirrors world_invariants.SPAWN_REACH_MIN
 const SPECK_THRESHOLD := 8 # a biome region smaller than this is a salt-and-pepper speck
 const LAVA_WINDOWS_MIN := 6 # cross-seed LAVA presence contract: the rare joint tail must appear in at least this many of the audit's 9 seed windows (a cold-climate window may legitimately lack it)
@@ -140,3 +144,95 @@ static func footprint_fits(gen, center: Vector2i, size: Vector2i) -> bool:
 
 static func key(pos: Vector2i) -> String:
 	return "%d,%d" % [pos.x, pos.y]
+
+
+# --- reachability helpers (pure, deterministic, NO rng/I/O) ---
+
+# True when a player can traverse `logic`: either directly walkable or clearable/crossable
+# via a field move (cut/smash/surf) when `allow_field_moves` is enabled.
+static func is_passable(logic: Dictionary, allow_field_moves: bool) -> bool:
+	if bool(logic.get("walkable", false)):
+		return true
+	return allow_field_moves and str(logic.get("requires_field_move", "")) != ""
+
+
+# Classify tile passability: 2 = walkable, 1 = field-move clearable/crossable, 0 = blocked.
+static func _tile_pass_class(gen, pos: Vector2i, cache: Dictionary) -> int:
+	if cache.has(pos):
+		return int(cache[pos])
+	var logic: Dictionary = gen.get_tile_logic(pos)
+	var cls := 0
+	if bool(logic.get("walkable", false)):
+		cls = 2
+	elif str(logic.get("requires_field_move", "")) != "":
+		cls = 1
+	cache[pos] = cls
+	return cls
+
+
+# Bounded 4-neighbor BFS from `start` over tiles within Manhattan `max_radius` of origin.
+# Returns visited set ({Vector2i: true}); deterministic ORTHO_DIRS order, O(1) index queue.
+static func flood_reachable(gen, start: Vector2i, max_radius: int, max_tiles: int, allow_field_moves: bool, cache: Dictionary = {}) -> Dictionary:
+	var min_cls := 1 if allow_field_moves else 2
+	var visited: Dictionary = {}
+	if _tile_pass_class(gen, start, cache) < min_cls:
+		return visited
+	visited[start] = true
+	var frontier: Array = [start]
+	var head := 0
+	while head < frontier.size() and visited.size() < max_tiles:
+		var current: Vector2i = frontier[head]
+		head += 1
+		for dir in ORTHO_DIRS:
+			var next: Vector2i = current + (dir as Vector2i)
+			if visited.has(next) or ring_of(next) > max_radius:
+				continue
+			if _tile_pass_class(gen, next, cache) >= min_cls:
+				visited[next] = true
+				frontier.append(next)
+				if visited.size() >= max_tiles:
+					break
+	return visited
+
+
+# Bounded greedy best-first search from `start` to `goal` using Manhattan-distance buckets.
+# Used for distant destinations (e.g., legendary dungeon entrances out to ring 512) where a
+# full radial BFS would touch hundreds of thousands of tiles. Deterministic ORTHO_DIRS order.
+static func can_reach_tile(gen, start: Vector2i, goal: Vector2i, allow_field_moves: bool, max_expansions: int) -> bool:
+	if not is_passable(gen.get_tile_logic(start), allow_field_moves):
+		return false
+	if not is_passable(gen.get_tile_logic(goal), allow_field_moves):
+		return false
+	if start == goal:
+		return true
+	var visited: Dictionary = {start: true}
+	var h0 := absi(start.x - goal.x) + absi(start.y - goal.y)
+	var buckets: Dictionary = {h0: [start]}
+	var min_h := h0
+	var expanded := 0
+	while expanded < max_expansions:
+		while not buckets.has(min_h) or (buckets[min_h] as Array).is_empty():
+			buckets.erase(min_h)
+			if buckets.is_empty():
+				return false
+			min_h = 1 << 30
+			for k in buckets.keys():
+				if int(k) < min_h:
+					min_h = int(k)
+		var current: Vector2i = (buckets[min_h] as Array).pop_back()
+		expanded += 1
+		for dir in ORTHO_DIRS:
+			var next: Vector2i = current + (dir as Vector2i)
+			if next == goal:
+				return true
+			if visited.has(next):
+				continue
+			if is_passable(gen.get_tile_logic(next), allow_field_moves):
+				visited[next] = true
+				var h := absi(next.x - goal.x) + absi(next.y - goal.y)
+				if not buckets.has(h):
+					buckets[h] = []
+				(buckets[h] as Array).append(next)
+				if h < min_h:
+					min_h = h
+	return false
