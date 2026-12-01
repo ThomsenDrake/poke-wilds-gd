@@ -5,6 +5,9 @@ the validated ZIP as a private GitHub release asset, and opens one public issue
 through a repository-scoped GitHub App. The game never receives GitHub credentials.
 GitHub requests refuse redirects with HTTP 502; the relay never forwards tokens
 or bundle bytes to redirect targets.
+In Workers Logs, filter for `event = feedback_github_failure` and inspect
+`github_step`, `failure`, and `github_status` (when GitHub returned a status).
+These events exclude URLs, credentials, report data, and response bodies.
 
 Production and staging are already provisioned. Their successful end-to-end
 canaries created issues #32 and #33, which were closed after verification.
