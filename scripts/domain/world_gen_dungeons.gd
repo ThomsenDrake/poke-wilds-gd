@@ -26,7 +26,7 @@ const DungeonMaps := preload("res://scripts/domain/dungeon_maps.gd") # the enfor
 
 
 # --- public entry -----------------------------------------------------------------
-static func audit(gen, seed: int, species: Dictionary, is_viable: Callable) -> Dictionary:
+static func audit(gen, seed: int, species: Dictionary, is_viable: Callable, harvest_action_fn: Callable = Callable()) -> Dictionary:
 	var enforcing: Dictionary = {}
 	var failures: Array = []
 	var advisory: Array = []
@@ -113,16 +113,18 @@ static func audit(gen, seed: int, species: Dictionary, is_viable: Callable) -> D
 		failures.append("spawn_reach: spawn flood reached %d walkable tiles (< %d)" % [reachable, WorldGenAudit.SPAWN_REACH_MIN])
 
 	# (7) LANDMARK & DUNGEON-ENTRANCE REACHABILITY: flood-fill from spawn with the live-equivalent
-	# overworld resolver (origin landmarks + scattered landmarks + dungeon entrance facades) so
-	# landmark walls/entries and entrance facades are respected.
+	# overworld resolver (origin landmarks + scattered landmarks + dungeon entrance facades) and
+	# live HarvestResolver cut/smash passability (so props like savanna cactus1.png in TREE_PROPS
+	# match live GameRuntime.harvest_tile).
 	# - Origin landmarks: classified per-instance as "reachable" (on foot), "field_move_only"
-	#   (requires cut/smash/surf), or "unreachable" (blocked even with all field moves). Stays
-	#   advisory until the gen-time entrance-clearance fix resolves currently blocked seeds.
+	#   (requires cut/smash/surf), or "unreachable" (blocked even with all field moves). Unreachable
+	#   origin landmarks are ENFORCING (27/27 hold across the 9 audit seeds today); field_move_only
+	#   instances ride the advisory tier (6/27 today).
 	# - Dungeon entrances: ENFORCING — every anchored entrance warp tile must be reachable from
 	#   spawn (on foot or via field moves); 45/45 hold across the audit seeds today.
 	var reach_gen = _make_reach_generator(gen, seed)
 	var reach_spawn: Vector2i = reach_gen.find_walkable_spawn(seed)
-	var landmark_reach := _audit_landmark_reachability(reach_gen, reach_spawn, landmarks)
+	var landmark_reach := _audit_landmark_reachability(reach_gen, reach_spawn, landmarks, harvest_action_fn)
 	advisory.append({"kind": "landmark_reachability", "value": landmark_reach["verdicts"],
 		"detail": "Flood-fill reachability from spawn to each origin landmark (reachable = on foot; field_move_only = requires cut/smash/surf; unreachable = blocked even with all field moves)."})
 	var fm_only_keys: Array = landmark_reach["field_move_only"]
@@ -138,10 +140,11 @@ static func audit(gen, seed: int, species: Dictionary, is_viable: Callable) -> D
 		var unreachable_tagged: Array = []
 		for k in unreachable_keys:
 			unreachable_tagged.append("seed %d: %s" % [seed, str(k)])
+			failures.append("landmark_reach: %s is unreachable from spawn %s even with field moves" % [str(k), str(reach_spawn)])
 		advisory.append({"kind": "landmark_unreachable", "value": unreachable_tagged, "merge": "union",
 			"detail": "Origin landmark(s) unreachable from spawn even with all field moves (e.g., impassable non-field-move prop sealing the sole entry)."})
 
-	var dungeon_unreachable := _audit_dungeon_entrance_reachability(reach_gen, reach_spawn, DungeonMaps.entrances_for_world(seed), failures)
+	var dungeon_unreachable := _audit_dungeon_entrance_reachability(reach_gen, reach_spawn, DungeonMaps.entrances_for_world(seed), failures, harvest_action_fn)
 	enforcing["dungeon_entrances_unreachable"] = dungeon_unreachable.size()
 
 	var metrics := {
@@ -251,6 +254,7 @@ static func _make_reach_generator(gen, seed: int):
 		var out := logic.duplicate()
 		out["walkable"] = bool(cell["walkable"])
 		out["requires_field_move"] = ""
+		out["prop_path"] = ""
 		return out
 	return reach_gen
 
@@ -258,10 +262,10 @@ static func _make_reach_generator(gen, seed: int):
 # Flood-fill from `spawn` to every origin landmark's walkable footprint tiles. Runs the
 # walkable-only BFS first; runs the field-move-assisted BFS only when at least one landmark
 # was blocked on foot.
-static func _audit_landmark_reachability(reach_gen, spawn: Vector2i, landmarks: Array) -> Dictionary:
+static func _audit_landmark_reachability(reach_gen, spawn: Vector2i, landmarks: Array, harvest_action_fn: Callable = Callable()) -> Dictionary:
 	var tile_cache: Dictionary = {}
 	var vis_walk := WorldGenAudit.flood_reachable(
-		reach_gen, spawn, WorldGenAudit.LANDMARK_REACH_RADIUS, WorldGenAudit.LANDMARK_REACH_BUDGET, false, tile_cache
+		reach_gen, spawn, WorldGenAudit.LANDMARK_REACH_RADIUS, WorldGenAudit.LANDMARK_REACH_BUDGET, false, tile_cache, harvest_action_fn
 	)
 	var verdicts := {}
 	var pending: Array = []
@@ -276,7 +280,7 @@ static func _audit_landmark_reachability(reach_gen, spawn: Vector2i, landmarks: 
 	var unreachable: Array = []
 	if not pending.is_empty():
 		var vis_fm := WorldGenAudit.flood_reachable(
-			reach_gen, spawn, WorldGenAudit.LANDMARK_REACH_RADIUS, WorldGenAudit.LANDMARK_REACH_BUDGET, true, tile_cache
+			reach_gen, spawn, WorldGenAudit.LANDMARK_REACH_RADIUS, WorldGenAudit.LANDMARK_REACH_BUDGET, true, tile_cache, harvest_action_fn
 		)
 		for entry in pending:
 			var ikey := str(entry[0])
@@ -301,14 +305,14 @@ static func _footprint_reached(reach_gen, visited: Dictionary, footprint: Rect2i
 
 # Verify every anchored dungeon entrance's warp tile is reachable from `spawn` (on foot or
 # with field moves). Appends enforcing failures for any entrance unreachable even with field moves.
-static func _audit_dungeon_entrance_reachability(reach_gen, spawn: Vector2i, entrances: Array, failures: Array) -> Array:
+static func _audit_dungeon_entrance_reachability(reach_gen, spawn: Vector2i, entrances: Array, failures: Array, harvest_action_fn: Callable = Callable()) -> Array:
 	var unreachable: Array = []
 	for entrance in entrances:
 		var warp_tile: Vector2i = entrance["warp_tile"]
 		var species_id := str(entrance["species_id"])
-		var reached := WorldGenAudit.can_reach_tile(reach_gen, spawn, warp_tile, false, WorldGenAudit.DUNGEON_REACH_BUDGET)
+		var reached := WorldGenAudit.can_reach_tile(reach_gen, spawn, warp_tile, false, WorldGenAudit.DUNGEON_REACH_BUDGET, harvest_action_fn)
 		if not reached:
-			reached = WorldGenAudit.can_reach_tile(reach_gen, spawn, warp_tile, true, WorldGenAudit.DUNGEON_REACH_BUDGET)
+			reached = WorldGenAudit.can_reach_tile(reach_gen, spawn, warp_tile, true, WorldGenAudit.DUNGEON_REACH_BUDGET, harvest_action_fn)
 		if not reached:
 			unreachable.append("%s@%d,%d" % [species_id, warp_tile.x, warp_tile.y])
 			failures.append("dungeon_entrance_reach: %s entrance warp %s is unreachable from spawn %s even with field moves" % [species_id, str(warp_tile), str(spawn)])

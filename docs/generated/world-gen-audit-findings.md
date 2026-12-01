@@ -39,6 +39,7 @@ scenario for the current numbers.
 | Biome distribution — LAVA present cross-seed (`LAVA_WINDOWS_MIN := 6`) | 8 of 9 windows |
 | Pool legendary/EGG no-leak (11 biomes × DAY/NIGHT) | 0 leaks |
 | Spawn reachability (flood from spawn) | ≥ 12 tiles (5000-cap saturated) |
+| Origin landmark reachability (flood from spawn with field moves + `HarvestResolver` cut/smash) | 0 unreachable (27/27 reachable across 9 seeds) |
 | Dungeon entrance reachability (from spawn to every anchored warp tile) | 0 unreachable (45/45 reachable across 9 seeds) |
 
 The LAVA cross-seed shape is the honest one for a rare clustered joint tail (~0.02-0.9% of
@@ -107,16 +108,15 @@ gradient) + level-vs-strength shaping. Promotes `level_band_strength` toward enf
   anchors distinct and inside the 300-probe budget, ring ≥ 60 (the progression floor).
 - **Spawn-disc intrusion:** 1 landmark footprint reaches within Manhattan 24 of origin on one
   seed (the gen-time exclusion gate is unimplemented — advisory, spec §19(c)).
-- **Landmark reachability (measured via live-resolver flood-fill from spawn):** across the 27
+- **Landmark reachability (measured via live-resolver flood-fill from spawn with `HarvestResolver` cut/smash passability):** across the 27
   origin landmark instances on the 9 audit seeds (3 per seed), **21/27** are `reachable` on
-  foot, **5/27** are `field_move_only` (require `cut` or `surf`: `pkmn_mansion@-25,-15` on
-  seed `1337`, `pkmn_mansion@-30,-10` on seed `1`, `desert_ruins@-31,-13` on seed `20260101`,
-  `desert_ruins@-34,0` on seed `999983`, `pkmn_mansion@10,-30` on seed `2026072913`), and
-  **1/27** is **`unreachable` even with all field moves**: `pkmn_mansion@-20,-20` on seed
-  `2026073001` (its sole north entry `(-20, -25)` opens directly onto an impassable savanna
-  cactus at `(-20, -26)` with `requires_field_move = ""`). Surfaced via `landmark_reachability`,
-  `landmark_field_move_only`, and `landmark_unreachable` advisories; promotes to enforcing once
-  gen-time entrance clearance fixes blocked landmark entries.
+  foot, **6/27** are `field_move_only` (require `cut` or `surf`, including `cactus1.png`
+  cuttable via `HarvestResolver.TREE_PROPS`: `pkmn_mansion@-25,-15` on seed `1337`,
+  `pkmn_mansion@-30,-10` on seed `1`, `desert_ruins@-31,-13` on seed `20260101`,
+  `desert_ruins@-34,0` on seed `999983`, `pkmn_mansion@10,-30` on seed `2026072913`, and
+  `pkmn_mansion@-20,-20` on seed `2026073001`), and **0/27** are `unreachable`. Unreachable
+  origin landmarks are **enforcing** (`landmarks_unreachable == 0`); `field_move_only`
+  instances ride the `landmark_field_move_only` union advisory across all affected seeds.
 - **Content density beyond the core (NEW — slice 3):** the 140-chunk sample (chunk-center
   rings 97-512) measures the scattered plane's content rates — representative seed 1337:
   3 dungeon sites (all 3 fit a RUINS_SIZE footprint), 0 scattered landmarks, 0 lairs. The

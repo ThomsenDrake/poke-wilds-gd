@@ -16,6 +16,7 @@ const WorldGenDungeons := preload("res://scripts/domain/world_gen_dungeons.gd")
 # Re-exposed domain statics (the app reaches these here, never via a direct domain preload).
 const Landmarks := preload("res://scripts/domain/landmarks.gd")
 const LegendaryPlacement := preload("res://scripts/domain/legendary_placement.gd")
+const HarvestResolver := preload("res://scripts/runtime/harvest_resolver.gd")
 
 
 static func run_audit(seeds: Array, species: Dictionary, biome_encounters) -> Dictionary:
@@ -30,7 +31,7 @@ static func run_audit(seeds: Array, species: Dictionary, biome_encounters) -> Di
 		var gen = WorldGenerator.new()
 		gen.setup(seed_int)
 		var per_seed := [["cohesion", WorldGenCohesion.audit(gen, seed_int, WorldGenAudit.SCAN_RADIUS)],
-			["dungeons", WorldGenDungeons.audit(gen, seed_int, species, Callable(biome_encounters, "is_battle_viable"))]] # chain frozen at origin (seamless plane)
+			["dungeons", WorldGenDungeons.audit(gen, seed_int, species, Callable(biome_encounters, "is_battle_viable"), Callable(HarvestResolver, "action_for_tile"))]] # chain frozen at origin (seamless plane)
 		for entry in per_seed:
 			var goal := str(entry[0])
 			var result: Dictionary = entry[1]

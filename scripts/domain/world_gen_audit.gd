@@ -149,15 +149,24 @@ static func key(pos: Vector2i) -> String:
 # --- reachability helpers (pure, deterministic, NO rng/I/O) ---
 
 # True when a player can traverse `logic`: either directly walkable or clearable/crossable
-# via a field move (cut/smash/surf) when `allow_field_moves` is enabled.
-static func is_passable(logic: Dictionary, allow_field_moves: bool) -> bool:
+# via a field move (cut/smash/surf) — including props cleared by `harvest_action_fn`
+# (`HarvestResolver.action_for_tile`, e.g. `cactus1.png` in `TREE_PROPS` cuttable via CUT
+# even when `biome_defs.gd` leaves `field_move` empty) — when `allow_field_moves` is enabled.
+static func is_passable(logic: Dictionary, allow_field_moves: bool, harvest_action_fn: Callable = Callable()) -> bool:
 	if bool(logic.get("walkable", false)):
 		return true
-	return allow_field_moves and str(logic.get("requires_field_move", "")) != ""
+	if not allow_field_moves:
+		return false
+	if str(logic.get("requires_field_move", "")) != "":
+		return true
+	if harvest_action_fn.is_valid():
+		var act := str(harvest_action_fn.call(logic))
+		return act == "cut" or act == "smash"
+	return false
 
 
 # Classify tile passability: 2 = walkable, 1 = field-move clearable/crossable, 0 = blocked.
-static func _tile_pass_class(gen, pos: Vector2i, cache: Dictionary) -> int:
+static func _tile_pass_class(gen, pos: Vector2i, cache: Dictionary, harvest_action_fn: Callable = Callable()) -> int:
 	if cache.has(pos):
 		return int(cache[pos])
 	var logic: Dictionary = gen.get_tile_logic(pos)
@@ -166,16 +175,20 @@ static func _tile_pass_class(gen, pos: Vector2i, cache: Dictionary) -> int:
 		cls = 2
 	elif str(logic.get("requires_field_move", "")) != "":
 		cls = 1
+	elif harvest_action_fn.is_valid():
+		var act := str(harvest_action_fn.call(logic))
+		if act == "cut" or act == "smash":
+			cls = 1
 	cache[pos] = cls
 	return cls
 
 
 # Bounded 4-neighbor BFS from `start` over tiles within Manhattan `max_radius` of origin.
 # Returns visited set ({Vector2i: true}); deterministic ORTHO_DIRS order, O(1) index queue.
-static func flood_reachable(gen, start: Vector2i, max_radius: int, max_tiles: int, allow_field_moves: bool, cache: Dictionary = {}) -> Dictionary:
+static func flood_reachable(gen, start: Vector2i, max_radius: int, max_tiles: int, allow_field_moves: bool, cache: Dictionary = {}, harvest_action_fn: Callable = Callable()) -> Dictionary:
 	var min_cls := 1 if allow_field_moves else 2
 	var visited: Dictionary = {}
-	if _tile_pass_class(gen, start, cache) < min_cls:
+	if _tile_pass_class(gen, start, cache, harvest_action_fn) < min_cls:
 		return visited
 	visited[start] = true
 	var frontier: Array = [start]
@@ -187,7 +200,7 @@ static func flood_reachable(gen, start: Vector2i, max_radius: int, max_tiles: in
 			var next: Vector2i = current + (dir as Vector2i)
 			if visited.has(next) or ring_of(next) > max_radius:
 				continue
-			if _tile_pass_class(gen, next, cache) >= min_cls:
+			if _tile_pass_class(gen, next, cache, harvest_action_fn) >= min_cls:
 				visited[next] = true
 				frontier.append(next)
 				if visited.size() >= max_tiles:
@@ -198,10 +211,10 @@ static func flood_reachable(gen, start: Vector2i, max_radius: int, max_tiles: in
 # Bounded greedy best-first search from `start` to `goal` using Manhattan-distance buckets.
 # Used for distant destinations (e.g., legendary dungeon entrances out to ring 512) where a
 # full radial BFS would touch hundreds of thousands of tiles. Deterministic ORTHO_DIRS order.
-static func can_reach_tile(gen, start: Vector2i, goal: Vector2i, allow_field_moves: bool, max_expansions: int) -> bool:
-	if not is_passable(gen.get_tile_logic(start), allow_field_moves):
+static func can_reach_tile(gen, start: Vector2i, goal: Vector2i, allow_field_moves: bool, max_expansions: int, harvest_action_fn: Callable = Callable()) -> bool:
+	if not is_passable(gen.get_tile_logic(start), allow_field_moves, harvest_action_fn):
 		return false
-	if not is_passable(gen.get_tile_logic(goal), allow_field_moves):
+	if not is_passable(gen.get_tile_logic(goal), allow_field_moves, harvest_action_fn):
 		return false
 	if start == goal:
 		return true
@@ -227,7 +240,7 @@ static func can_reach_tile(gen, start: Vector2i, goal: Vector2i, allow_field_mov
 				return true
 			if visited.has(next):
 				continue
-			if is_passable(gen.get_tile_logic(next), allow_field_moves):
+			if is_passable(gen.get_tile_logic(next), allow_field_moves, harvest_action_fn):
 				visited[next] = true
 				var h := absi(next.x - goal.x) + absi(next.y - goal.y)
 				if not buckets.has(h):
