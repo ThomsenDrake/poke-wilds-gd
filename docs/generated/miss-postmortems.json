@@ -283,8 +283,8 @@
         "revert_scope": {
           "scripts/app/nav_audit.gd": "da8ed8283c70b908a1836e2ea2df4b9b35e46ddb350621daa5e8f1bfb7911094",
           "scripts/app/nav_audit_battle.gd": "b3468cadbaaf368cf7f9e34fc5861b6ec03006a417118ed23b8217604a26f291",
-          "tools/run_playtests.py": "570f397edb2a343af4d4a7e590dc16000afbc72fb83aa75a6491081315456360",
-          "tools/godot_dap_smoketest.py": "107fea2751f269d09f14db0d03b88ac6a9d3c0f782b9d8cff6cf8f062dedb35d",
+          "tools/run_playtests.py": "dea792dfa6e633450dffb572c143da47529b14ce85e0c47bb93c470d4daf8847",
+          "tools/godot_dap_smoketest.py": "f1e665c97788003fa617cd145c82487dcbde7e407e0e34456205ceaf84d46ea1",
           "tools/verify_all.py": "1c6e7b455c27610a73b27aed7ac27765e952c3e26b84f69e2ec8f458c47fd9f5"
         },
         "re_stamp_log": [
@@ -959,6 +959,20 @@
             "old_pin": "59924c1d2f89",
             "new_pin": "1c6e7b455c27",
             "reason": "legitimate edit (closed-loop play_agent_loop): added --with-play-agent-loop (S8.6) so the optional windowed lane stays off the default gate and records SKIP under --skip-windowed or a missing Godot binary. Additive orchestrator flag only. The (C) honest-reporting mechanism this entry proves is untouched; the run_playtests.py pin is unchanged and still holds."
+          },
+          {
+            "date": "2026-12-01",
+            "file": "tools/run_playtests.py",
+            "old_pin": "570f397edb2a",
+            "new_pin": "dea792dfa6e6",
+            "reason": "Register overworld_collision in PLAYTEST_SCENARIOS only. Shared requirements, error markers, and structured failure reporting are unchanged."
+          },
+          {
+            "date": "2026-12-01",
+            "file": "tools/godot_dap_smoketest.py",
+            "old_pin": "107fea2751f2",
+            "new_pin": "f1e665c97788",
+            "reason": "Add the overworld_collision requirements row only. The structured *_failed collector and ERROR: marker are unchanged, as are the nav_audit scope and determinism seam."
           }
         ]
       },

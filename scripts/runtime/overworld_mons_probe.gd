@@ -52,6 +52,19 @@ func tile_overlap_failures(mons, center: Vector2i, radius: int) -> Array:
 		seen[key] = true
 	return failures
 
+# Walkable decorations and landmark floors are not obstacles; water is legal
+# terrain for swimming entities even though it is not walkable by default.
+func solid_tile_failures(world, entity: Dictionary) -> Array:
+	var tile: Vector2i = entity.tile
+	var logic: Dictionary = world.get_tile_logic(tile)
+	var failures: Array = []
+	var prop_blocks := not str(logic.get("prop_path", "")).is_empty() and not str(logic.get("block_reason", "")).is_empty()
+	if str(logic.get("landmark_id", "")) == "" and (prop_blocks or not str(logic.get("structure_id", "")).is_empty()):
+		failures.append({"tile": [tile.x, tile.y], "kind": "entity_prop_overlap", "entity_id": str(entity.get("id", ""))})
+	if not bool(logic.get("walkable", false)) and str(logic.get("biome", "")) != "WATER":
+		failures.append({"tile": [tile.x, tile.y], "kind": "entity_unwalkable_tile"})
+	return failures
+
 # biome -> stand tile, deterministic: the spoke scan (EIGHT spokes — axes + diagonals —
 # first-seen per biome; the climate field puts every biome somewhere on the plane, and a
 # rare pocket can thread BETWEEN the four axes on some world seeds), then a local walkable

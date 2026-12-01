@@ -1433,6 +1433,7 @@ code_paths = [
   "scripts/runtime/entity_layer.gd",
   "scripts/app/overworld_entity_actions.gd",
   "scripts/app/overworld_mons_scenario.gd",
+  "scripts/app/overworld_collision_scenario.gd",
   "scripts/app/overworld_mons_checks.gd",
   "scripts/app/overworld_mons_battle_checks.gd",
   "scripts/app/world_entity_audit.gd",
@@ -1447,6 +1448,7 @@ validation_commands = [
   "python3 tools/check_repo_contracts.py",
   "python3 tools/check_architecture.py",
   "python3 tools/godot_dap_smoketest.py --project /absolute/path/to/project --scene res://scenes/app/Main.tscn --scenario overworld_mons",
+  "PLAYTEST_FORCE_HEADLESS=1 python3 tools/run_playtests.py --scenario overworld_collision",
   "python3 tools/godot_dap_smoketest.py --project /absolute/path/to/project --scene res://scenes/app/Main.tscn --scenario visual_sweep_overworld",
   "python3 tools/godot_dap_smoketest.py --project /absolute/path/to/project --scene res://scenes/app/Main.tscn --scenario playtest_entity_soak",
 ]
@@ -1455,7 +1457,7 @@ validation_commands = [
 # symmetric passed/failed pair (miss-002) and the deterministic 22/23 sweep marker.
 # egg_cleared / mon_provoked are documented payload-variant auxiliaries (trace-events.md),
 # NOT registry-required; charm_used / overworld_attack stay pinned on field_moves.
-required_trace_events = ["overworld_mon_spawned", "overworld_mon_despawned", "recruit_attempted", "recruit_succeeded", "nest_found", "egg_stolen", "alpha_provoked", "overworld_mons_passed", "overworld_mons_failed", "visual_sweep_overworld_passed", "playtest_entity_soak_passed", "playtest_entity_soak_failed"]
+required_trace_events = ["overworld_mon_spawned", "overworld_mon_despawned", "recruit_attempted", "recruit_succeeded", "nest_found", "egg_stolen", "alpha_provoked", "overworld_mons_passed", "overworld_mons_failed", "visual_sweep_overworld_passed", "playtest_entity_soak_passed", "playtest_entity_soak_failed", "overworld_collision_passed", "overworld_collision_failed"]
 quality_bucket = "overworld_mons"
 # PRE-PHASE-7 SUITE EXPANSION: playtest_entity_soak rides a NEW bot band
 # (scripts/runtime/playtest_bot_entity.gd — the main playtest_bot.gd is AT its 320 budget,
