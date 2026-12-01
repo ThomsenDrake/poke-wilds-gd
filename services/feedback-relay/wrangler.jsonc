@@ -9,7 +9,8 @@
 	},
 	"vars": {
 		"ENVIRONMENT": "production",
-		"GITHUB_REPOSITORY": "ThomsenDrake/poke-wilds-gd"
+		"GITHUB_REPOSITORY": "ThomsenDrake/poke-wilds-gd",
+		"PRIVATE_FEEDBACK_REPOSITORY": "ThomsenDrake/poke-wilds-feedback"
 	},
 	"d1_databases": [
 		{
@@ -52,7 +53,11 @@
 			},
 			"vars": {
 				"ENVIRONMENT": "staging",
-				"GITHUB_REPOSITORY": "ThomsenDrake/poke-wilds-gd"
+				"GITHUB_REPOSITORY": "ThomsenDrake/poke-wilds-gd",
+				"PRIVATE_FEEDBACK_REPOSITORY": "ThomsenDrake/poke-wilds-feedback"
+			},
+			"triggers": {
+				"crons": ["17 4 * * *"]
 			},
 			"d1_databases": [
 				{

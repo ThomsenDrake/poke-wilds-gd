@@ -1,8 +1,8 @@
 # Playtest feedback relay
 
-Cloudflare Worker that accepts authenticated release-build reports, stores the
-raw ZIP in a private R2 bucket, and opens one public GitHub issue through a
-repository-scoped GitHub App. The game never receives GitHub credentials.
+Cloudflare Worker that accepts anonymous alpha and legacy invited reports, stores
+the validated ZIP as a private GitHub release asset, and opens one public issue
+through a repository-scoped GitHub App. The game never receives GitHub credentials.
 
 Production and staging are already provisioned. Their successful end-to-end
 canaries created issues #32 and #33, which were closed after verification.
@@ -60,12 +60,30 @@ Worker if that deployment refuses or fails.
    IDs and names in `wrangler.jsonc`.
 2. Apply `migrations/0001_initial.sql` with `wrangler d1 migrations apply` for
    each environment.
-3. Create a GitHub App installed only on `ThomsenDrake/poke-wilds-gd`, granting
-   Metadata read and Issues write. Convert its private key to unencrypted PKCS#8.
-4. Set `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_PRIVATE_KEY`, and
-   `ADMIN_TOKEN` with `wrangler secret put`; never place values in this repo.
-5. Pre-create the `playtest-feedback` and `needs-triage` labels, deploy staging,
-   run the canary, then deploy production.
+3. Before merging this change, create **private** `ThomsenDrake/poke-wilds-feedback`
+   with an initial commit on its default branch. Keep releases mutable (immutable
+   releases would prevent expiry); do not make the repository public or rename it
+   while it holds reports. Restrict read access to maintainers and the Cursor
+   runtime identity. `PRIVATE_FEEDBACK_REPOSITORY` configures the repo separately
+   for staging and production in `wrangler.jsonc`. They default to the same repo
+   with distinct release tags.
+4. Add repository **Contents: read and write** to the existing GitHub App, keep
+   **Issues: read and write** and **Metadata: read**, and accept the new permission
+   on its existing installation. Select both the game and private feedback repos
+   in that installation. The Worker requests a short-lived token limited to
+   issue creation on the game repo and a separate token limited to asset storage on
+   the private repo. No new PAT or Worker secret is required.
+5. Keep the existing `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`,
+   `GITHUB_PRIVATE_KEY` (unencrypted PKCS#8), and `ADMIN_TOKEN` secrets.
+   If provisioning or rotating any existing secret, run
+   `npx wrangler secret put <NAME> --env staging` for staging and
+   `npx wrangler secret put <NAME>` for production from this directory; enter
+   values at the prompt. Never place values in this repo.
+6. Pre-create the `playtest-feedback` and `needs-triage` labels if missing.
+   The merge triggers `feedback-relay-deploy`; have the maintainer authorize
+   staging, verify feedback and private read access with an approved canary,
+   then allow production. If the deployment needs a rerun, dispatch the workflow
+   on `main` so its health verification sees the exact deployed version tag.
 
 The provisioned Workers are:
 
@@ -80,17 +98,38 @@ npx wrangler r2 bucket lifecycle add poke-wilds-feedback-private feedback-artifa
 npx wrangler r2 bucket lifecycle add poke-wilds-feedback-private-staging feedback-artifacts-180d reports/ --expire-days 180 --abort-multipart-days 1
 ```
 
-The daily scheduled handler deletes private bundles after their 180-day expiry in
-deterministic 100-row pages, up to 1,000 objects per run. Each page bulk-deletes R2
-only after an atomic D1 `expiring` claim returns the exact rows it owns, then finishes
-with a guarded `expired` update. Uploads hold a short `uploading` lease before writing
-R2, so either upload or cleanup wins the D1 transition; stale leases and interrupted
-cleanup claims remain eligible for the next run. Stored ISO timestamps are normalized
-through SQLite `datetime()` before comparison.
-A full tenth page emits aggregate-only capacity telemetry. The provisioned R2 lifecycle is the
-authoritative backstop if future global intake exceeds that bounded Worker capacity.
-Expiring and expired report IDs are terminal for uploads and admin downloads, so a
-late client retry cannot recreate or expose an object after cleanup takes ownership.
+One private prerelease per environment, cohort, and UTC admission day keeps
+release creation out of the per-report path. The 200-report daily cohort quota
+keeps each release under GitHub's 1,000-assets limit. The report UUID names the
+asset and the Worker checks its SHA-256 before issue creation and on retry.
+Existing receipts keep their original R2 storage and admin downloads; R2 also
+still serves updater artifacts, and the admin token still protects publisher
+and invite administration. New bundles are read with GitHub access:
+
+```sh
+python3 tools/fetch_feedback_report.py <issue-url>
+```
+
+Use an authenticated `gh` session whose account can read the private repo
+(or a repository-restricted Contents: read token for the Cursor runtime).
+The fetch tool uses the private repository named in the issue marker, including
+for reports stored before a repository change. Use `--repo OWNER/REPO` only to
+require a specific repository.
+
+The daily cron claims expired rows in 100-row pages, deletes GitHub release
+assets or legacy R2 objects, then marks those rows expired. Before deploying
+GitHub-backed storage, verify that the account uses Workers Paid and has not
+set a lower subrequest limit: a full page can require 100 asset DELETE requests
+plus GitHub lookups, which exceeds Workers Free's 50 external subrequests per
+invocation. If the App loses
+access to a former storage repository, the cron logs that repository and
+finalizes its rows so they don't block other deletions. Restore access and
+delete any remaining expired assets in that repository manually. The cron leaves empty
+release/tag metadata. Interrupted claims retry on the next run; a full tenth
+page emits aggregate capacity telemetry. Monitor that telemetry and cleanup
+errors: GitHub assets have no separate lifecycle backstop. R2's existing
+lifecycle remains in place for legacy reports. Terminal report IDs cannot
+be resurrected by a late retry.
 Worker logs contain identifiers, sizes, status, issue numbers, and aggregate cleanup
 counts only.
 

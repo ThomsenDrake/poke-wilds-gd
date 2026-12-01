@@ -37,6 +37,9 @@ jobs:
           context = "Playtest feedback issue %s: %s\nissue_url=%s" % (
               issue_number, issue_title, issue_url
           )
+          context += ("\nIf the issue links a private GitHub bundle, use an authorized GitHub CLI session and run "
+                      "python3 tools/fetch_feedback_report.py %s. Read the verified report.json first. "
+                      "Keep the bundle and its contents private." % issue_url)
           payload = {
               "context": context,
               "issue_url": issue_url,

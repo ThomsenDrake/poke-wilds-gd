@@ -1,4 +1,5 @@
-import { findOrCreateIssue } from "./github";
+import { findOrCreateIssue, type BundleLink } from "./github";
+import { bundleKey, deleteGitHubBundles, isBundleKey, storeGitHubBundle } from "./github_bundles";
 import { badRequest, payloadTooLarge, RelayError } from "./errors";
 import { authorizeReport, reportIdentity } from "./report_access";
 import { constantTimeEqual, inspectBundle, MAX_COMPRESSED_BYTES, MAX_METADATA_BYTES, sha256Hex, validateMetadata } from "./security";
@@ -60,7 +61,10 @@ export async function cleanupExpiredReports(env: Env): Promise<{ batches: number
     ).bind(CLEANUP_PAGE_SIZE).all<{ report_id: string; bundle_key: string }>();
     const rows = claimed.results;
     if (rows.length === 0) return { batches: batch, processed, limited: false };
-    await env.REPORTS.delete(rows.map((row) => row.bundle_key));
+    const keys = rows.map((row) => row.bundle_key);
+    const legacy = keys.filter((key) => !isBundleKey(key));
+    if (legacy.length) await env.REPORTS.delete(legacy);
+    await deleteGitHubBundles(env, keys.filter(isBundleKey));
     await env.DB.prepare(
       "UPDATE reports SET status='expired', updated_at=CURRENT_TIMESTAMP " +
       "WHERE status='expiring' " +
@@ -119,8 +123,9 @@ async function createReport(request: Request, env: Env): Promise<Response> {
       .bind(metadata.report_id, existing.updated_at).run();
   }
   const installHash = await sha256Hex(`${identity.cohortId}:${metadata.install_id}`);
-  const key = `reports/${identity.cohortId}/${metadata.report_id}/bundle.zip`;
-  const expires = new Date(Date.now() + 180 * 86400_000).toISOString();
+  const now = new Date();
+  const key = existing?.bundle_key ?? bundleKey(env, identity.cohortId, metadata.report_id, now);
+  const expires = new Date(now.getTime() + 180 * 86400_000).toISOString();
   if (!existing) {
     const admission = await env.DB.prepare(
       "INSERT OR IGNORE INTO reports(report_id,tester_id,cohort_id,install_id_hash,build_id,status,bundle_key,bundle_sha256,bundle_bytes,expires_at) " +
@@ -146,8 +151,10 @@ async function createReport(request: Request, env: Env): Promise<Response> {
     "UPDATE reports SET status='uploading',updated_at=CURRENT_TIMESTAMP WHERE report_id=? AND status IN ('received','stored')",
   ).bind(metadata.report_id).run();
   if ((uploadClaim.meta.changes ?? 0) !== 1) return await reportStateResponse(env, metadata.report_id);
+  let bundle: BundleLink | undefined;
   try {
-    await env.REPORTS.put(key, bytes, { httpMetadata: { contentType: "application/zip", contentDisposition: `attachment; filename="feedback-${metadata.report_id}.zip"` },
+    if (isBundleKey(key)) bundle = await storeGitHubBundle(env, key, bytes, metadata.bundle_sha256);
+    else await env.REPORTS.put(key, bytes, { httpMetadata: { contentType: "application/zip", contentDisposition: `attachment; filename="feedback-${metadata.report_id}.zip"` },
       customMetadata: { report_id: metadata.report_id, sha256: metadata.bundle_sha256 } });
   } catch (error) {
     await env.DB.prepare("UPDATE reports SET status='received',updated_at=CURRENT_TIMESTAMP WHERE report_id=? AND status='uploading'")
@@ -157,14 +164,19 @@ async function createReport(request: Request, env: Env): Promise<Response> {
   const stored = await env.DB.prepare("UPDATE reports SET status='stored',updated_at=CURRENT_TIMESTAMP WHERE report_id=? AND status='uploading'")
     .bind(metadata.report_id).run();
   if ((stored.meta.changes ?? 0) !== 1) {
-    await env.REPORTS.delete(key);
-    return await reportStateResponse(env, metadata.report_id);
+    const response = await reportStateResponse(env, metadata.report_id);
+    if (!bundle) await env.REPORTS.delete(key);
+    else if (response.status === 410) await deleteGitHubBundles(env, [key]);
+    return response;
   }
   const claim = await env.DB.prepare("UPDATE reports SET status='issuing',updated_at=CURRENT_TIMESTAMP WHERE report_id=? AND status='stored'")
     .bind(metadata.report_id).run();
   if ((claim.meta.changes ?? 0) !== 1) return await reportStateResponse(env, metadata.report_id);
   try {
-    const issue = await findOrCreateIssue(env, metadata, existing?.expires_at ?? expires);
+    const expiry = existing?.expires_at ?? expires;
+    const issue = bundle
+      ? await findOrCreateIssue(env, metadata, expiry, bundle)
+      : await findOrCreateIssue(env, metadata, expiry);
     const completed = await env.DB.prepare(
       "UPDATE reports SET status='completed',issue_number=?,issue_url=?,updated_at=CURRENT_TIMESTAMP WHERE report_id=? AND status='issuing'",
     ).bind(issue.number, issue.html_url, metadata.report_id).run();
@@ -256,6 +268,7 @@ async function adminRoute(request: Request, env: Env, url: URL): Promise<Respons
       .bind(reportMatch[1]).first<{ status: ReportRow["status"]; bundle_key: string; bundle_sha256: string }>();
     if (!row) return json({ ok: false, error: "not_found" }, 404);
     if (row.status === "expiring" || row.status === "expired") return json({ ok: false, error: "artifact_expired" }, 410);
+    if (isBundleKey(row.bundle_key)) return json({ ok: false, error: "not_found" }, 404);
     const object = await env.REPORTS.get(row.bundle_key);
     if (!object) return json({ ok: false, error: "artifact_expired" }, 410);
     return new Response(object.body, { headers: { "Content-Type": "application/zip",

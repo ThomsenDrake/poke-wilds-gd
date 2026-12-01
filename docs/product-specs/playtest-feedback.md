@@ -133,34 +133,42 @@ errors carry their public status from the validation source, so permanent schema
 failures cannot fall into the retryable 5xx class. The relay verifies the
 client hash, EOCD-declared ZIP central directory with matching local headers and CRCs,
 exact entry allowlist, v1 manifest, tester identity, and full bundle/manifest agreement
-before private R2 storage. Idempotent report lookup occurs before an atomic D1 daily
+before private GitHub storage. Idempotent report lookup occurs before an atomic D1 daily
 quota admission, so retries are never rejected solely because the quota filled later. D1
 owns idempotency and the received→uploading→stored→issuing→completed lifecycle. The
 uploading lease and cleanup's atomic `expiring` claim are mutually exclusive D1
-transitions; interrupted/stale leases are recoverable, and cleanup never deletes R2
+transitions; interrupted/stale leases are recoverable, and cleanup never deletes a bundle
 before it owns the row. A
 conditional issuing claim plus the hidden `feedback-report-id` GitHub marker
 prevents retries or crash recovery from opening a second issue.
 An `expiring` or `expired` receipt is terminal: a matching late retry receives HTTP
-410 before R2 or GitHub work, and admin download refuses the bundle as soon as cleanup
-owns the row, so cleanup cannot be undone by a retained local bundle.
+410 before storage or issue work, so cleanup cannot be undone by a retained local
+bundle. Legacy R2 admin downloads refuse a report as soon as cleanup owns the row.
 
-An `issuing` report remains issuing across ambiguous GitHub/R2/D1 failures, so an
+An `issuing` report remains issuing across ambiguous GitHub or D1 failures, so an
 immediate retry receives in-progress rather than risking a second issue. Stale issuing
 reports reconcile by searching the hidden marker before create.
 
-The public issue contains only the sanitized player sentence, tester handle,
-report/build/commit/platform/captured-screen fields, artifact expiry, and the authenticated
-`tools/fetch_feedback_report.py` command. It never links raw artifacts publicly.
+New ZIPs live as release assets in the private repository named by
+`PRIVATE_FEEDBACK_REPOSITORY`. Releases group reports by Worker environment, cohort,
+and UTC admission day; a cohort can admit at most 200 reports per day. D1 retains the
+original destination across retries. The Worker confirms the repository is private,
+then uploads or verifies the matching UUID and SHA-256 before creating the issue.
+The public issue contains the sanitized player sentence, tester handle,
+report/build/commit/platform/captured-screen fields, expiry, and a download link that
+requires private-repository access. No bundle bytes or signed download URLs are public.
 Every untrusted display field is HTML-encoded and Markdown-escaped before issue
 composition, so player comments, headings, fences, or table separators cannot hide or
 restructure the fixed agent handoff.
-R2 objects expire after 180 days through the scheduled cleanup; the issue and D1
-receipt remain. Each daily invocation atomically claims deterministic 100-row pages in
-D1 before bulk-deleting R2 and marking the claim expired, up to 1,000 objects, and emits aggregate-only cap telemetry if a
-full tenth page suggests more work. The provisioned R2 lifecycle is the authoritative
-backstop if future global intake ever exceeds that bounded daily capacity. Relay logs
-contain only report/build identifiers, byte counts, status, and issue number.
+The daily cron deletes GitHub assets after 180 days, leaving the issue, empty
+release/tag metadata, and D1 receipt. It atomically claims 100-row pages, deletes
+the assets or legacy R2 objects, and marks the page expired after deletion.
+Loss of access to a former GitHub storage repository is logged and its rows
+are finalized without blocking other reports; maintainers must delete any
+remaining expired assets there. Interrupted pages retry; at most 1,000 reports
+are processed per run.
+The R2 lifecycle still backs up cleanup for old R2 bundles only. Relay logs contain
+only report/build identifiers, byte counts, status, and issue number.
 
 ## Release and agent workflow
 
@@ -182,8 +190,9 @@ A labeled `playtest-feedback` issue starts the maintainer Cursor Automation
 through `.github/workflows/enqueue-playtest-feedback.yml`. That workflow POSTs
 only `issue_url`, number, and title; the webhook auth key is the
 `CURSOR_AUTOMATION_API_KEY` GitHub Actions secret and never the relay admin
-token. The agent fetches the private bundle with
-`tools/fetch_feedback_report.py` after it starts. Closed canaries and
+token. The agent uses existing GitHub read access and runs
+`python3 tools/fetch_feedback_report.py <issue-url>` after it starts. A pre-cutover R2
+report still needs the legacy relay admin credential. Closed canaries and
 `feedback_not_configured` reports are not a reason to rerun this enqueue.
 
 ### Maintainer: distribute an alpha build
@@ -229,12 +238,12 @@ registration request rejects redirects rather than forwarding its credential to 
 different origin or downgraded transport.
 
 An authorized agent reads the public issue, runs the supplied fetch command,
-and starts at `report.json`. The fetcher refuses an unsafe endpoint before constructing
-the admin-authenticated request and rejects redirects before any credential-bearing
-follow-up, then streams through the private admin route,
-checks the transport hash, safely extracts the allowlisted files into a temporary sibling
-and atomically publishes them only after success, and verifies
-every manifest checksum. The focused `feedback_flow` scenario drives real `F`
+and starts at `report.json`. The fetcher uses authenticated GitHub CLI access to
+download the asset from the private repository named in the issue. Only legacy
+R2 reports use the relay admin credential; that path validates the endpoint and
+rejects redirects. Both paths verify the transport hash, report ID, and every
+manifest checksum before atomically publishing the allowlisted files. The focused
+`feedback_flow` scenario drives real `F`
 input with text-focus suppression from title/menu/storage/camp/waystone/battle/overworld,
 asserts the capture label for every surface, and parses the resulting ZIP through an
 injected transport; it never contacts the relay. `display_matrix` opens the report at

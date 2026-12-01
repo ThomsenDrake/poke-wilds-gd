@@ -4,18 +4,20 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import urllib.error
 import urllib.request
 
 from feedback_endpoint import open_no_redirect, validated_endpoint
-from inspect_feedback_bundle import extract_bundle
+from inspect_feedback_bundle import MAX_COMPRESSED, extract_bundle
 
 REPORT_ID = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.IGNORECASE
@@ -27,12 +29,26 @@ ISSUE_URL = re.compile(
 REPORT_MARKER = re.compile(r"<!--\s*feedback-report-id:(%s)\s*-->" % REPORT_ID.pattern, re.IGNORECASE)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 USER_AGENT = "poke-wilds-feedback-fetch/1.0"
+REPOSITORY = r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*"
+BUNDLE_MARKER = re.compile(r"^<!-- feedback-bundle:(%s):([1-9][0-9]*):([0-9a-f]{64}) -->$" % REPOSITORY, re.MULTILINE)
+
+
+@dataclass(frozen=True)
+class GitHubBundle:
+    repo: str
+    asset_id: str
+    sha256: str
 
 
 def resolve_report_id(report: str, *, urlopen=urllib.request.urlopen) -> str:
     """Return a report UUID directly or resolve it from a public GitHub issue."""
+    return resolve_report(report, urlopen=urlopen)[0]
+
+
+def resolve_report(report: str, repository: str | None = None, *, urlopen=open_no_redirect
+                   ) -> tuple[str, GitHubBundle | None]:
     if REPORT_ID.fullmatch(report):
-        return report.lower()
+        return report.lower(), None
     issue = ISSUE_URL.fullmatch(report)
     if not issue:
         raise ValueError("report must be a feedback report UUID or public GitHub issue URL")
@@ -52,7 +68,33 @@ def resolve_report_id(report: str, *, urlopen=urllib.request.urlopen) -> str:
     markers = REPORT_MARKER.findall(body) if isinstance(body, str) else []
     if len(markers) != 1:
         raise ValueError("GitHub issue is missing a unique feedback report marker")
-    return markers[0].lower()
+    assets = BUNDLE_MARKER.findall(body)
+    if not assets:
+        return markers[0].lower(), None
+    if len(assets) != 1:
+        raise ValueError("GitHub issue does not identify a unique asset")
+    asset_repo = assets[0][0].lower()
+    if repository is not None and asset_repo != repository.lower():
+        raise ValueError("GitHub issue does not identify a unique asset in the configured private feedback repository")
+    if asset_repo.split("/")[0] != issue["owner"].lower() or asset_repo == f'{issue["owner"]}/{issue["repo"]}'.lower():
+        raise ValueError("GitHub issue must point to a separate feedback repository with the same owner")
+    return markers[0].lower(), GitHubBundle(*assets[0])
+
+
+def download_github_bundle(bundle: GitHubBundle, *, run=subprocess.run) -> bytes:
+    command = ["gh", "api", "--hostname", "github.com"]
+    private = run([*command, f"repos/{bundle.repo}", "--jq", ".private"],
+                  check=True, stdout=subprocess.PIPE, timeout=30).stdout
+    if private.strip() != b"true":
+        raise ValueError("GitHub feedback repository is not private")
+    command.append(f"repos/{bundle.repo}/releases/assets/{bundle.asset_id}")
+    size = run([*command, "--jq", ".size"], check=True, stdout=subprocess.PIPE, timeout=30).stdout
+    if not size.strip().isdigit() or not 0 < int(size) <= MAX_COMPRESSED:
+        raise ValueError("GitHub asset exceeds the compressed size limit or has unknown size")
+    with tempfile.TemporaryFile() as downloaded:
+        run([*command, "-H", "Accept: application/octet-stream"], check=True, stdout=downloaded, timeout=60)
+        downloaded.seek(0)
+        return downloaded.read(MAX_COMPRESSED + 1)
 
 
 def transport_hash_matches(payload: bytes, expected: str) -> bool:
@@ -78,34 +120,33 @@ def download_bundle(request: urllib.request.Request, *, urlopen=open_no_redirect
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("report", help="Report UUID or public GitHub issue URL")
-    parser.add_argument("--endpoint", default=os.environ.get("PLAYTEST_FEEDBACK_ENDPOINT", ""))
+    parser.add_argument("report", help="Public feedback issue URL (or legacy R2 report UUID)")
+    parser.add_argument("--repo", help="Require this repository instead of accepting the issue's repository marker")
+    parser.add_argument("--endpoint", default=os.environ.get("PLAYTEST_FEEDBACK_ENDPOINT", ""), help="Legacy R2 reports only")
     parser.add_argument("--output", type=Path, default=Path(".feedback-reports"))
     args = parser.parse_args()
     try:
-        report_id = resolve_report_id(args.report)
-    except ValueError as exc:
-        parser.error(str(exc))
-    token = os.environ.get("PLAYTEST_FEEDBACK_ADMIN_TOKEN", "")
-    if not args.endpoint or not token:
-        parser.error("set PLAYTEST_FEEDBACK_ENDPOINT and PLAYTEST_FEEDBACK_ADMIN_TOKEN")
-    try:
-        request = bundle_request(args.endpoint, report_id, token)
+        report_id, bundle = resolve_report(args.report, args.repo)
     except ValueError as exc:
         parser.error(str(exc))
     try:
-        payload, expected = download_bundle(request)
-    except urllib.error.HTTPError as exc:
-        print(f"feedback download failed: HTTP {exc.code}", file=sys.stderr)
+        if bundle:
+            payload, expected = download_github_bundle(bundle), bundle.sha256
+        else:
+            token = os.environ.get("PLAYTEST_FEEDBACK_ADMIN_TOKEN", "")
+            if not args.endpoint or not token:
+                parser.error("use the issue URL for GitHub assets; legacy R2 reports require PLAYTEST_FEEDBACK_ENDPOINT and PLAYTEST_FEEDBACK_ADMIN_TOKEN")
+            payload, expected = download_bundle(bundle_request(args.endpoint, report_id, token))
+        if not transport_hash_matches(payload, expected):
+            raise ValueError("transport checksum mismatch")
+        destination = args.output / report_id
+        with tempfile.NamedTemporaryFile(suffix=".zip") as temporary:
+            temporary.write(payload)
+            temporary.flush()
+            report = extract_bundle(Path(temporary.name), destination, expected_report_id=report_id)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f"feedback download failed: {exc}", file=sys.stderr)
         return 1
-    if not transport_hash_matches(payload, expected):
-        print("feedback download failed: transport checksum mismatch", file=sys.stderr)
-        return 1
-    destination = args.output / report_id
-    with tempfile.NamedTemporaryFile(suffix=".zip") as temporary:
-        temporary.write(payload)
-        temporary.flush()
-        report = extract_bundle(Path(temporary.name), destination)
     print(f"verified report {report['report_id']} -> {destination.resolve()}")
     return 0
 

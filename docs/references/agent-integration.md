@@ -87,9 +87,11 @@ Agents answer "what is the game doing?" from **structured text**, in this order:
    `vision_review_quarantine` findings. Advisory only: quarantine-FOREVER,
    never promoted to red (see Recipes below).
 6. A packaged playtest report (manifest `[feedback_reports]`) — start at the
-   public issue's report id, run `python3 tools/fetch_feedback_report.py <id>`,
+   public issue URL, run `python3 tools/fetch_feedback_report.py <issue-url>`
+   using a `gh` session with read access to the private feedback repository,
    then read the verified `report.json` before its trace/UI/save/screenshot
-   siblings. The maintainer token stays in the environment and is never echoed.
+   siblings. Keep the ZIP and its contents private. Only older R2 reports need
+   the relay admin token; never echo it.
 
 Screenshots are golden-baseline **verification artifacts**, not a primary
 perception channel: capture paths go in transcripts, never binary image data in

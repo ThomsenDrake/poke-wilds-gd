@@ -1,13 +1,29 @@
 import type { Env, ReportMetadata } from "./types";
 import { issueTitle, sanitizePublicText } from "./security";
-import { upstreamUnavailable } from "./errors";
+import { RelayError, upstreamUnavailable } from "./errors";
 
-let cachedToken = "";
-let cachedUntil = 0;
+const tokens = new Map<string, { token: string; until: number }>();
 const MARKDOWN_DELIMITERS = new Set(Array.from("\\`*_{}[]()#+-.!|~"));
 
-export async function findOrCreateIssue(env: Env, metadata: ReportMetadata, expiresAt: string): Promise<{ number: number; html_url: string }> {
-  const token = await installationToken(env);
+export interface BundleLink {
+  repo: string;
+  id: number;
+  url: string;
+}
+
+export class GitHubAccessError extends RelayError {
+  constructor() {
+    super("github_unavailable", 502);
+  }
+}
+
+export function githubAccessDenied(response: Response): boolean {
+  return response.status === 404 || (response.status === 403 &&
+    response.headers.get("X-RateLimit-Remaining") !== "0" && !response.headers.has("Retry-After"));
+}
+
+export async function findOrCreateIssue(env: Env, metadata: ReportMetadata, expiresAt: string, bundle?: BundleLink): Promise<{ number: number; html_url: string }> {
+  const token = await installationToken(env, env.GITHUB_REPOSITORY, "issues");
   const existing = await findIssue(env, token, metadata.report_id);
   if (existing) return existing;
   const response = await githubFetch(env, `/repos/${env.GITHUB_REPOSITORY}/issues`, token, {
@@ -15,17 +31,22 @@ export async function findOrCreateIssue(env: Env, metadata: ReportMetadata, expi
     body: JSON.stringify({
       title: issueTitle(metadata.message),
       labels: ["playtest-feedback", "needs-triage"],
-      body: issueBody(metadata, expiresAt),
+      body: issueBody(metadata, expiresAt, bundle),
     }),
   });
   if (!response.ok) throw upstreamUnavailable();
   return await response.json() as { number: number; html_url: string };
 }
 
-export function issueBody(metadata: ReportMetadata, expiresAt: string = new Date(Date.now() + 180 * 86400_000).toISOString()): string {
+export function issueBody(metadata: ReportMetadata, expiresAt: string = new Date(Date.now() + 180 * 86400_000).toISOString(), bundle?: BundleLink): string {
 	const expires = new Date(expiresAt).toISOString().slice(0, 10);
 	const screen = markdownText(metadata.game.current_screen);
 	const platform = markdownText(metadata.runtime.os_name);
+  const download = bundle
+    ? `<!-- feedback-bundle:${bundle.repo}:${bundle.id}:${metadata.bundle_sha256} -->\n` +
+      `[Download ZIP (private GitHub repository)](${bundle.url})\n\n` +
+      "`python3 tools/fetch_feedback_report.py <this-issue-url>`\n"
+    : `\`python3 tools/fetch_feedback_report.py ${metadata.report_id}\`\n`;
 	return `<!-- feedback-report-id:${metadata.report_id} -->\n` +
     `## Player report\n\n${markdownText(metadata.message)}\n\n` +
     `## Agent handoff\n\n` +
@@ -36,7 +57,7 @@ export function issueBody(metadata: ReportMetadata, expiresAt: string = new Date
     `| Commit | \`${markdownText(metadata.build.commit_sha)}\` |\n` +
 		`| Platform | ${platform} |\n| Screen | ${screen} |\n\n` +
     `Private reproduction bundle (expires ${expires}):\n\n` +
-    `\`python3 tools/fetch_feedback_report.py ${metadata.report_id}\`\n`;
+    download;
 }
 
 function markdownText(value: string): string {
@@ -54,15 +75,20 @@ async function findIssue(env: Env, token: string, reportId: string): Promise<{ n
   return result.items?.[0] ?? null;
 }
 
-async function installationToken(env: Env): Promise<string> {
-  if (cachedToken && cachedUntil > Date.now() + 60_000) return cachedToken;
+export async function installationToken(env: Env, repo: string, permission: "issues" | "contents"): Promise<string> {
+  const cacheKey = `${env.GITHUB_API_BASE}:${env.GITHUB_APP_ID}:${env.GITHUB_INSTALLATION_ID}:${repo}:${permission}`;
+  const cached = tokens.get(cacheKey);
+  if (cached && cached.until > Date.now() + 60_000) return cached.token;
   const jwt = await appJwt(env.GITHUB_APP_ID, env.GITHUB_PRIVATE_KEY);
-  const response = await githubFetch(env, `/app/installations/${env.GITHUB_INSTALLATION_ID}/access_tokens`, jwt, { method: "POST" });
+  const response = await githubFetch(env, `/app/installations/${env.GITHUB_INSTALLATION_ID}/access_tokens`, jwt, {
+    method: "POST",
+    body: JSON.stringify({ repositories: [repo.split("/")[1]], permissions: { [permission]: "write" } }),
+  });
+  if (githubAccessDenied(response) || response.status === 422) throw new GitHubAccessError();
   if (!response.ok) throw upstreamUnavailable();
   const result = await response.json() as { token: string; expires_at: string };
-  cachedToken = result.token;
-  cachedUntil = Date.parse(result.expires_at);
-  return cachedToken;
+  tokens.set(cacheKey, { token: result.token, until: Date.parse(result.expires_at) });
+  return result.token;
 }
 
 async function appJwt(appId: string, pem: string): Promise<string> {
@@ -82,12 +108,13 @@ function base64Url(bytes: Uint8Array): string {
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
-function githubFetch(env: Env, path: string, token: string, init: RequestInit = {}): Promise<Response> {
+export function githubFetch(env: Env, path: string, token: string, init: RequestInit = {}, upload = false): Promise<Response> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/vnd.github+json");
   headers.set("Authorization", `Bearer ${token}`);
   headers.set("X-GitHub-Api-Version", "2022-11-28");
   headers.set("User-Agent", "poke-wilds-feedback-relay");
-  if (init.body) headers.set("Content-Type", "application/json");
-  return fetch(`${env.GITHUB_API_BASE ?? "https://api.github.com"}${path}`, { ...init, headers });
+  if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  const base = env.GITHUB_API_BASE ?? (upload ? "https://uploads.github.com" : "https://api.github.com");
+  return fetch(`${base}${path}`, { ...init, headers, redirect: "error" });
 }

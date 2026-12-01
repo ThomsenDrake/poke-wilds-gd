@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import configparser
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -20,7 +21,10 @@ import urllib.error
 import urllib.request
 
 from feedback_endpoint import _RejectRedirects, open_no_redirect
-from fetch_feedback_report import bundle_request, download_bundle, resolve_report_id, transport_hash_matches
+from fetch_feedback_report import (
+    GitHubBundle, bundle_request, download_bundle, download_github_bundle, resolve_report,
+    resolve_report_id, transport_hash_matches,
+)
 from inspect_feedback_bundle import extract_bundle, inspect_bundle
 import package_playtest
 
@@ -554,6 +558,55 @@ class FeedbackBundleTests(unittest.TestCase):
             resolve_report_id("https://github.com/example/poke-wilds/issues/42", urlopen=lambda *_args, **_kwargs: Response())
         with self.assertRaisesRegex(ValueError, "UUID or public GitHub issue URL"):
             resolve_report_id("https://github.com/example/poke-wilds/pull/42")
+
+    def test_issue_resolves_only_a_unique_asset_in_the_configured_repo(self) -> None:
+        report_id = "01234567-89ab-cdef-0123-456789abcdef"
+        github = GitHubBundle("example/private", "42", "a" * 64)
+        marker = f"<!-- feedback-bundle:{github.repo}:{github.asset_id}:{github.sha256} -->"
+        url = "https://github.com/example/poke-wilds/issues/42"
+
+        def open_with(asset_marker):
+            data = json.dumps({"body": f"<!-- feedback-report-id:{report_id} -->\n{asset_marker}"}).encode()
+            return lambda *_args, **_kwargs: io.BytesIO(data)
+
+        self.assertEqual(resolve_report(url, github.repo, urlopen=open_with(marker)), (report_id, github))
+        self.assertEqual(resolve_report(url, urlopen=open_with(marker)), (report_id, github))
+        with self.assertRaisesRegex(ValueError, "configured private feedback repository"):
+            resolve_report(url, "example/other", urlopen=open_with(marker))
+        with self.assertRaisesRegex(ValueError, "unique asset"):
+            resolve_report(url, github.repo, urlopen=open_with(marker + "\n" + marker))
+        for target in ("unrelated/private", "example/poke-wilds"):
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, "separate feedback repository"):
+                resolve_report(url, urlopen=open_with(marker.replace(github.repo, target)))
+
+    def test_github_download_uses_gh_and_rejects_oversized_assets_before_download(self) -> None:
+        bundle = GitHubBundle("example/private", "42", "a" * 64)
+        commands = []
+
+        def run(args, *, check, stdout, timeout):
+            commands.append(args)
+            self.assertTrue(check and timeout)
+            if args[-1] == ".private":
+                return SimpleNamespace(stdout=b"true\n")
+            if "--jq" in args:
+                return SimpleNamespace(stdout=b"3\n")
+            stdout.write(b"ZIP")
+
+        self.assertEqual(download_github_bundle(bundle, run=run), b"ZIP")
+        base = ["gh", "api", "--hostname", "github.com", "repos/example/private/releases/assets/42"]
+        self.assertEqual(commands, [base[:4] + ["repos/example/private", "--jq", ".private"],
+                                    base + ["--jq", ".size"], base + ["-H", "Accept: application/octet-stream"]])
+        oversize = mock.Mock(side_effect=[SimpleNamespace(stdout=b"true"), SimpleNamespace(stdout=b"16777217")])
+        with self.assertRaisesRegex(ValueError, "size limit"):
+            download_github_bundle(bundle, run=oversize)
+        self.assertEqual(oversize.call_count, 2)
+
+    def test_github_download_refuses_a_public_repository_before_requesting_the_asset(self) -> None:
+        bundle = GitHubBundle("example/private", "42", "a" * 64)
+        public = mock.Mock(return_value=SimpleNamespace(stdout=b"false"))
+        with self.assertRaisesRegex(ValueError, "repository is not private"):
+            download_github_bundle(bundle, run=public)
+        public.assert_called_once()
 
 
 def _central_offset(payload: bytes) -> int:

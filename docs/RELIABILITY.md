@@ -332,10 +332,12 @@ Sidecar publication checks the write and flush result before its atomic rename. 
 outbox publishes metadata last as an atomic commit marker, so retry sees only complete
 ZIP/route/metadata sets and preserves malformed/incomplete entries outside the active queue.
 The relay's cross-store retention race is pinned at the D1 ownership boundary: report
-uploads must claim `uploading` before R2, scheduled cleanup atomically claims
+uploads must claim `uploading` before private GitHub or legacy R2 writes, and scheduled cleanup atomically claims
 `expiring` rows before deletion, and a stale upload read that loses that transition
-returns 410 without an R2 write. Cleanup failures leave the claim retryable, stale
-active leases are recoverable, and admin downloads refuse both retention-terminal states.
+returns 410 without uploading. Cleanup tests pin mixed GitHub/R2 expiry and retries
+after partial failure. Stale active leases are recoverable, and legacy admin downloads
+refuse both retention-terminal states. GitHub storage tests pin private visibility,
+release/asset reuse, and digest verification before issue creation.
 Packaging/fetch tests reject non-HTTPS endpoints and every redirect before either admin
 credential can be forwarded, and hold a
 cross-platform advisory lock across the shared build-metadata write/export/cleanup

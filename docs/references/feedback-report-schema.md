@@ -17,6 +17,12 @@ Bundle v1 is a ZIP with this exact entry allowlist:
 | `screenshot.png` | no | Pre-dialog root viewport; omitted when unavailable. |
 | `README.txt` | yes | One-paragraph agent handoff. |
 
+Storage does not change schema v1. New public issue handoffs include a private
+GitHub asset link and a `feedback-bundle` marker with the repository, asset ID,
+and full ZIP SHA-256. The fetch tool verifies that digest and the issue's report
+ID before extracting the ZIP. Older issue handoffs without this marker use the
+legacy authenticated relay download and its `X-Content-SHA256` header.
+
 `report.json` is a JSON object with `schema_version: 1`, `report_id` (UUID text),
 `created_at_utc`, `message`, `tester_id`, `install_id`, `build`, `runtime`,
 `game`, `capture`, and `artifacts`. `artifacts` excludes `report.json` to avoid a

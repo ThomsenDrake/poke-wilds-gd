@@ -219,8 +219,10 @@ def _validate_local_header(raw: bytes, info: zipfile.ZipInfo) -> None:
         raise ValueError("local header mismatch")
 
 
-def extract_bundle(path: Path, destination: Path, *, write_bytes=None, replace=None) -> dict:
+def extract_bundle(path: Path, destination: Path, *, write_bytes=None, replace=None, expected_report_id=None) -> dict:
     report = inspect_bundle(path)
+    if expected_report_id is not None and report["report_id"] != expected_report_id:
+        raise ValueError("bundle report ID does not match the issue")
     if destination.exists() or destination.is_symlink():
         raise ValueError("extraction destination already exists")
     writer = write_bytes or Path.write_bytes
