@@ -127,12 +127,18 @@ static func audit(gen, seed: int, species: Dictionary, is_viable: Callable) -> D
 		"detail": "Flood-fill reachability from spawn to each origin landmark (reachable = on foot; field_move_only = requires cut/smash/surf; unreachable = blocked even with all field moves)."})
 	var fm_only_keys: Array = landmark_reach["field_move_only"]
 	if not fm_only_keys.is_empty():
-		advisory.append({"kind": "landmark_field_move_only", "value": fm_only_keys,
+		var fm_only_tagged: Array = []
+		for k in fm_only_keys:
+			fm_only_tagged.append("seed %d: %s" % [seed, str(k)])
+		advisory.append({"kind": "landmark_field_move_only", "value": fm_only_tagged, "merge": "union",
 			"detail": "Origin landmark(s) reachable from spawn only with field moves (cut/smash/surf)."})
 	var unreachable_keys: Array = landmark_reach["unreachable"]
 	enforcing["landmarks_unreachable"] = unreachable_keys.size()
 	if not unreachable_keys.is_empty():
-		advisory.append({"kind": "landmark_unreachable", "value": unreachable_keys,
+		var unreachable_tagged: Array = []
+		for k in unreachable_keys:
+			unreachable_tagged.append("seed %d: %s" % [seed, str(k)])
+		advisory.append({"kind": "landmark_unreachable", "value": unreachable_tagged, "merge": "union",
 			"detail": "Origin landmark(s) unreachable from spawn even with all field moves (e.g., impassable non-field-move prop sealing the sole entry)."})
 
 	var dungeon_unreachable := _audit_dungeon_entrance_reachability(reach_gen, reach_spawn, DungeonMaps.entrances_for_world(seed), failures)

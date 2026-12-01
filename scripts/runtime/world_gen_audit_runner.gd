@@ -83,22 +83,31 @@ static func _worst(cur: Variant, new: Variant) -> Variant:
 
 
 # De-duplicate a per-seed advisory by kind: `seeds` lists every seed the finding OCCURRED on;
-# numeric values fold to the WORST (max); dict/array values keep the FIRST seed's value and
-# `value_seed` names which seed the shown value is from (representative — the per-seed detail
-# rides the JSON artifact), so a dict-valued finding never masquerades as an all-seed aggregate.
+# numeric values fold to the WORST (max); arrays with `merge == "union"` concatenate unique
+# entries across every affected seed; other dict/array values keep the FIRST seed's value and
+# `value_seed` names which seed the shown value is from (representative), so a single-seed
+# dict never masquerades as an all-seed aggregate.
 static func _merge_advisory(agg: Dictionary, advisories: Array, seed_value: int) -> void:
 	for item in advisories:
 		var kind := str(item.get("kind", "finding"))
+		var union_arrays := str(item.get("merge", "")) == "union"
 		if not agg.has(kind):
 			var entry: Dictionary = item.duplicate(true)
+			entry.erase("merge")
 			entry["seeds"] = [seed_value]
-			entry["value_seed"] = seed_value
+			if not union_arrays:
+				entry["value_seed"] = seed_value
 			agg[kind] = entry
 			continue
 		var existing: Dictionary = agg[kind]
 		(existing["seeds"] as Array).append(seed_value)
 		var cur: Variant = existing.get("value", null)
 		var new: Variant = item.get("value", null)
-		if (cur is int or cur is float) and (new is int or new is float) and float(new) > float(cur):
+		if union_arrays and cur is Array and new is Array:
+			var merged: Array = cur as Array
+			for v in new:
+				if not merged.has(v):
+					merged.append(v)
+		elif (cur is int or cur is float) and (new is int or new is float) and float(new) > float(cur):
 			existing["value"] = maxi(int(cur), int(new)) if (cur is int and new is int) else maxf(float(cur), float(new))
 			existing["value_seed"] = seed_value
