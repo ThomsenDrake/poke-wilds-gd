@@ -49,6 +49,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 tools/check_repo_contracts.py
+      - run: python3 tools/test_doc_reviews.py
       - run: python3 tools/check_architecture.py
       - run: python3 tools/check_quality_docs.py
       - if: github.event_name == 'pull_request'

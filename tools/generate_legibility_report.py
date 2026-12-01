@@ -251,12 +251,13 @@ def rubric_coverage_section() -> tuple[list[str], int, int]:
 
 
 def generate(output_path: Path) -> int:
+    overdue_reviews: list[str] = []
     checks = {
-        "repo_contracts": check_repo_contracts.run(),
+        "repo_contracts": check_repo_contracts.run(overdue_reviews=overdue_reviews),
         "architecture": check_architecture.run(),
         "quality_docs": check_quality_docs.run(),
     }
-    findings = sum(len(items) for items in checks.values())
+    gated_findings = sum(len(items) for items in checks.values())
     contrast_lines, contrast_low = contrast_section()
     cvd_lines, cvd_collapses = cvd_section()
     rubric_lines, rubric_gap_groups, rubric_unanswered = rubric_coverage_section()
@@ -276,7 +277,9 @@ def generate(output_path: Path) -> int:
         "# Legibility Report",
         "",
         f"- Generated at: {timestamp}",
-        f"- Total findings: {findings}",
+        f"- Total findings: {gated_findings + len(overdue_reviews)}",
+        f"- Gated findings: {gated_findings}",
+        f"- Overdue doc reviews (advisory): {len(overdue_reviews)}",
         f"- contrast_low findings (advisory, quarantine-tier): {contrast_low}",
         f"- cvd_collapse findings (accessibility evidence, quarantine-forever): {cvd_collapses}",
         f"- rubric_coverage gaps (advisory, never red): {rubric_gap_groups} shot-group(s), "
@@ -295,6 +298,12 @@ def generate(output_path: Path) -> int:
             lines.append(f"- {issue}")
         lines.append("")
 
+    lines.extend(["## Overdue Doc Reviews (Advisory)", ""])
+    lines.extend(f"- {issue}" for issue in overdue_reviews)
+    if not overdue_reviews:
+        lines.append("No overdue reviews.")
+    lines.append("")
+
     lines.extend(contrast_lines)
     lines.extend(cvd_lines)
     lines.extend(rubric_lines)
@@ -302,13 +311,14 @@ def generate(output_path: Path) -> int:
     lines.extend(ssim_lines)
 
     output_path.write_text("\n".join(lines), encoding="utf-8")
-    return findings
+    return gated_findings
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, help="Where to write the markdown report.")
-    parser.add_argument("--fail-on-findings", action="store_true")
+    parser.add_argument("--fail-on-findings", action="store_true",
+                        help="Exit nonzero only for gated findings.")
     args = parser.parse_args()
 
     findings = generate(Path(args.output))
