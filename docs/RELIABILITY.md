@@ -462,6 +462,10 @@ Run `overworld_step` and `wild_battle` together after touching player animation 
 
 ## Automated playtests
 
+For the `storage_flow` mouse-confirm check, look for `storage_mouse_fallback`
+before the `mon_released` event for Pikachu and `release_mouse_ok: true` in
+`storage_flow_passed`. A quarantined result is not a pass.
+
 ```bash
 python3 tools/run_playtests.py                    # journey, soak, and all four audits
 python3 tools/run_playtests.py --include-smoke    # everything plus smoke scenarios and visual_sweep
