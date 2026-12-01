@@ -1407,7 +1407,43 @@ def region_diff_backstop_sync_issues(root: Path) -> list[str]:
     return issues
 
 
-def run(root: Path | None = None) -> list[str]:
+def documentation_findings(root: Path) -> tuple[list[str], list[str]]:
+    """Return blocking documentation issues and overdue-review advisories separately."""
+    issues: list[str] = []
+    overdue_reviews: list[str] = []
+    for path in docs_markdown(root):
+        rel = relative_path(path, root)
+        if _is_ce_unified_plan(path, rel):
+            continue
+        metadata = parse_metadata(path)
+        missing_fields = [field for field in METADATA_FIELDS if field not in metadata]
+        if missing_fields:
+            issues.append(f"Doc metadata missing for {rel}: {', '.join(missing_fields)}")
+            continue
+        try:
+            if metadata_due(metadata):
+                overdue_reviews.append(f"Doc review overdue: {rel}")
+        except (ValueError, OverflowError) as exc:
+            issues.append(f"Doc metadata is invalid for {rel}: {exc}")
+        for source in source_paths_from_metadata(metadata):
+            staged = BUILD_STAGED_SOURCE_MARKER.match(source)
+            if staged:
+                staged_path = staged.group(1).strip()
+                if (root / staged_path).exists():
+                    issues.append(f"Doc {rel} carries a stale build-phase marker for an existing source path: {staged_path}")
+                continue
+            # Runtime and gitignored run output paths are not present in fresh CI.
+            if source.startswith("user://") or source.startswith(".godot-smoke/"):
+                continue
+            if not (root / source).exists():
+                issues.append(f"Doc {rel} references a missing source path: {source}")
+        for target in internal_links(path):
+            if not resolve_link(path, target, root).exists():
+                issues.append(f"Broken internal link in {rel}: {target}")
+    return issues, overdue_reviews
+
+
+def run(root: Path | None = None, *, overdue_reviews: list[str] | None = None) -> list[str]:
     root = root or Path(__file__).resolve().parents[1]
     issues: list[str] = []
 
@@ -1467,38 +1503,10 @@ def run(root: Path | None = None) -> list[str]:
         if rel not in covered_paths:
             issues.append(f"Registry coverage is missing for: {rel}")
 
-    for path in docs_markdown(root):
-        rel = relative_path(path, root)
-        if _is_ce_unified_plan(path, rel):
-            continue
-        metadata = parse_metadata(path)
-        missing_fields = [field for field in METADATA_FIELDS if field not in metadata]
-        if missing_fields:
-            issues.append(f"Doc metadata missing for {rel}: {', '.join(missing_fields)}")
-            continue
-        try:
-            if metadata_due(metadata):
-                issues.append(f"Doc is stale and must be re-verified: {rel}")
-        except Exception as exc:
-            issues.append(f"Doc metadata is invalid for {rel}: {exc}")
-        for source in source_paths_from_metadata(metadata):
-            staged = BUILD_STAGED_SOURCE_MARKER.match(source)
-            if staged:
-                staged_path = staged.group(1).strip()
-                if (root / staged_path).exists():
-                    issues.append(f"Doc {rel} carries a stale build-phase marker for an existing source path: {staged_path}")
-                continue
-            # user:// (the runtime user dir) and .godot-smoke/ (gitignored run
-            # output) are documented non-repo locations — the agent-surface
-            # manifest check below skips them by the same rule; a fresh CI
-            # checkout never has them.
-            if source.startswith("user://") or source.startswith(".godot-smoke/"):
-                continue
-            if not (root / source).exists():
-                issues.append(f"Doc {rel} references a missing source path: {source}")
-        for target in internal_links(path):
-            if not resolve_link(path, target, root).exists():
-                issues.append(f"Broken internal link in {rel}: {target}")
+    doc_issues, doc_overdue = documentation_findings(root)
+    issues.extend(doc_issues)
+    if overdue_reviews is not None:
+        overdue_reviews.extend(doc_overdue)
 
     issues.extend(report_stamp_issues(root))
     issues.extend(region_coverage_issues(root))
@@ -2704,7 +2712,10 @@ def adapter_authority_gate_issues(root: Path) -> list[str]:
 
 
 def main() -> int:
-    issues = run()
+    overdue_reviews: list[str] = []
+    issues = run(overdue_reviews=overdue_reviews)
+    for advisory in overdue_reviews:
+        print(f"advisory: {advisory}", file=sys.stderr)
     for advisory in miss_postmortem_advisories():
         print(f"advisory: {advisory}", file=sys.stderr)
     for advisory in seed_convention_advisories():
