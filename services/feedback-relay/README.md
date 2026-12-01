@@ -115,7 +115,10 @@ Use an authenticated `gh` session whose account can read the private repo
 With a nondefault repository, pass `--repo OWNER/REPO` to the fetch tool.
 
 The daily cron claims expired rows in 100-row pages, deletes GitHub release
-assets or legacy R2 objects, then marks those rows expired. It leaves empty
+assets or legacy R2 objects, then marks those rows expired. If the App loses
+access to a former storage repository, the cron logs that repository and
+finalizes its rows so they don't block other deletions. Restore access and
+delete any remaining expired assets in that repository manually. The cron leaves empty
 release/tag metadata. Interrupted claims retry on the next run; a full tenth
 page emits aggregate capacity telemetry. Monitor that telemetry and cleanup
 errors: GitHub assets have no separate lifecycle backstop. R2's existing

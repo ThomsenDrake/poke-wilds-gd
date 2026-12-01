@@ -1,5 +1,5 @@
 import { upstreamUnavailable } from "./errors";
-import { githubFetch, installationToken, type BundleLink } from "./github";
+import { GitHubAccessError, githubAccessDenied, githubFetch, installationToken, type BundleLink } from "./github";
 import type { Env } from "./types";
 
 const REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/;
@@ -32,7 +32,11 @@ function locate(env: Env, key: string): Location {
 
 async function privateGitHub(env: Env, repo: string): Promise<GitHub> {
   const token = await installationToken(env, repo, "contents");
-  const api: GitHub = (path, init, upload) => githubFetch(env, `/repos/${repo}${path}`, token, init, upload);
+  const api: GitHub = async (path, init, upload) => {
+    const response = await githubFetch(env, `/repos/${repo}${path}`, token, init, upload);
+    if (githubAccessDenied(response) && (response.status !== 404 || path === "")) throw new GitHubAccessError();
+    return response;
+  };
   const response = await api("");
   if (!response.ok || (await response.json() as { private?: boolean }).private !== true) throw upstreamUnavailable();
   return api;
@@ -55,10 +59,11 @@ async function releaseId(api: GitHub, tag: string, create: boolean): Promise<num
   return release.id;
 }
 
-async function assets(api: GitHub, id: number): Promise<Asset[]> {
+async function assets(api: GitHub, id: number, cleanup = false): Promise<Asset[]> {
   const all: Asset[] = [];
   for (let page = 1; page <= 10; page += 1) {
     const response = await api(`/releases/${id}/assets?per_page=100&page=${page}`);
+    if (cleanup && response.status === 404) return [];
     if (!response.ok) throw upstreamUnavailable();
     const results = await response.json() as Asset[];
     all.push(...results);
@@ -101,23 +106,30 @@ export async function storeGitHubBundle(env: Env, key: string, bytes: Uint8Array
 }
 
 export async function deleteGitHubBundles(env: Env, keys: string[]): Promise<void> {
-  const repositories = new Map<string, GitHub>();
+  const repositories = new Map<string, GitHub | null>();
   const releases = new Map<string, Asset[]>();
   for (const key of keys) {
     const { repo, tag, name } = locate(env, key);
-    let api = repositories.get(repo);
-    if (!api) {
-      api = await privateGitHub(env, repo);
-      repositories.set(repo, api);
+    try {
+      let api = repositories.get(repo);
+      if (api === null) continue;
+      if (!api) {
+        api = await privateGitHub(env, repo);
+        repositories.set(repo, api);
+      }
+      const release = `${repo}:${tag}`;
+      let entries = releases.get(release);
+      if (!entries) {
+        const id = await releaseId(api, tag, false);
+        entries = id === null ? [] : await assets(api, id, true);
+        releases.set(release, entries);
+      }
+      const entry = entries.find((asset) => asset.name === name);
+      if (entry) await deleteAsset(api, entry.id);
+    } catch (error) {
+      if (!(error instanceof GitHubAccessError) || repo.toLowerCase() === env.PRIVATE_FEEDBACK_REPOSITORY?.toLowerCase()) throw error;
+      repositories.set(repo, null);
+      console.warn(JSON.stringify({ event: "feedback_cleanup_repository_inaccessible", repository: repo }));
     }
-    const release = `${repo}:${tag}`;
-    let entries = releases.get(release);
-    if (!entries) {
-      const id = await releaseId(api, tag, false);
-      entries = id === null ? [] : await assets(api, id);
-      releases.set(release, entries);
-    }
-    const entry = entries.find((asset) => asset.name === name);
-    if (entry) await deleteAsset(api, entry.id);
   }
 }

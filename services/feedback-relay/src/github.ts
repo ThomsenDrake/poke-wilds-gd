@@ -1,6 +1,6 @@
 import type { Env, ReportMetadata } from "./types";
 import { issueTitle, sanitizePublicText } from "./security";
-import { upstreamUnavailable } from "./errors";
+import { RelayError, upstreamUnavailable } from "./errors";
 
 const tokens = new Map<string, { token: string; until: number }>();
 const MARKDOWN_DELIMITERS = new Set(Array.from("\\`*_{}[]()#+-.!|~"));
@@ -9,6 +9,17 @@ export interface BundleLink {
   repo: string;
   id: number;
   url: string;
+}
+
+export class GitHubAccessError extends RelayError {
+  constructor() {
+    super("github_unavailable", 502);
+  }
+}
+
+export function githubAccessDenied(response: Response): boolean {
+  return response.status === 404 || (response.status === 403 &&
+    response.headers.get("X-RateLimit-Remaining") !== "0" && !response.headers.has("Retry-After"));
 }
 
 export async function findOrCreateIssue(env: Env, metadata: ReportMetadata, expiresAt: string, bundle?: BundleLink): Promise<{ number: number; html_url: string }> {
@@ -73,6 +84,7 @@ export async function installationToken(env: Env, repo: string, permission: "iss
     method: "POST",
     body: JSON.stringify({ repositories: [repo.split("/")[1]], permissions: { [permission]: "write" } }),
   });
+  if (githubAccessDenied(response) || response.status === 422) throw new GitHubAccessError();
   if (!response.ok) throw upstreamUnavailable();
   const result = await response.json() as { token: string; expires_at: string };
   tokens.set(cacheKey, { token: result.token, until: Date.parse(result.expires_at) });

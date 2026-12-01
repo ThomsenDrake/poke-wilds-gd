@@ -7,7 +7,10 @@ import type { Env } from "../src/types";
 const findOrCreateIssue = vi.hoisted(() => vi.fn());
 const storeGitHubBundle = vi.hoisted(() => vi.fn());
 const deleteGitHubBundles = vi.hoisted(() => vi.fn());
-vi.mock("../src/github", () => ({ findOrCreateIssue }));
+const installationToken = vi.hoisted(() => vi.fn());
+vi.mock("../src/github", async (importOriginal) => ({
+  ...await importOriginal<typeof import("../src/github")>(), findOrCreateIssue, installationToken,
+}));
 vi.mock("../src/github_bundles", async (importOriginal) => ({
   ...await importOriginal<typeof import("../src/github_bundles")>(), storeGitHubBundle, deleteGitHubBundles,
 }));
@@ -560,6 +563,42 @@ describe("expired report cleanup", () => {
     expect(deleteGitHubBundles).toHaveBeenLastCalledWith(harness.env, [githubKey]);
     expect(harness.deleted).toHaveBeenLastCalledWith([rows[0].bundle_key]);
     expect(harness.updated).toEqual([["report-0", "github-report"]]);
+  });
+
+  it.each([403, 404, 422])("drains later rows and pages when old storage loses access (%i)", async (status) => {
+    const bundles = await vi.importActual<typeof import("../src/github_bundles")>("../src/github_bundles");
+    const { GitHubAccessError } = await import("../src/github");
+    deleteGitHubBundles.mockImplementation(bundles.deleteGitHubBundles);
+    installationToken.mockReset().mockResolvedValue("repo-token");
+    const oldKey = githubKey.replace("private-feedback:", "old-feedback:");
+    if (status === 422) installationToken.mockRejectedValueOnce(new GitHubAccessError());
+    const asset = { id: 42, name: `${githubKey.split(":").at(-1)}.zip` };
+    const fetch = vi.fn(async (url: string, request: RequestInit) => {
+      if (url.endsWith("/old-feedback")) return new Response(null, { status });
+      if (request.method === "DELETE") return new Response(null, { status: 204 });
+      if (url.endsWith("/private-feedback")) return Response.json({ private: true });
+      if (url.includes("/releases/tags/")) return Response.json({ id: 7 });
+      return Response.json([asset]);
+    });
+    const first = [
+      { report_id: "old", bundle_key: oldKey },
+      { report_id: "current", bundle_key: githubKey },
+      ...cleanupRows(98, 0),
+    ];
+    const second = cleanupRows(1, 98);
+    const harness = cleanupHarness([first, second]);
+    vi.stubGlobal("fetch", fetch);
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      await expect(cleanupExpiredReports(harness.env)).resolves.toEqual({ batches: 2, processed: 101, limited: false });
+      expect(harness.updated).toEqual([first.map((row) => row.report_id), ["report-98"]]);
+      expect(fetch).toHaveBeenCalledWith(expect.stringContaining("/private-feedback/releases/assets/42"),
+        expect.objectContaining({ method: "DELETE" }));
+      expect(warning).toHaveBeenCalledWith(expect.stringContaining("feedback_cleanup_repository_inaccessible"));
+    } finally {
+      warning.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 
   it("does not touch R2 when the cleanup claim fails", async () => {

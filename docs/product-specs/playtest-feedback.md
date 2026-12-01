@@ -162,8 +162,11 @@ composition, so player comments, headings, fences, or table separators cannot hi
 restructure the fixed agent handoff.
 The daily cron deletes GitHub assets after 180 days, leaving the issue, empty
 release/tag metadata, and D1 receipt. It atomically claims 100-row pages, deletes
-the assets or legacy R2 objects, and marks the page expired only after deletion
-succeeds. Interrupted pages retry; at most 1,000 reports are processed per run.
+the assets or legacy R2 objects, and marks the page expired after deletion.
+Loss of access to a former GitHub storage repository is logged and its rows
+are finalized without blocking other reports; maintainers must delete any
+remaining expired assets there. Interrupted pages retry; at most 1,000 reports
+are processed per run.
 The R2 lifecycle still backs up cleanup for old R2 bundles only. Relay logs contain
 only report/build identifiers, byte counts, status, and issue number.
 
