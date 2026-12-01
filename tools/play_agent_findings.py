@@ -225,7 +225,10 @@ def detect_anomalies(
                 if capable is not None and prev_faced not in capable:
                     harvest_expect = False
             expect = screen in OVERLAY_SCREENS or harvest_expect
-            if expect:
+            prev_screen = _screen_labels(previous).get("obs")
+            observed_screen = labels.get("obs")
+            screen_changed = bool(prev_screen and observed_screen and prev_screen != observed_screen)
+            if expect and not screen_changed:
                 gameplay = [
                     _event_name(record) for record in new_events
                     if _event_name(record) not in IGNORE_GAMEPLAY_EVENTS

@@ -293,6 +293,21 @@ class PlayAgentFindingsTests(unittest.TestCase):
             detect_anomalies(empty, previous=empty_prev, last_command=command),
         )
 
+    def test_confirm_bag_transition_counts_without_a_gameplay_event(self) -> None:
+        command = {"id": "t7", "action": "press", "payload": {"input": "action_a"}}
+        after = _obs(screen="bag", monitors={"game/current_screen": "bag"}, ui_tree={"screen": "bag"},
+                     faced_action="")
+        after["trace_tail"].append({
+            "event": "play_agent_step_applied", "ts_msec": 9,
+            "payload": {"id": "t7", "action": "press"},
+        })
+        for prev_screen, swallowed in (("menu", False), ("bag", True), ("loop", True), ("", True)):
+            with self.subTest(prev_screen=prev_screen):
+                previous = _obs(screen=prev_screen, monitors={"game/current_screen": prev_screen},
+                                ui_tree={"screen": prev_screen}, faced_action="")
+                found = detect_anomalies(after, previous=previous, last_command=command)
+                self.assertEqual("input_swallowed:action_a" in found, swallowed)
+
     def test_input_swallowed_quiet_when_party_cannot_use_harvest(self) -> None:
         from play_agent_findings import detect_anomalies
         previous = _obs(faced_action="dig")
