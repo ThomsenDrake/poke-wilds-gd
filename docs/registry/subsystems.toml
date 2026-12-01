@@ -1011,6 +1011,7 @@ code_paths = [
   "scripts/ui/storage_screen_stage.gd",
   "scripts/app/storage_flow_scenario.gd",
   "scripts/app/storage_flow_party_checks.gd",
+  # The mouse check completes the synthetic click before confirming Release.
   "scripts/app/storage_release_mouse_check.gd",
   "scripts/app/smoke_tap.gd",
   "scripts/app/visual_sweep_storage.gd",

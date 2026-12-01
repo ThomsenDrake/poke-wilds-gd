@@ -1,7 +1,7 @@
 Status: current
 Last verified: 2026-09-11
 Review cadence days: 14
-Source paths: .github/workflows/feedback-relay-deploy.yml, .github/workflows/playtest-release.yml, .github/workflows/public-release.yml, .github/workflows/enqueue-playtest-feedback.yml, tools/setup_worktree.py, tools/test_setup_worktree.py, tools/setup_codex_cloud.sh, tools/test_setup_codex_cloud.py, tools/run_codex_cloud_visuals.sh, tools/test_run_codex_cloud_visuals.py, tools/probe_command_code.py, tools/test_probe_command_code.py, tools/ensure_cloud_display.sh, tools/test_ensure_cloud_display.py, tools/vlm_reviewer.py, tools/test_vlm_reviewer_command_code.py, tools/test_feedback_bundle.py, tools/publish_update.py, tools/test_publish_update.py, tools/update_manifest.py, tools/update_apply.py, tools/feedback_endpoint.py, tools/fetch_feedback_report.py, tools/inspect_feedback_bundle.py, tools/check_repo_contracts.py, tools/legibility_lib.py, tools/check_architecture.py, tools/check_quality_docs.py, tools/check_change_contract.py, tools/verify_all.py, tools/run_playtests.py, tools/godot_dap_smoketest.py, tools/play_agent_loop.py, tools/play_agent_findings.py, tools/test_play_agent_loop.py, tools/test_play_agent_findings.py, tools/test_agent_step_contract.py, docs/references/agent-step-bridge.md, tools/cloud_env.py, tools/determinism_verify.py, tools/visual_region_diff.py, tools/visual_explain.py, tools/contrast_check.py, tools/cvd_sim.py, tools/vision_review.py, tools/art_geometry.py, tools/generate_legibility_report.py, tools/png_canvas.py, tools/graduation_ledger.py, tools/vision_metrics.py, docs/registry/art-anchors.toml, docs/registry/agent-surface.toml, docs/references/miss-postmortem-protocol.md, docs/references/agent-integration.md, docs/generated/miss-postmortems.json, LICENSING.md, THIRD_PARTY.md
+Source paths: .github/workflows/feedback-relay-deploy.yml, .github/workflows/playtest-release.yml, .github/workflows/public-release.yml, .github/workflows/enqueue-playtest-feedback.yml, tools/setup_worktree.py, tools/test_setup_worktree.py, tools/setup_codex_cloud.sh, tools/test_setup_codex_cloud.py, tools/run_codex_cloud_visuals.sh, tools/test_run_codex_cloud_visuals.py, tools/probe_command_code.py, tools/test_probe_command_code.py, tools/ensure_cloud_display.sh, tools/test_ensure_cloud_display.py, tools/vlm_reviewer.py, tools/test_vlm_reviewer_command_code.py, tools/test_feedback_bundle.py, tools/publish_update.py, tools/test_publish_update.py, tools/update_manifest.py, tools/update_apply.py, tools/feedback_endpoint.py, tools/fetch_feedback_report.py, tools/inspect_feedback_bundle.py, tools/check_repo_contracts.py, tools/legibility_lib.py, tools/check_architecture.py, tools/check_quality_docs.py, tools/check_change_contract.py, tools/verify_all.py, tools/run_playtests.py, tools/playtest_run.py, tools/test_playtest_run.py, tools/godot_dap_smoketest.py, tools/play_agent_loop.py, tools/play_agent_findings.py, tools/test_play_agent_loop.py, tools/test_play_agent_findings.py, tools/test_agent_step_contract.py, docs/references/agent-step-bridge.md, tools/cloud_env.py, tools/determinism_verify.py, tools/visual_region_diff.py, tools/visual_explain.py, tools/contrast_check.py, tools/cvd_sim.py, tools/vision_review.py, tools/art_geometry.py, tools/generate_legibility_report.py, tools/png_canvas.py, tools/graduation_ledger.py, tools/vision_metrics.py, docs/registry/art-anchors.toml, docs/registry/agent-surface.toml, docs/references/miss-postmortem-protocol.md, docs/references/agent-integration.md, docs/generated/miss-postmortems.json, LICENSING.md, THIRD_PARTY.md
 
 # Reliability
 
@@ -12,6 +12,44 @@ Godot code and documentation are `AGPL-3.0-or-later`. Upstream PokeWilds
 material and Pokémon intellectual property are not licensed by this
 project. [`THIRD_PARTY.md`](../THIRD_PARTY.md) is provenance only. This is
 not a runtime gate and does not change `verify_all`.
+
+## Portable playtest with evidence
+
+On Linux, after [worktree setup](#worktree-setup), use Godot 4.6.1 and a
+working X11 renderer. Use Xvfb for a dedicated display: ffmpeg (optional)
+records the **entire** X display. On a GPU-less x86_64 Linux VM with Mesa's
+lavapipe ICD, for example:
+
+~~~bash
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json \
+  xvfb-run -a -s '-screen 0 1280x800x24' python3 tools/playtest_run.py \
+  --godot-bin "$HOME/godot-bin/godot" --output ".godot-smoke/evidence-$(date +%s)"
+~~~
+
+The launcher runs the full headless scenario set (new game, movement, battle,
+menus, save/load, crafting and other gameplay scenarios), then the windowed
+play agent even if a headless scenario fails. Each lane starts with fresh
+isolated user data. The explorer uses its built-in planner and does not call a
+vision service or file feedback. Use `--headless-only` to skip the explorer
+explicitly if there is no working X11 renderer. Do not run other Godot
+playtests in the same checkout at the same time: the game reads shared
+`.godot-smoke/` request files.
+
+Open `summary.md` in the new output directory for scenario results, skip
+counts, evidence links and repro commands (run from the repo root). The
+bundle contains a suite log, ordered per-scenario JSONL traces (last attempt),
+and the append-only Godot trace with first attempts and retries. It also includes
+the explorer transcript, candidate replay packs, and a recording when ffmpeg
+can capture. Candidate replays write to a fresh temporary directory.
+A candidate needs review before filing; a standalone repro
+may differ if it depends on earlier scenarios, so repeat the full bundle
+command if needed. Exit codes: 0 = no gating failure or explorer candidate,
+1 = failure or explorer evidence to review, 2 = incomplete lane or invalid
+invocation. Quarantined headless results are shown but do not fail the run.
+
+This is a gameplay triage loop, not a replacement for `verify_all.py`.
+Headless results skip windowed-only scenarios, and live Linux frames do not
+certify or refresh the Apple M4 pixel baselines.
 
 ## Worktree setup
 
@@ -423,6 +461,10 @@ Run `ui_render_audit` after touching any UI scene or the battle surface. It veri
 Run `overworld_step` and `wild_battle` together after touching player animation timing, battle presentation, or scene-level UI transitions. Static checks will not catch sprite-sheet frame mapping, stage-scaling drift, stacked HUD regressions, or broken battle cursor navigation.
 
 ## Automated playtests
+
+For the `storage_flow` mouse-confirm check, look for `storage_mouse_fallback`
+before the `mon_released` event for Pikachu and `release_mouse_ok: true` in
+`storage_flow_passed`. A quarantined result is not a pass.
 
 ```bash
 python3 tools/run_playtests.py                    # journey, soak, and all four audits

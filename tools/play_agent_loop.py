@@ -1165,6 +1165,8 @@ def _note_finding(
     video: str,
     findings_out: list[dict[str, Any]],
     vision_review: dict[str, Any] | None = None,
+    *,
+    report_only: bool = False,
 ) -> None:
     helper = _findings()
     if helper is None:
@@ -1178,13 +1180,18 @@ def _note_finding(
         report=str(Path(".godot-smoke") / REPORT_NAME),
         vision_review=vision_review,
     )
-    helper.write_finding_pack(findings_dir_for(project), pack)
+    if report_only:
+        pack.pop("replay", None)
+        pack.pop("report", None)
+    else:
+        helper.write_finding_pack(findings_dir_for(project), pack)
     findings_out.append(pack)
 
 
 def _drive(project: Path, godot_bin: str, timeout: float, prior_findings: list[Any],
            turn_budget: int = TURN_BUDGET,
-           replay_commands: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+           replay_commands: list[dict[str, Any]] | None = None,
+           *, report_only: bool = False) -> dict[str, Any]:
     request_path = smoketest.write_smoke_request(project, SCENARIO)
     command_path = project / ".godot-smoke" / "agent_command.json"
     observation_path = project / ".godot-smoke" / "agent_observation.json"
@@ -1294,6 +1301,7 @@ def _drive(project: Path, godot_bin: str, timeout: float, prior_findings: list[A
                     _note_finding(
                         project, observation, novelty, transcript,
                         expected_video, findings_out, vision_review,
+                        report_only=report_only,
                     )
                 else:
                     skipped_duplicate += 1
@@ -1344,11 +1352,12 @@ def _drive(project: Path, godot_bin: str, timeout: float, prior_findings: list[A
     failed = bool(errors) or "play_agent_loop_failed" in collector.events
     video_fields = video_report_fields(project, recorder, video_reason)
     if helper is not None and findings_out:
-        ledger = helper.merge_prior_ledger(
-            helper.load_prior_ledger(prior_path_for(project)),
-            findings_out,
-        )
-        helper.save_prior_ledger(prior_path_for(project), ledger)
+        if not report_only:
+            ledger = helper.merge_prior_ledger(
+                helper.load_prior_ledger(prior_path_for(project)),
+                findings_out,
+            )
+            helper.save_prior_ledger(prior_path_for(project), ledger)
         if video_fields.get("video"):
             for pack in findings_out:
                 pack["video"] = video_fields["video"]
@@ -1381,13 +1390,13 @@ def run_loop(project: Path, godot_bin: str, timeout: float = PLAY_TIMEOUT,
              report_path: Path | None = None,
              turn_budget: int = TURN_BUDGET,
              replay_commands: list[dict[str, Any]] | None = None,
-             replay_source: str = "") -> tuple[dict[str, Any], Path]:
+             replay_source: str = "", *, report_only: bool = False) -> tuple[dict[str, Any], Path]:
     if force_headless():
         report = skip_report(skip_reason())
         return report, write_report(project, report, report_path)
     report = _drive(
         project, godot_bin, timeout, prior_findings or [], turn_budget,
-        replay_commands=replay_commands,
+        replay_commands=replay_commands, report_only=report_only,
     )
     if replay_commands is not None:
         report["replayed"] = True
@@ -1403,6 +1412,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--turns", type=int, default=TURN_BUDGET)
     parser.add_argument("--report", type=Path, default=None)
     parser.add_argument("--prior-findings", type=Path, default=None)
+    parser.add_argument("--report-only", action="store_true",
+                        help="embed findings in the report without writing packs or the project novelty ledger")
     parser.add_argument("--replay", type=Path, default=None,
                         help="Replay commands from a finding pack or session report")
     parser.add_argument("--no-video", action="store_true",
@@ -1458,7 +1469,7 @@ def main(argv: list[str] | None = None) -> int:
         turn_budget = min(int(args.turns), TURN_BUDGET)
     report, path = run_loop(
         project, args.godot_bin, float(args.timeout), prior, args.report, turn_budget,
-        replay_cmds, replay_source,
+        replay_cmds, replay_source, report_only=args.report_only,
     )
     print(json.dumps(report, indent=2, sort_keys=True))
     print(f"report: {path}", file=sys.stderr)
