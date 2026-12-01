@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Run the portable gameplay suite and windowed explorer into one evidence bundle."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS = ROOT / "tools"
+
+
+def run_lane(tool: str, flags: list[str], log: Path, env: dict[str, str]) -> int:
+    print(f"Running {tool} (progress: {log})", flush=True)
+    with log.open("w", encoding="utf-8") as handle:
+        return subprocess.run([sys.executable, "-u", str(TOOLS / tool), *flags],
+                              cwd=ROOT, env=env, stdout=handle,
+                              stderr=subprocess.STDOUT, check=False).returncode
+
+
+def load_report(path: Path) -> dict[str, Any]:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def scenario_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
+    report = load_report(out / "scenarios.json")
+    results = report.get("scenarios")
+    links = "[report](scenarios.json) · [runner log](scenarios.log)"
+    if code not in (0, 1) or not results:
+        return [f"**Incomplete** (exit {code}) · {links}"], 2
+    skipped = sum(r["transport"] == "skipped-headless" for r in results)
+    passed = sum(r["ok"] and r["transport"] != "skipped-headless" for r in results)
+    failed = [r for r in results if not r["ok"] and not r.get("quarantined")]
+    quarantined = [r for r in results if r.get("quarantined")]
+    lines = [
+        f"{passed} passed, {len(failed)} failed, {len(quarantined)} quarantined, "
+        f"{skipped} skipped (windowed-only) · {links}"
+    ]
+    for result in results:
+        first = result.get("first_attempt")
+        if result["ok"] and not first:
+            continue
+        name = result["scenario"]
+        status = ("Passed on retry" if result["ok"] else
+                  "Quarantined" if result.get("quarantined") else "Failed")
+        error = (first if result["ok"] and first else result).get("error") or {}
+        stems = [name, f"{name}-retry"] if first else [name]
+        evidence = [f"[{path}]({path})"
+                    for stem in stems
+                    for path in (f"logs/{stem}.log", f"traces/{stem}.jsonl")
+                    if (out / path).is_file()]
+        repro = shlex.join(["python3", "tools/run_playtests.py", "--fresh-save",
+                            "--godot-bin", godot, "--scenario", name])
+        lines.extend(["", f"- **{name}: {status}** ({error.get('code', 'see report')}). "
+                      + " · ".join(evidence),
+                      f"  Repro: `XDG_DATA_HOME=\"$(mktemp -d)\" PLAYTEST_FORCE_HEADLESS=1 {repro}`"])
+    return lines, 1 if code or failed else 0
+
+
+def explorer_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
+    report = load_report(out / "explorer.json")
+    links = "[report/replay](explorer.json) · [runner log](explorer.log)"
+    if (out / "explorer-godot.log").is_file():
+        links += " · [Godot log](explorer-godot.log)"
+    if code not in (0, 1) or not report or report.get("skipped"):
+        return [f"**Incomplete** (exit {code}) · {links}"], 2
+    video = ("[recording](explorer.mp4)" if report.get("video") else
+             f"no video ({report.get('video_reason') or 'not recorded'})")
+    findings = report.get("findings") or []
+    exceptions = report.get("exceptions") or []
+    lines = [
+        f"{'Completed' if report['ok'] else 'Failed'} in {report['turns']} turns; "
+        f"{len(findings)} candidate findings and {len(exceptions)} engine error lines "
+        f"(review before filing) · {links} · {video}",
+        "",
+    ]
+    for key in ("screens", "verbs", "biomes"):
+        lines.append(f"- {key.capitalize()}: " +
+                     (", ".join(report.get("coverage", {}).get(key, [])) or "none"))
+    for index, finding in enumerate(findings, 1):
+        path = f"finding-{index:02}.json"
+        replay = shlex.join(["xvfb-run", "-a", "python3", "tools/play_agent_loop.py",
+                             "--report-only", "--godot-bin", godot, "--replay", str(out / path),
+                             "--prior-findings", str(out / "empty-prior.json")])
+        pack = dict(finding, report="explorer.json", video="explorer.mp4" if report.get("video") else "",
+                    replay='XDG_DATA_HOME="$(mktemp -d)" PLAYTEST_FORCE_HEADLESS=0 '
+                           f"PLAY_AGENT_LIVE_FILE=0 PLAY_AGENT_ANOMALY_VLM=0 {replay}")
+        (out / path).write_text(json.dumps(pack, indent=2) + "\n", encoding="utf-8")
+        lines.append(f"- [Candidate {index}]({path}): {', '.join(pack.get('anomalies', []))}")
+    return lines, int(bool(code or findings or exceptions or not report["ok"]))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True, help="new directory for evidence")
+    parser.add_argument("--godot-bin", default=os.environ.get("GODOT_BIN", "godot"))
+    parser.add_argument("--headless-only", action="store_true", help="explicitly skip the explorer")
+    args = parser.parse_args()
+    if not sys.platform.startswith("linux"):
+        parser.error("this launcher needs Linux to isolate Godot user data via XDG_DATA_HOME")
+    binary = shutil.which(os.path.expanduser(args.godot_bin))
+    if not binary:
+        parser.error(f"Godot executable not found: {args.godot_bin}")
+    godot = str(Path(binary).resolve())
+    out = args.output.expanduser().resolve()
+    try:
+        out.mkdir(parents=True, exist_ok=False)
+    except OSError as exc:
+        parser.error(f"cannot create evidence directory: {exc}")
+
+    with tempfile.TemporaryDirectory(prefix="pokewilds-playtest-") as user_root:
+        env = dict(os.environ, PLAYTEST_FORCE_HEADLESS="1",
+                   XDG_DATA_HOME=str(Path(user_root) / "scenario-user"))
+        code = run_lane("run_playtests.py", [
+            "--include-smoke", "--fresh-save", "--godot-bin", godot,
+            "--report", str(out / "scenarios.json"), "--trace-dir", str(out / "traces"),
+            "--log-dir", str(out / "logs"),
+        ], out / "scenarios.log", env)
+        scenarios, status = scenario_summary(out, code, godot)
+        if args.headless_only:
+            explorer = ["Skipped by request (--headless-only)."]
+        else:
+            userdata = Path(user_root) / "explorer-user"
+            env.update(XDG_DATA_HOME=str(userdata), PLAYTEST_FORCE_HEADLESS="0",
+                       PLAY_AGENT_LIVE_FILE="0", PLAY_AGENT_PLANNER_CMD="",
+                       PLAY_AGENT_ANOMALY_VLM="0", PLAY_AGENT_RECORD_VIDEO="1")
+            env.pop("PLAY_AGENT_COMMIT_SHA", None)
+            code = run_lane("play_agent_loop.py", [
+                "--godot-bin", godot, "--report", str(out / "explorer.json"),
+                "--video", str(out / "explorer.mp4"),
+                "--report-only", "--prior-findings", str(out / "empty-prior.json"),
+            ], out / "explorer.log", env)
+            for path in userdata.glob("godot/app_userdata/*/logs/godot.log"):
+                shutil.copyfile(path, out / "explorer-godot.log")
+                break
+            explorer, window_status = explorer_summary(out, code, godot)
+            status = max(status, window_status)
+
+    commit = load_report(out / "scenarios.json").get("head_sha") or "unknown"
+    lines = ["# PokeWilds playtest", "", f"Revision: `{commit}`", "",
+             "## Headless scenarios", "", *scenarios, "",
+             "## Windowed explorer", "", *explorer, ""]
+    summary = out / "summary.md"
+    summary.write_text("\n".join(lines), encoding="utf-8")
+    print(summary)
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

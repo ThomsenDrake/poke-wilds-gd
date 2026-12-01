@@ -433,7 +433,9 @@ def _stop_process(proc: subprocess.Popen, sig: str) -> None:
         pass
 
 
-def run_scenario_headless(project: Path, scenario: str, timeout: float, godot_bin: str, windowed: bool = False, trace_out: Path | None = None) -> dict[str, Any]:
+def run_scenario_headless(project: Path, scenario: str, timeout: float, godot_bin: str,
+                          windowed: bool = False, trace_out: Path | None = None,
+                          log_out: Path | None = None) -> dict[str, Any]:
     started = time.monotonic()
     result = new_result(scenario, "windowed" if windowed else "headless")
     collector = TraceCollector(capture_raw=trace_out is not None)
@@ -449,6 +451,8 @@ def run_scenario_headless(project: Path, scenario: str, timeout: float, godot_bi
         cmd = [godot_bin, "--headless", "--path", str(project),
                "--quit-after", str(headless_quit_after_frames(timeout)),
                *godot_audio_args()]
+    if log_out is not None:
+        cmd.extend(["--log-file", str(log_out)])
     try:
         try:
             env = os.environ.copy()
@@ -1578,6 +1582,8 @@ def main() -> int:
     parser.add_argument("--trace-dir", default=None,
                         help="write each scenario's ordered trace JSONL (<scenario>.jsonl) here; "
                              "used by verify_all's double-run determinism lane")
+    parser.add_argument("--log-dir", type=Path,
+                        help="write raw Godot logs by scenario (requires subprocess transport)")
     parser.add_argument("--host", default=DEFAULT_HOST)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--godot-bin", default=os.environ.get("GODOT_BIN", DEFAULT_GODOT_BIN))
@@ -1603,6 +1609,11 @@ def main() -> int:
     run_start = time.time()
 
     transport = select_transport(args.host, args.port)
+    log_dir = args.log_dir.expanduser().resolve() if args.log_dir else None
+    if log_dir is not None:
+        if transport == "dap":
+            parser.error("--log-dir requires subprocess transport; set PLAYTEST_FORCE_HEADLESS=1")
+        log_dir.mkdir(parents=True, exist_ok=True)
     # The Godot binary is only needed when at least one selected scenario will
     # actually launch it. An all-transport-skip selection (every scenario
     # windowed-only under PLAYTEST_FORCE_HEADLESS) resolves to
@@ -1678,21 +1689,25 @@ def main() -> int:
     results: list[dict[str, Any]] = []
     trace_dir = Path(args.trace_dir).expanduser() if args.trace_dir else None
 
-    def run_one(scenario: str) -> dict[str, Any]:
+    def run_one(scenario: str, *, retry: bool = False) -> dict[str, Any]:
         # Snapshot committed baselines BEFORE the sweep so apply_anchor_gate and
         # apply_adapter_authority_gate can restore them (anchor drift, or a
         # Cloud auto-update overwriting Apple M4 PNGs). {} for other shots.
         anchor_snapshot = prepare_anchor_gate(project, scenario)
         # Ordered trace JSONL for the double-run determinism lane (only when asked).
-        trace_out = trace_dir / f"{scenario}.jsonl" if trace_dir else None
+        name = f"{scenario}-retry" if retry and log_dir else scenario
+        trace_out = trace_dir / f"{name}.jsonl" if trace_dir else None
+        log_out = log_dir / f"{name}.log" if log_dir else None
         if scenario in WINDOWED_ONLY_SCENARIOS and force_headless():
             result = skip_windowed_scenario(scenario)
         elif scenario in WINDOWED_SUBPROCESS_SCENARIOS and not force_headless():
-            result = run_scenario_headless(project, scenario, args.timeout, args.godot_bin, windowed=True, trace_out=trace_out)
+            result = run_scenario_headless(project, scenario, args.timeout, args.godot_bin,
+                                           windowed=True, trace_out=trace_out, log_out=log_out)
         elif transport == "dap":
             result = run_scenario_dap(project, scenario, args.timeout, args.host, args.port)
         else:
-            result = run_scenario_headless(project, scenario, args.timeout, args.godot_bin, trace_out=trace_out)
+            result = run_scenario_headless(project, scenario, args.timeout, args.godot_bin,
+                                           trace_out=trace_out, log_out=log_out)
         apply_region_gate(project, result)
         apply_adapter_authority_gate(project, result, anchor_snapshot)
         apply_contrast_cvd(project, result)
@@ -1709,7 +1724,9 @@ def main() -> int:
             # real break. Still red => QUAR: the failure payload stays on the
             # result, the suite exit stays green, and the count lands in
             # summary.quarantined_flakes — tracked, never silently green.
-            retry = run_one(scenario)
+            retry = run_one(scenario, retry=True)
+            if log_dir:
+                retry["first_attempt"] = result
             retry["quarantine_attempts"] = 2
             if not retry["ok"]:
                 retry["quarantined"] = True

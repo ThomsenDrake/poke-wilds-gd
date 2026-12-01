@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Evidence bundle tests (no Godot binary, X11, or network required)."""
+
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import playtest_run as runner
+
+
+class PlaytestRunTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def write_report(self, path, report):
+        path.write_text(json.dumps(report), encoding="utf-8")
+
+    def test_counts_and_links_preserve_first_attempt_but_do_not_count_skips(self):
+        (self.root / "logs").mkdir()
+        (self.root / "logs/boot.log").touch()
+        (self.root / "logs/boot-retry.log").touch()
+        self.write_report(self.root / "scenarios.json", {"scenarios": [
+            {"scenario": "boot", "transport": "headless", "ok": True,
+             "first_attempt": {"error": {"code": "timeout"}}},
+            {"scenario": "visual_sweep", "transport": "skipped-headless", "ok": True},
+            {"scenario": "menu_save", "transport": "headless", "ok": False},
+        ]})
+        lines, status = runner.scenario_summary(self.root, 1, "/opt/Godot Bin")
+        text = "\n".join(lines)
+        self.assertEqual(status, 1)
+        self.assertIn("1 passed, 1 failed, 0 quarantined, 1 skipped", text)
+        self.assertIn("Passed on retry", text)
+        self.assertIn("(logs/boot.log)", text)
+        self.assertIn("(logs/boot-retry.log)", text)
+        self.assertIn("--godot-bin '/opt/Godot Bin' --scenario menu_save", text)
+        self.assertNotIn("(logs/menu_save.log)", text)
+
+    def test_explorer_findings_are_standalone_replay_packs(self):
+        self.write_report(self.root / "explorer.json", {
+            "ok": True, "turns": 2, "coverage": {"screens": ["battle"]},
+            "video_reason": "ffmpeg_missing", "findings": [{
+                "anomalies": ["battle_stuck"], "commands": [{"action": "press"}],
+                "video": "out-of-bundle.mp4",
+            }],
+        })
+        lines, status = runner.explorer_summary(self.root, 0, "/bin/godot")
+        self.assertEqual(status, 1)
+        self.assertIn("ffmpeg_missing", lines[0])
+        self.assertIn("battle_stuck", lines[-1])
+        pack = runner.load_report(self.root / "finding-01.json")
+        self.assertEqual(pack["video"], "")
+        self.assertEqual(pack["report"], "explorer.json")
+        self.assertEqual(pack["commands"], [{"action": "press"}])
+        self.assertIn("PLAY_AGENT_LIVE_FILE=0", pack["replay"])
+        self.assertIn(str(self.root / "finding-01.json"), pack["replay"])
+
+    def test_missing_scenario_report_and_skipped_explorer_are_incomplete(self):
+        self.assertEqual(runner.scenario_summary(self.root, 0, "godot")[1], 2)
+        self.write_report(self.root / "explorer.json", {"ok": True, "skipped": True})
+        self.assertEqual(runner.explorer_summary(self.root, 0, "godot")[1], 2)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux launcher")
+    def test_explorer_runs_after_scenario_failure_and_disables_external_actions(self):
+        out = self.root / "bundle"
+        calls = []
+
+        def fake_lane(tool, flags, log, env):
+            calls.append((tool, flags, env.copy()))
+            if tool == "run_playtests.py":
+                self.write_report(out / "scenarios.json", {"head_sha": "123abcd", "scenarios": [
+                    {"scenario": "boot", "transport": "headless", "ok": False},
+                ]})
+                return 1
+            self.write_report(out / "explorer.json", {"ok": True, "turns": 3})
+            return 0
+
+        with patch.object(runner, "run_lane", side_effect=fake_lane), \
+             patch.dict(os.environ, {"PLAY_AGENT_LIVE_FILE": "1", "PLAY_AGENT_PLANNER_CMD": "external"}), \
+             patch.object(sys, "argv", ["playtest_run.py", "--output", str(out), "--godot-bin", sys.executable]):
+            self.assertEqual(runner.main(), 1)
+        self.assertEqual([call[0] for call in calls], ["run_playtests.py", "play_agent_loop.py"])
+        suite_env, explorer_env = (call[2] for call in calls)
+        self.assertNotEqual(suite_env["XDG_DATA_HOME"], explorer_env["XDG_DATA_HOME"])
+        self.assertEqual(suite_env["PLAYTEST_FORCE_HEADLESS"], "1")
+        self.assertEqual(explorer_env["PLAYTEST_FORCE_HEADLESS"], "0")
+        self.assertEqual(explorer_env["PLAY_AGENT_LIVE_FILE"], "0")
+        self.assertEqual(explorer_env["PLAY_AGENT_PLANNER_CMD"], "")
+        self.assertEqual(explorer_env["PLAY_AGENT_ANOMALY_VLM"], "0")
+        self.assertIn("--report-only", calls[1][1])
+        self.assertIn("123abcd", (out / "summary.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
