@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { bundleKey, deleteGitHubBundles, storeGitHubBundle } from "../src/github_bundles";
-import { issueBody } from "../src/github";
+import { githubFetch, issueBody } from "../src/github";
 import type { Env, ReportMetadata } from "../src/types";
 
 const installationToken = vi.hoisted(() => vi.fn().mockResolvedValue("repo-token"));
@@ -49,7 +49,7 @@ describe("private release bundle storage", () => {
     const link = await storeGitHubBundle(env, key, bytes, hash);
     expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toMatchObject({ tag_name: tag, prerelease: true, make_latest: "false" });
     expect(fetchMock.mock.calls[4][0]).toBe(`https://uploads.github.com/repos/owner/private/releases/7/assets?name=${id}.zip`);
-    expect(fetchMock.mock.calls[4][1]).toMatchObject({ body: bytes, method: "POST", redirect: "error" });
+    expect(fetchMock.mock.calls[4][1]).toMatchObject({ body: bytes, method: "POST", redirect: "manual" });
     expect(fetchMock.mock.calls[4][1].headers.get("Content-Type")).toBe("application/zip");
     const body = issueBody({ report_id: id, message: "Test", bundle_sha256: hash, tester_id: "PUBLIC-ALPHA",
       build: { build_id: "build", commit_sha: "commit" }, game: { current_screen: "overworld" },
@@ -57,6 +57,19 @@ describe("private release bundle storage", () => {
     expect(body).toContain(`<!-- feedback-bundle:owner/private:12:${hash} -->`);
     expect(body).toContain(`https://github.com/owner/private/releases/download/${tag}/${id}.zip`);
     expect(body).not.toContain("repo-token");
+  });
+
+  it.each([301, 302, 303, 307, 308])("rejects a GitHub upload redirect (%d) without a second request", async (status) => {
+    fetchMock.mockResolvedValueOnce(new Response(null, {
+      status, headers: { Location: "https://elsewhere.example/receive" },
+    }));
+    await expect(githubFetch(env, "/repos/owner/private/releases/7/assets", "repo-token", {
+      method: "POST", body: bytes, redirect: "follow",
+    }, true)).rejects.toMatchObject({ code: "github_unavailable", status: 502 });
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+      "https://uploads.github.com/repos/owner/private/releases/7/assets",
+      expect.objectContaining({ method: "POST", body: bytes, redirect: "manual" }),
+    );
   });
 
   it("reconciles a concurrent release create and reuses a matching asset without overwriting", async () => {
