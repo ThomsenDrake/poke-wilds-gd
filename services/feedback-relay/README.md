@@ -117,7 +117,11 @@ for reports stored before a repository change. Use `--repo OWNER/REPO` only to
 require a specific repository.
 
 The daily cron claims expired rows in 100-row pages, deletes GitHub release
-assets or legacy R2 objects, then marks those rows expired. If the App loses
+assets or legacy R2 objects, then marks those rows expired. Before deploying
+GitHub-backed storage, verify that the account uses Workers Paid and has not
+set a lower subrequest limit: a full page can require 100 asset DELETE requests
+plus GitHub lookups, which exceeds Workers Free's 50 external subrequests per
+invocation. If the App loses
 access to a former storage repository, the cron logs that repository and
 finalizes its rows so they don't block other deletions. Restore access and
 delete any remaining expired assets in that repository manually. The cron leaves empty

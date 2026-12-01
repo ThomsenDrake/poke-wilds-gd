@@ -238,12 +238,12 @@ registration request rejects redirects rather than forwarding its credential to 
 different origin or downgraded transport.
 
 An authorized agent reads the public issue, runs the supplied fetch command,
-and starts at `report.json`. The fetcher refuses an unsafe endpoint before constructing
-the admin-authenticated request and rejects redirects before any credential-bearing
-follow-up, then streams through the private admin route,
-checks the transport hash, safely extracts the allowlisted files into a temporary sibling
-and atomically publishes them only after success, and verifies
-every manifest checksum. The focused `feedback_flow` scenario drives real `F`
+and starts at `report.json`. The fetcher uses authenticated GitHub CLI access to
+download the asset from the private repository named in the issue. Only legacy
+R2 reports use the relay admin credential; that path validates the endpoint and
+rejects redirects. Both paths verify the transport hash, report ID, and every
+manifest checksum before atomically publishing the allowlisted files. The focused
+`feedback_flow` scenario drives real `F`
 input with text-focus suppression from title/menu/storage/camp/waystone/battle/overworld,
 asserts the capture label for every surface, and parses the resulting ZIP through an
 injected transport; it never contacts the relay. `display_matrix` opens the report at
