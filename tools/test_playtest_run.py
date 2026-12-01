@@ -44,7 +44,7 @@ class PlaytestRunTests(unittest.TestCase):
             "ok": True, "turns": 2, "coverage": {"screens": ["battle"]},
             "video_reason": "ffmpeg_missing", "findings": [{
                 "anomalies": ["battle_stuck"], "commands": [{"action": "press"}],
-                "video": "out-of-bundle.mp4",
+                "video": "out-of-bundle.mp4", "replay": "stale-project-pack.json",
             }],
         })
         lines, status = runner.explorer_summary(self.root, 0, "/bin/godot")
@@ -55,8 +55,12 @@ class PlaytestRunTests(unittest.TestCase):
         self.assertEqual(pack["video"], "")
         self.assertEqual(pack["report"], "explorer.json")
         self.assertEqual(pack["commands"], [{"action": "press"}])
+        self.assertEqual(runner.load_report(self.root / "explorer.json")["findings"], [pack])
         self.assertIn("PLAY_AGENT_LIVE_FILE=0", pack["replay"])
-        self.assertIn(str(self.root / "finding-01.json"), pack["replay"])
+        self.assertIn(f'--replay {self.root / "finding-01.json"}', pack["replay"])
+        self.assertIn('replay_dir="$(mktemp -d)" &&', pack["replay"])
+        self.assertIn('--report "$replay_dir/explorer.json"', pack["replay"])
+        self.assertIn('--video "$replay_dir/explorer.mp4"', pack["replay"])
 
     def test_missing_scenario_report_and_skipped_explorer_are_incomplete(self):
         self.assertEqual(runner.scenario_summary(self.root, 0, "godot")[1], 2)

@@ -1180,7 +1180,10 @@ def _note_finding(
         report=str(Path(".godot-smoke") / REPORT_NAME),
         vision_review=vision_review,
     )
-    if not report_only:
+    if report_only:
+        pack.pop("replay", None)
+        pack.pop("report", None)
+    else:
         helper.write_finding_pack(findings_dir_for(project), pack)
     findings_out.append(pack)
 

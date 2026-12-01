@@ -66,8 +66,19 @@ def scenario_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
     return lines, 1 if code or failed else 0
 
 
+def candidate_replay(godot: str, pack_path: Path) -> str:
+    command = shlex.join(["xvfb-run", "-a", "-s", "-screen 0 1280x800x24",
+                          "python3", "tools/play_agent_loop.py", "--report-only",
+                          "--godot-bin", godot, "--replay", str(pack_path)])
+    return ('replay_dir="$(mktemp -d)" && XDG_DATA_HOME="$replay_dir/user" '
+            'PLAYTEST_FORCE_HEADLESS=0 PLAY_AGENT_LIVE_FILE=0 PLAY_AGENT_ANOMALY_VLM=0 '
+            f'PLAY_AGENT_RECORD_VIDEO=1 {command} --report "$replay_dir/explorer.json" '
+            '--video "$replay_dir/explorer.mp4" --prior-findings "$replay_dir/empty-prior.json"')
+
+
 def explorer_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
-    report = load_report(out / "explorer.json")
+    report_path = out / "explorer.json"
+    report = load_report(report_path)
     links = "[report/replay](explorer.json) · [runner log](explorer.log)"
     if (out / "explorer-godot.log").is_file():
         links += " · [Godot log](explorer-godot.log)"
@@ -88,14 +99,12 @@ def explorer_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
                      (", ".join(report.get("coverage", {}).get(key, [])) or "none"))
     for index, finding in enumerate(findings, 1):
         path = f"finding-{index:02}.json"
-        replay = shlex.join(["xvfb-run", "-a", "python3", "tools/play_agent_loop.py",
-                             "--report-only", "--godot-bin", godot, "--replay", str(out / path),
-                             "--prior-findings", str(out / "empty-prior.json")])
-        pack = dict(finding, report="explorer.json", video="explorer.mp4" if report.get("video") else "",
-                    replay='XDG_DATA_HOME="$(mktemp -d)" PLAYTEST_FORCE_HEADLESS=0 '
-                           f"PLAY_AGENT_LIVE_FILE=0 PLAY_AGENT_ANOMALY_VLM=0 {replay}")
-        (out / path).write_text(json.dumps(pack, indent=2) + "\n", encoding="utf-8")
-        lines.append(f"- [Candidate {index}]({path}): {', '.join(pack.get('anomalies', []))}")
+        finding.update(report="explorer.json", video="explorer.mp4" if report.get("video") else "",
+                       replay=candidate_replay(godot, out / path))
+        (out / path).write_text(json.dumps(finding, indent=2) + "\n", encoding="utf-8")
+        lines.append(f"- [Candidate {index}]({path}): {', '.join(finding.get('anomalies', []))}")
+    if findings:
+        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return lines, int(bool(code or findings or exceptions or not report["ok"]))
 
 
