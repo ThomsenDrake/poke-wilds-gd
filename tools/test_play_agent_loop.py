@@ -213,6 +213,17 @@ class PlayAgentLoopTests(unittest.TestCase):
             self.assertTrue(report["replayed"])
             self.assertEqual(report["errors"][0]["code"], "replay_source_missing")
 
+    def test_report_only_keeps_findings_without_writing_project_packs(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            findings = []
+            pal._note_finding(project, {"screen": "world"}, {"anomalies": ["stuck"]},
+                              [], "", findings, report_only=True)
+            self.assertEqual(findings[0]["anomalies"], ["stuck"])
+            self.assertNotIn("replay", findings[0])
+            self.assertNotIn("report", findings[0])
+            self.assertFalse(pal.findings_dir_for(project).exists())
+
     def test_session_report_includes_transcript_keys(self) -> None:
         report = pal.session_report()
         self.assertEqual(report["commands"], [])
