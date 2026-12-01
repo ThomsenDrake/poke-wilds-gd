@@ -35,7 +35,7 @@ class PlaytestRunTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("1 passed, 1 failed, 0 quarantined, 1 skipped", text)
         self.assertIn("Passed on retry", text)
-        self.assertIn("(traces/boot.jsonl)", text)
+        self.assertIn("[Retry trace](traces/boot.jsonl)", text)
         self.assertIn("--godot-bin '/opt/Godot Bin' --scenario menu_save", text)
         self.assertNotIn("(traces/menu_save.jsonl)", text)
 
@@ -75,6 +75,10 @@ class PlaytestRunTests(unittest.TestCase):
         def fake_lane(tool, flags, log, env):
             calls.append((tool, flags, env.copy()))
             if tool == "run_playtests.py":
+                trace = Path(env["XDG_DATA_HOME"]) / "godot/app_userdata/game/logs/agent_trace.jsonl"
+                trace.parent.mkdir(parents=True)
+                trace.write_text('{"event":"storage_flow_failed"}\n'
+                                 '{"event":"storage_flow_passed"}\n', encoding="utf-8")
                 self.write_report(out / "scenarios.json", {"head_sha": "123abcd", "scenarios": [
                     {"scenario": "boot", "transport": "headless", "ok": False},
                 ]})
@@ -95,7 +99,11 @@ class PlaytestRunTests(unittest.TestCase):
         self.assertEqual(explorer_env["PLAY_AGENT_PLANNER_CMD"], "")
         self.assertEqual(explorer_env["PLAY_AGENT_ANOMALY_VLM"], "0")
         self.assertIn("--report-only", calls[1][1])
-        self.assertIn("123abcd", (out / "summary.md").read_text(encoding="utf-8"))
+        summary = (out / "summary.md").read_text(encoding="utf-8")
+        self.assertIn("123abcd", summary)
+        self.assertIn("[Godot trace (all attempts)](scenarios-godot.jsonl)", summary)
+        self.assertEqual((out / "scenarios-godot.jsonl").read_text(encoding="utf-8"),
+                         '{"event":"storage_flow_failed"}\n{"event":"storage_flow_passed"}\n')
 
 
 if __name__ == "__main__":

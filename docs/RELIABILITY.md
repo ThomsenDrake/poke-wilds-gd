@@ -37,9 +37,11 @@ playtests in the same checkout at the same time: the game reads shared
 
 Open `summary.md` in the new output directory for scenario results, skip
 counts, evidence links and repro commands (run from the repo root). The
-bundle contains a suite log and ordered per-scenario JSONL traces, the explorer
-transcript and any candidate replay packs, plus a recording when ffmpeg
-can capture. A candidate needs review before filing; a standalone repro
+bundle contains a suite log, ordered per-scenario JSONL traces (last attempt),
+and the append-only Godot trace with first attempts and retries. It also includes
+the explorer transcript, candidate replay packs, and a recording when ffmpeg
+can capture. Candidate replays write to a fresh temporary directory.
+A candidate needs review before filing; a standalone repro
 may differ if it depends on earlier scenarios, so repeat the full bundle
 command if needed. Exit codes: 0 = no gating failure or explorer candidate,
 1 = failure or explorer evidence to review, 2 = incomplete lane or invalid

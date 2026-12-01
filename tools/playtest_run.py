@@ -34,10 +34,18 @@ def load_report(path: Path) -> dict[str, Any]:
     return doc if isinstance(doc, dict) else {}
 
 
+def copy_runtime_log(userdata: Path, filename: str, destination: Path) -> None:
+    for path in userdata.glob(f"godot/app_userdata/*/logs/{filename}"):
+        shutil.copyfile(path, destination)
+        break
+
+
 def scenario_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
     report = load_report(out / "scenarios.json")
     results = report.get("scenarios")
     links = "[report](scenarios.json) · [runner log](scenarios.log)"
+    if (out / "scenarios-godot.jsonl").is_file():
+        links += " · [Godot trace (all attempts)](scenarios-godot.jsonl)"
     if code not in (0, 1) or not results:
         return [f"**Incomplete** (exit {code}) · {links}"], 2
     skipped = sum(r["transport"] == "skipped-headless" for r in results)
@@ -57,7 +65,8 @@ def scenario_summary(out: Path, code: int, godot: str) -> tuple[list[str], int]:
                   "Quarantined" if result.get("quarantined") else "Failed")
         error = result.get("error") or {}
         trace = f"traces/{name}.jsonl"
-        evidence = f" [Trace]({trace})." if (out / trace).is_file() else ""
+        trace_label = "Retry trace" if retried else "Trace"
+        evidence = f" [{trace_label}]({trace})." if (out / trace).is_file() else ""
         repro = shlex.join(["python3", "tools/run_playtests.py", "--fresh-save",
                             "--godot-bin", godot, "--scenario", name])
         lines.extend(["", f"- **{name}: {status}** ({error.get('code', 'see report')}). "
@@ -127,12 +136,14 @@ def main() -> int:
         parser.error(f"cannot create evidence directory: {exc}")
 
     with tempfile.TemporaryDirectory(prefix="pokewilds-playtest-") as user_root:
+        scenario_userdata = Path(user_root) / "scenario-user"
         env = dict(os.environ, PLAYTEST_FORCE_HEADLESS="1",
-                   XDG_DATA_HOME=str(Path(user_root) / "scenario-user"))
+                   XDG_DATA_HOME=str(scenario_userdata))
         code = run_lane("run_playtests.py", [
             "--include-smoke", "--fresh-save", "--godot-bin", godot,
             "--report", str(out / "scenarios.json"), "--trace-dir", str(out / "traces"),
         ], out / "scenarios.log", env)
+        copy_runtime_log(scenario_userdata, "agent_trace.jsonl", out / "scenarios-godot.jsonl")
         scenarios, status = scenario_summary(out, code, godot)
         if args.headless_only:
             explorer = ["Skipped by request (--headless-only)."]
@@ -147,9 +158,7 @@ def main() -> int:
                 "--video", str(out / "explorer.mp4"),
                 "--report-only", "--prior-findings", str(out / "empty-prior.json"),
             ], out / "explorer.log", env)
-            for path in userdata.glob("godot/app_userdata/*/logs/godot.log"):
-                shutil.copyfile(path, out / "explorer-godot.log")
-                break
+            copy_runtime_log(userdata, "godot.log", out / "explorer-godot.log")
             explorer, window_status = explorer_summary(out, code, godot)
             status = max(status, window_status)
 
