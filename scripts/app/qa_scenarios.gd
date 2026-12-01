@@ -10,6 +10,7 @@ const SCENARIOS := {
 	"data_audit": [preload("res://scripts/app/qa_audits.gd"), "run_data", []],
 	"layout_audit": [preload("res://scripts/app/layout_audit.gd"), "run", []],
 	"world_consistency_audit": [preload("res://scripts/app/world_consistency_audit.gd"), "run", []],
+	"overworld_collision": [preload("res://scripts/app/overworld_collision_scenario.gd"), "run", []],
 	"ui_render_audit": [preload("res://scripts/app/ui_render_audit.gd"), "run", []],
 	# Agent legibility (agent-neutral integration Phase 2): the accessibility-snapshot
 	# analog — per-screen visible-Control-tree JSON dumps to .godot-smoke/ui_tree/

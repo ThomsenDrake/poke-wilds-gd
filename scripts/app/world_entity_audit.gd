@@ -123,13 +123,7 @@ func run_entity_lane(center: Vector2i) -> void:
 	for e in probe.live(mons, center, 24):
 		if sampled >= MAX_ENTITY_SAMPLES: break
 		sampled += 1; spatial_checked += 1
-		var tile: Vector2i = e.tile; var logic: Dictionary = _world().get_tile_logic(tile)
-		# Overlap = sharing an OBSTACLE: a BLOCKING prop (trees/rocks carry a block_reason) or a placement — ground decorations (bushes: walkable, no block_reason) and landmark floor stamps (world-depth.md § Landmarks (a): the guardian stands ON the ruins floor by design) are walkable ground, not obstacles; landmark walls red via the walkable rule below.
-		var prop_blocks := not str(logic.get("prop_path", "")).is_empty() and not str(logic.get("block_reason", "")).is_empty()
-		if str(logic.get("landmark_id", "")) == "" and (prop_blocks or not str(logic.get("structure_id", "")).is_empty()):
-			_failures.append({"tile": [tile.x, tile.y], "kind": "entity_prop_overlap", "entity_id": str(e.get("id", ""))})
-		if not bool(logic.get("walkable", false)) and str(logic.get("biome", "")) != "WATER":
-			_failures.append({"tile": [tile.x, tile.y], "kind": "entity_unwalkable_tile"})
+		_failures.append_array(probe.solid_tile_failures(_world(), e))
 	if sampled == 0: _failures.append({"kind": "entity_tilevalidity_vacuous"})
 	_failures.append_array(probe.tile_overlap_failures(mons, center, 24))
 	# (4) Guardian probe: nest ring + Alpha badge + movement agreement on the guardian tile.

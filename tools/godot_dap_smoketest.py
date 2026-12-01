@@ -232,6 +232,10 @@ SCENARIO_REQUIREMENTS = {
         "all": ["world_consistency_audit_passed"],
         "any": [["session_loaded", "session_created"]],
     },
+    "overworld_collision": {
+        "all": ["overworld_mon_spawned", "overworld_collision_passed"],
+        "any": [],
+    },
     "ui_render_audit": {
         "all": ["ui_render_audit_passed"],
         "any": [["session_loaded", "session_created"]],
