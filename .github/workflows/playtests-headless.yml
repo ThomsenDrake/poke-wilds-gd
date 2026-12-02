@@ -27,20 +27,6 @@ on:
       - "services/feedback-relay/**"
       - "tools/**"
   pull_request:
-    paths:
-      - ".github/workflows/**"
-      - ".gitignore"
-      - "AGENTS.md"
-      - "ARCHITECTURE.md"
-      - "README.md"
-      - "assets/**"
-      - "docs/**"
-      - "export_presets.cfg"
-      - "project.godot"
-      - "scenes/**"
-      - "scripts/**"
-      - "services/feedback-relay/**"
-      - "tools/**"
   workflow_dispatch:
 
 concurrency:
@@ -51,8 +37,60 @@ env:
   GODOT_VERSION: 4.6.1-stable
 
 jobs:
-  headless-gate:
+  # Required checks must report on every PR. The PR trigger has no paths
+  # filter; this job matches the PR diff against this workflow's push paths,
+  # and the gated jobs below skip (a skipped job reports success) when nothing
+  # matches. If this job fails, the gated jobs still run.
+  changes:
     if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      gated: ${{ steps.scope.outputs.gated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Match the PR diff against the push paths
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          WORKFLOW_FILE: .github/workflows/playtests-headless.yml
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "gated=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mapfile -t patterns < <(awk '
+            /^  push:$/ { in_push = 1; next }
+            in_push && /^  [^ ]/ { in_push = 0 }
+            in_push && /^    paths:$/ { in_paths = 1; next }
+            in_paths && /^      - / { sub(/^      - /, ""); gsub(/"/, ""); print; next }
+            in_paths { in_paths = 0 }
+          ' "$WORKFLOW_FILE")
+          if [ "${#patterns[@]}" -eq 0 ]; then
+            echo "no push paths parsed from $WORKFLOW_FILE" >&2
+            exit 1
+          fi
+          # -z: no path quoting; --no-renames: a move lists its source path too.
+          changed="$(mktemp)"
+          git diff --name-only --no-renames -z "origin/$BASE_REF...HEAD" > "$changed"
+          gated=false
+          while IFS= read -r -d '' file; do
+            for pattern in "${patterns[@]}"; do
+              # Unquoted so the push-path glob matches; * also crosses "/".
+              if [[ "$file" == $pattern ]]; then
+                gated=true
+                break 2
+              fi
+            done
+          done < "$changed"
+          echo "gated=$gated" >> "$GITHUB_OUTPUT"
+
+  headless-gate:
+    needs: changes
+    if: ${{ !cancelled() && !github.event.repository.private && needs.changes.outputs.gated != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
