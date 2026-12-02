@@ -627,6 +627,8 @@ validation_commands = [
 ]
 required_trace_events = ["splash_shown", "splash_closed", "title_shown", "title_continued", "title_new_game_chosen", "creation_confirmed"]
 quality_bucket = "bootstrap"
+# The GO confirmation uses a wide plate above the hint band; new_game_flow
+# checks that the title and the wrapped summary are contained by the plate.
 # SHARED UPDATE ROW (2026-08-19): title_screen.gd stays under the 220 wall by
 # extracting UPDATE + confirm/progress into title_update.gd (owned by game_update).
 # Default CONTINUE / NEW GAME fixtures are unchanged unless a newer latest is injected.

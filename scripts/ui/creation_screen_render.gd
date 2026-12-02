@@ -12,8 +12,8 @@ const CreationStage := preload("res://scripts/ui/creation_screen_stage.gd")
 
 const SEED_HINT := "(L/R: enter a custom seed   Z: next)"
 const SEED_EDIT_HINT := "Type digits; L/R pick a digit; U/D change it; Backspace deletes. (Z: commit   X: close)"
-const FRAME_INTERIOR := CreationStage.FRAME_RECT # single-sourced at the stage (it owns the frame art)
 const TITLE_VALUE_GAP := 2.0
+const FRAME_PADDING := 4.0
 
 
 # Scenario seams (restyle design §2.2; the old Panel/Margin/VBox node reads) —
@@ -52,16 +52,24 @@ static func render(screen) -> void:
 	screen._hint_label.visible = not screen._overlay_open()
 
 
-# Vertically centers the title+value block within the baked frame: single-line
+# Vertically centers the title+value block within the active frame: single-line
 # steps used to top-anchor in the 80px-tall frame and leave it ~75% empty.
 # MUST run deferred (creation_screen._render): get_line_count reflects autowrap
 # only after a layout pass, and the SHINY value + GO summary do wrap.
 static func center_block(screen) -> void:
+	var summary: bool = screen._step == screen.STEP_GO and not screen._generating
+	screen._step_frames.standard.visible = not summary
+	screen._step_frames.summary.visible = summary
+	var interior := (CreationStage.SUMMARY_PLATE_RECT if summary else CreationStage.FRAME_RECT).grow(-FRAME_PADDING)
 	var value_label: Label = screen._value_label
 	var title_label: Label = screen._title_label
+	title_label.position.x = interior.position.x
+	value_label.position.x = interior.position.x
+	title_label.size.x = interior.size.x
+	value_label.size.x = interior.size.x
 	var value_lines: int = maxi(1, value_label.get_line_count())
 	var block_h: float = title_label.get_line_height() + TITLE_VALUE_GAP + value_lines * value_label.get_line_height()
-	var top: float = FRAME_INTERIOR.position.y + (FRAME_INTERIOR.size.y - block_h) / 2.0
+	var top: float = interior.position.y + (interior.size.y - block_h) / 2.0
 	title_label.position.y = top
 	value_label.position.y = top + title_label.get_line_height() + TITLE_VALUE_GAP
 	value_label.size.y = value_lines * value_label.get_line_height()

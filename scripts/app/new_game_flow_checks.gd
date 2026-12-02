@@ -130,6 +130,10 @@ func _part_4_creation() -> void:
 		return
 	if not _expect(value_label.text.contains(NAME) and value_label.text.contains(str(WORLD_SEED)), "4: the GO summary '%s' is missing the name or the seed" % value_label.text):
 		return
+	var summary_plate: Control = creation._step_frames.summary
+	var summary_bounds := summary_plate.get_rect().grow(-1.0)
+	if not _expect(summary_plate.visible and summary_bounds.encloses(title_label.get_rect()) and summary_bounds.encloses(value_label.get_rect()), "4: the GO title or summary text extends outside the summary plate"):
+		return
 	_go_cursor = _runner.trace_log_line_count()
 	await _tap("action_a")
 	if not _expect(value_label.text == creation.GENERATING_TEXT, "4: the GO press did not raise the faithful generating beat ('%s')" % value_label.text):

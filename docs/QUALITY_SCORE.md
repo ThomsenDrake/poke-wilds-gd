@@ -7,6 +7,9 @@ Source paths: .github/workflows/feedback-relay-deploy.yml, .github/workflows/pla
 
 Scores use `0-3` where `3` means strong, mechanically supported coverage.
 
+New-game creation: `new_game_flow` verifies that the GO title and all summary
+text fit inside the confirmation plate, including a 10-digit custom seed.
+
 Closed-loop play agent (2026-09-11): optional `play_agent_loop` file bridge,
 novelty gate, silent-failure oracles, and F filing land beside the existing
 `play_agent` one-shot. The default explorer keeps playing after harvest, build,
