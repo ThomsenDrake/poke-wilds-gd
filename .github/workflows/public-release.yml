@@ -54,7 +54,7 @@ jobs:
           sha="$(git rev-parse HEAD)"
           run_headless() {
             local n
-            n="$(gh run list --workflow playtests-headless --commit "$1" --status "$2" --json databaseId --jq 'length')"
+            n="$(gh run list --workflow playtests-headless --commit "$1" --status "$2" --json event --jq '[.[] | select(.event != "pull_request")] | length')"
             echo "${n:-0}"
           }
           pending_headless() {
