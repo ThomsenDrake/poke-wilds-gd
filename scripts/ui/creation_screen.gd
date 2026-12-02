@@ -40,6 +40,7 @@ const GENERATING_TEXT := "Generating... please wait..." # i18n generating_please
 @onready var _gen_timer: Timer = $GenTimer
 
 var _stage: Control
+var _step_frames: Dictionary
 var _title_label: Label # step title inside the frame1 interior
 var _value_label: Label # step value inside the frame1 interior (autowrap)
 var _hint_label: Label # hint inside the textbox_bg1 bottom band
@@ -61,7 +62,8 @@ func _ready() -> void:
 	GbcStage.on_resized(self, parts.display)
 	_stage = parts.stage
 	_gen_timer.timeout.connect(_on_gen_timer_timeout)
-	var labels := CreationStage.build(_stage) # {title_label, value_label, hint_label}
+	var labels := CreationStage.build(_stage)
+	_step_frames = labels.frames
 	_title_label = labels.title_label
 	_value_label = labels.value_label
 	_hint_label = labels.hint_label

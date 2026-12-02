@@ -17,28 +17,30 @@ const BACKGROUND_PATH := "res://assets/source/menu/gsc/background1.png"
 const FRAME_PATH := "res://assets/source/menu/frame1.png"
 const HINT_BAND_PATH := "res://assets/source/textbox_bg1.png"
 const FRAME_RECT := Rect2(48, 32, 72, 80) # frame1.png's verified bbox (48,32)-(119,111); the render slice centers inside it
+const SUMMARY_PLATE_RECT := Rect2(6, 12, 148, 76)
 
 
-# Returns {title_label, value_label, hint_label} — the step surfaces. The value
-# autowraps inside the frame interior (the GO summary is 4 lines); the hint
+# The value autowraps inside the active step frame; the hint
 # autowraps inside the 144px band width (fonts.ttf has no arrow glyphs —
 # verified — so the screen's hint copy rides L/R/U/D, never tofu).
 static func build(stage: Control) -> Dictionary:
 	art(stage, BACKGROUND_PATH)
-	var frame := art(stage, FRAME_PATH)
-	if frame.texture == null:
-		GbcWidgets.plate(FRAME_RECT, stage) # missing art degrades to the frame's plate
+	var frame_art := art(stage, FRAME_PATH)
+	var frame: Control = frame_art if frame_art.texture != null else GbcWidgets.plate(FRAME_RECT, stage)
+	var summary_plate := GbcWidgets.plate(SUMMARY_PLATE_RECT, stage)
+	summary_plate.hide()
 	var title_label := GbcStage.make_label("", Vector2i(52, 35), Color.BLACK, stage)
 	title_label.size = Vector2(64, 8)
 	var value_label := GbcStage.make_label("", Vector2i(52, 44), Color.BLACK, stage)
 	value_label.size = Vector2(64, 64)
 	value_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	value_label.add_theme_constant_override("line_spacing", 0) # the GO summary fits the frame interior
+	value_label.add_theme_constant_override("line_spacing", 0)
 	art(stage, HINT_BAND_PATH)
 	var hint_label := GbcWidgets.hint_label("", stage)
 	hint_label.size = Vector2(144, 32)
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	return {"title_label": title_label, "value_label": value_label, "hint_label": hint_label}
+	return {"title_label": title_label, "value_label": value_label, "hint_label": hint_label,
+		"frames": {"standard": frame, "summary": summary_plate}}
 
 
 # Full-stage NEAREST TextureRect; a missing asset degrades to the opaque black
