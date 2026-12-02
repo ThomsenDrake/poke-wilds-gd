@@ -24,7 +24,10 @@ beforeEach(() => {
   installationToken.mockClear();
   vi.stubGlobal("fetch", fetchMock);
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 describe("private release bundle storage", () => {
   it("selects a stable UTC cohort/day tag and refuses missing or unsafe configuration", () => {
@@ -63,13 +66,36 @@ describe("private release bundle storage", () => {
     fetchMock.mockResolvedValueOnce(new Response(null, {
       status, headers: { Location: "https://elsewhere.example/receive" },
     }));
-    await expect(githubFetch(env, "/repos/owner/private/releases/7/assets", "repo-token", {
+    await expect(githubFetch(env, { step: "asset_upload", upload: true }, "/repos/owner/private/releases/7/assets", "repo-token", {
       method: "POST", body: bytes, redirect: "follow",
-    }, true)).rejects.toMatchObject({ code: "github_unavailable", status: 502 });
+    })).rejects.toMatchObject({ code: "github_unavailable", status: 502 });
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
       "https://uploads.github.com/repos/owner/private/releases/7/assets",
       expect.objectContaining({ method: "POST", body: bytes, redirect: "manual" }),
     );
+  });
+
+  it("logs a refused release creation, not the expected lookup miss or any request or response data", async () => {
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    fetchMock.mockResolvedValueOnce(Response.json({ private: true })).mockResolvedValueOnce(missing())
+      .mockResolvedValueOnce(Response.json({ message: "private GitHub error details" }, {
+        status: 403, headers: { "X-GitHub-Request-Id": "upstream-request" },
+      }));
+    await expect(storeGitHubBundle(env, key, bytes, hash)).rejects.toMatchObject({ code: "github_unavailable", status: 502 });
+    expect(warning).toHaveBeenCalledExactlyOnceWith(JSON.stringify({
+      event: "feedback_github_failure", github_step: "release_create", failure: "http", github_status: 403,
+    }));
+  });
+
+  it("records a redirect status without logging its target", async () => {
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    fetchMock.mockResolvedValueOnce(new Response(null, {
+      status: 307, headers: { Location: "https://elsewhere.example/receive?private=detail" },
+    }));
+    await expect(storeGitHubBundle(env, key, bytes, hash)).rejects.toMatchObject({ code: "github_unavailable", status: 502 });
+    expect(warning).toHaveBeenCalledExactlyOnceWith(JSON.stringify({
+      event: "feedback_github_failure", github_step: "verify_private_repo", failure: "http", github_status: 307,
+    }));
   });
 
   it("reconciles a concurrent release create and reuses a matching asset without overwriting", async () => {

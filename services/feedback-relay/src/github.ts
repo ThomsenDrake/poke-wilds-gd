@@ -11,6 +11,20 @@ export interface BundleLink {
   url: string;
 }
 
+type GitHubStep = "installation_token_contents" | "installation_token_issues" | "verify_private_repo" |
+  "release_lookup" | "release_create" | "asset_list" | "asset_upload" | "asset_delete" |
+  "issue_lookup" | "issue_create";
+
+export interface GitHubRequest {
+  step: GitHubStep;
+  upload?: boolean;
+  allowMissing?: boolean;
+}
+
+function logGitHubFailure(step: GitHubStep, failure: "http" | "transport" | "validation", status?: number): void {
+  console.warn(JSON.stringify({ event: "feedback_github_failure", github_step: step, failure, github_status: status }));
+}
+
 export class GitHubAccessError extends RelayError {
   constructor() {
     super("github_unavailable", 502);
@@ -26,7 +40,7 @@ export async function findOrCreateIssue(env: Env, metadata: ReportMetadata, expi
   const token = await installationToken(env, env.GITHUB_REPOSITORY, "issues");
   const existing = await findIssue(env, token, metadata.report_id);
   if (existing) return existing;
-  const response = await githubFetch(env, `/repos/${env.GITHUB_REPOSITORY}/issues`, token, {
+  const response = await githubFetch(env, { step: "issue_create" }, `/repos/${env.GITHUB_REPOSITORY}/issues`, token, {
     method: "POST",
     body: JSON.stringify({
       title: issueTitle(metadata.message),
@@ -69,7 +83,7 @@ function markdownText(value: string): string {
 
 async function findIssue(env: Env, token: string, reportId: string): Promise<{ number: number; html_url: string } | null> {
   const query = encodeURIComponent(`repo:${env.GITHUB_REPOSITORY} in:body "feedback-report-id:${reportId}"`);
-  const response = await githubFetch(env, `/search/issues?q=${query}`, token);
+  const response = await githubFetch(env, { step: "issue_lookup" }, `/search/issues?q=${query}`, token);
   if (!response.ok) throw upstreamUnavailable();
   const result = await response.json() as { items?: Array<{ number: number; html_url: string }> };
   return result.items?.[0] ?? null;
@@ -80,7 +94,7 @@ export async function installationToken(env: Env, repo: string, permission: "iss
   const cached = tokens.get(cacheKey);
   if (cached && cached.until > Date.now() + 60_000) return cached.token;
   const jwt = await appJwt(env.GITHUB_APP_ID, env.GITHUB_PRIVATE_KEY);
-  const response = await githubFetch(env, `/app/installations/${env.GITHUB_INSTALLATION_ID}/access_tokens`, jwt, {
+  const response = await githubFetch(env, { step: `installation_token_${permission}` }, `/app/installations/${env.GITHUB_INSTALLATION_ID}/access_tokens`, jwt, {
     method: "POST",
     body: JSON.stringify({ repositories: [repo.split("/")[1]], permissions: { [permission]: "write" } }),
   });
@@ -108,15 +122,31 @@ function base64Url(bytes: Uint8Array): string {
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
-export async function githubFetch(env: Env, path: string, token: string, init: RequestInit = {}, upload = false): Promise<Response> {
+export function githubValidationFailure(step: GitHubStep, response?: Response): RelayError {
+  logGitHubFailure(step, "validation", response?.status);
+  return upstreamUnavailable();
+}
+
+export async function githubFetch(
+  env: Env, request: GitHubRequest, path: string, token: string, init: RequestInit = {},
+): Promise<Response> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/vnd.github+json");
   headers.set("Authorization", `Bearer ${token}`);
   headers.set("X-GitHub-Api-Version", "2022-11-28");
   headers.set("User-Agent", "poke-wilds-feedback-relay");
   if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
-  const base = env.GITHUB_API_BASE ?? (upload ? "https://uploads.github.com" : "https://api.github.com");
-  const response = await fetch(`${base}${path}`, { ...init, headers, redirect: "manual" });
+  const base = env.GITHUB_API_BASE ?? (request.upload ? "https://uploads.github.com" : "https://api.github.com");
+  let response: Response;
+  try {
+    response = await fetch(`${base}${path}`, { ...init, headers, redirect: "manual" });
+  } catch (error) {
+    logGitHubFailure(request.step, "transport");
+    throw error;
+  }
+  if (!response.ok && !(request.allowMissing && response.status === 404)) {
+    logGitHubFailure(request.step, "http", response.status);
+  }
   if (response.status >= 300 && response.status < 400) throw upstreamUnavailable();
   return response;
 }
