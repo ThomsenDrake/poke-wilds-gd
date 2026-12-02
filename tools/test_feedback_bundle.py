@@ -22,8 +22,8 @@ import urllib.request
 
 from feedback_endpoint import _RejectRedirects, open_no_redirect
 from fetch_feedback_report import (
-    GitHubBundle, bundle_request, download_bundle, download_github_bundle, resolve_report,
-    resolve_report_id, transport_hash_matches,
+    GitHubBundle, _fetch_issue_http, bundle_request, download_bundle, download_github_bundle,
+    resolve_report, resolve_report_id, transport_hash_matches,
 )
 from inspect_feedback_bundle import extract_bundle, inspect_bundle
 import package_playtest
@@ -261,6 +261,7 @@ class FeedbackBundleTests(unittest.TestCase):
             raised.exception.close()
         self.assertIs(package_playtest.register_invite.__kwdefaults__["urlopen"], open_no_redirect)
         self.assertIs(download_bundle.__kwdefaults__["urlopen"], open_no_redirect)
+        self.assertIs(_fetch_issue_http.__kwdefaults__["urlopen"], open_no_redirect)
 
     def test_packaging_cleanup_runs_when_export_fails(self) -> None:
         with tempfile.TemporaryDirectory() as raw:
@@ -519,29 +520,92 @@ class FeedbackBundleTests(unittest.TestCase):
             "01234567-89ab-cdef-0123-456789abcdef",
         )
 
-    def test_issue_url_resolves_hidden_report_marker_without_authentication(self) -> None:
+    def test_issue_url_resolves_hidden_report_marker_through_gh_by_default(self) -> None:
         report_id = "01234567-89ab-cdef-0123-456789abcdef"
-        requests = []
+        commands = []
 
-        class Response:
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *_args) -> None:
-                return None
-
-            def read(self) -> bytes:
-                return json.dumps({"body": f"<!-- feedback-report-id:{report_id} -->"}).encode()
-
-        def urlopen(request, *, timeout: int):
-            requests.append((request, timeout))
-            return Response()
+        def run(args, *, check, stdout, stderr, timeout):
+            commands.append((args, check, stdout, stderr, timeout))
+            payload = json.dumps({"body": f"<!-- feedback-report-id:{report_id} -->"}).encode()
+            return SimpleNamespace(stdout=payload)
 
         self.assertEqual(
-            resolve_report_id("https://github.com/example/poke-wilds/issues/42", urlopen=urlopen), report_id
+            resolve_report_id("https://github.com/example/poke-wilds/issues/42", run=run),
+            report_id,
         )
-        self.assertEqual(requests[0][0].full_url, "https://api.github.com/repos/example/poke-wilds/issues/42")
-        self.assertNotIn("Authorization", requests[0][0].headers)
+        self.assertEqual(
+            commands,
+            [(
+                ["gh", "api", "--hostname", "github.com", "repos/example/poke-wilds/issues/42"],
+                True,
+                subprocess.PIPE,
+                subprocess.PIPE,
+                30,
+            )],
+        )
+
+    def test_issue_url_falls_back_to_authenticated_http_when_gh_is_unavailable_or_unauthenticated(self) -> None:
+        report_id = "01234567-89ab-cdef-0123-456789abcdef"
+        url = "https://github.com/example/poke-wilds/issues/42"
+        payload = json.dumps({"body": f"<!-- feedback-report-id:{report_id} -->"}).encode()
+
+        for failure in (
+            FileNotFoundError("gh"),
+            subprocess.CalledProcessError(4, ["gh"], stderr=b"To get started with GitHub CLI, please run: gh auth login\n"),
+        ):
+            requests = []
+
+            def fake_open(request, *, timeout: int):
+                requests.append((request, timeout))
+                return io.BytesIO(payload)
+
+            with (
+                self.subTest(failure=type(failure).__name__),
+                mock.patch.dict("os.environ", {"GH_TOKEN": "ghp_test_token"}, clear=False),
+                mock.patch("fetch_feedback_report.open_no_redirect", side_effect=fake_open),
+            ):
+                self.assertEqual(
+                    resolve_report_id(url, run=mock.Mock(side_effect=failure)),
+                    report_id,
+                )
+            self.assertEqual(requests[0][0].full_url, "https://api.github.com/repos/example/poke-wilds/issues/42")
+            self.assertEqual(requests[0][0].get_header("Authorization"), "Bearer ghp_test_token")
+            self.assertEqual(requests[0][0].get_header("User-agent"), "poke-wilds-feedback-fetch/1.0")
+
+        unauth_requests = []
+        with (
+            mock.patch.dict("os.environ", {"GH_TOKEN": "", "GITHUB_TOKEN": ""}, clear=False),
+            mock.patch(
+                "fetch_feedback_report.open_no_redirect",
+                side_effect=lambda req, *, timeout: (unauth_requests.append(req), io.BytesIO(payload))[1],
+            ),
+        ):
+            self.assertEqual(
+                resolve_report_id(url, run=mock.Mock(side_effect=FileNotFoundError("gh"))),
+                report_id,
+            )
+        self.assertIsNone(unauth_requests[0].get_header("Authorization"))
+
+    def test_issue_url_uses_explicit_token_without_calling_gh_and_surfaces_gh_http_errors(self) -> None:
+        report_id = "01234567-89ab-cdef-0123-456789abcdef"
+        url = "https://github.com/example/poke-wilds/issues/42"
+        payload = json.dumps({"body": f"<!-- feedback-report-id:{report_id} -->"}).encode()
+        requests = []
+        run = mock.Mock()
+
+        with mock.patch(
+            "fetch_feedback_report.open_no_redirect",
+            side_effect=lambda req, *, timeout: (requests.append(req), io.BytesIO(payload))[1],
+        ):
+            self.assertEqual(resolve_report_id(url, run=run, token="caller-token"), report_id)
+        run.assert_not_called()
+        self.assertEqual(requests[0].get_header("Authorization"), "Bearer caller-token")
+
+        not_found = subprocess.CalledProcessError(1, ["gh"], stderr=b"gh: Not Found (HTTP 404)\n")
+        with mock.patch("fetch_feedback_report.open_no_redirect") as fallback:
+            with self.assertRaisesRegex(ValueError, "HTTP 404"):
+                resolve_report_id(url, run=mock.Mock(side_effect=not_found))
+        fallback.assert_not_called()
 
     def test_issue_url_rejects_missing_marker_and_malformed_url(self) -> None:
         class Response:
