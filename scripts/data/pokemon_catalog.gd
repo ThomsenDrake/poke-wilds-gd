@@ -100,14 +100,14 @@ func _load_species(catalog: Dictionary) -> void:
 		var entry := _normalize_species_entry(species_id, raw)
 		species[species_id] = entry
 		parsed += 1
-		# Wild encounters require battle-viable species: battle sprites, real
-		# base stats, a catch rate, and a learnset. Everything else stays
-		# lookup-only.
+		# Wild encounters require battle-viable non-special species: battle sprites,
+		# real base stats, a catch rate, a learnset, and neither EGG nor legendary/mythical.
 		if not str(entry["front_path"]).is_empty() and not str(entry["back_path"]).is_empty() \
 				and int(entry["catch_rate"]) > 0 \
 				and not (entry["base_stats"] as Dictionary).is_empty() \
 				and not (entry["learnset"] as Array).is_empty() \
-				and species_id != "EGG":
+				and species_id != "EGG" \
+				and not bool(entry["is_legendary"]) and not bool(entry["is_mythical"]):
 			encounter_species.append(species_id)
 
 	_warn("PokemonCatalog", "Species catalog load complete.", {
@@ -154,6 +154,8 @@ func _normalize_species_entry(species_id: String, raw: Dictionary) -> Dictionary
 	entry["back_path"] = str(entry.get("back_path", ""))
 	entry["overworld_path"] = str(entry.get("overworld_path", ""))
 	entry["shiny_overworld_path"] = str(entry.get("shiny_overworld_path", ""))
+	entry["is_legendary"] = bool(entry.get("is_legendary", false))
+	entry["is_mythical"] = bool(entry.get("is_mythical", false))
 	entry["held_items"] = entry.get("held_items", [])
 	entry["abilities"] = entry.get("abilities", [])
 	return entry

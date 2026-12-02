@@ -98,21 +98,31 @@ func _prove_anchors(runtime) -> bool:
 	return _ensure(str(labels[0]) == "", str(labels[0])) and _ensure(str(labels[1]) == "", str(labels[1])) and _failures.size() == start
 
 # The never-encounter exclusion on EVERY pool path: the per-biome DAY+NIGHT filter, the forced
-# full-catalog fallback (a typeless biome — the ONLY path that could surface one, biome_encounters.gd:124-131),
-# and the is_battle_viable TYPE-fallback guard (:121) the night-ghost pool shares (none of the seven is GHOST).
+# full-catalog fallback, and the is_battle_viable TYPE-fallback guard the night-ghost pool shares.
+# Covers both the frozen dungeon seven AND every catalog species flagged is_legendary/is_mythical.
 func _prove_exclusion(runtime) -> bool:
 	var start: int = _failures.size()
 	var filter = runtime._biome_encounters
 	var catalog: Dictionary = runtime.catalog.species
+	var special_ids: Array = []
+	for key in catalog.keys():
+		var sid := str(key)
+		var entry: Dictionary = catalog[key]
+		if filter.is_legendary_or_mythical(sid, entry):
+			special_ids.append(sid)
+	special_ids.sort()
+	_ensure(special_ids.size() > LegendaryPlacement.LEGENDARY_IDS.size(), "exclusion: catalog special-species set (%d) did not expand past the frozen seven" % special_ids.size())
+	for species in LegendaryPlacement.LEGENDARY_IDS:
+		_ensure(special_ids.has(str(species)), "exclusion: frozen legendary %s missing from catalog special set" % str(species))
 	for biome in filter.known_biomes():
 		for time_label in ["DAY", "NIGHT"]:
 			var ids: Array = filter.filter_species_ids(catalog, str(biome), time_label).get("ids", [])
-			for species in LegendaryPlacement.LEGENDARY_IDS:
+			for species in special_ids:
 				if ids.has(str(species)):
 					_failures.append("exclusion: %s leaked into the %s/%s pool" % [str(species), str(biome), time_label])
 	var fallback: Dictionary = filter.filter_species_ids(catalog, "__no_such_biome__", "DAY")
 	_ensure(bool(fallback.get("used_fallback", false)), "exclusion: the typeless-biome probe never reached the full-catalog fallback")
-	for species in LegendaryPlacement.LEGENDARY_IDS:
+	for species in special_ids:
 		var sid := str(species)
 		if (fallback.get("ids", []) as Array).has(sid):
 			_failures.append("exclusion: %s leaked through the full-catalog fallback" % sid)

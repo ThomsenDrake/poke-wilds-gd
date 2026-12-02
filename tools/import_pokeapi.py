@@ -682,6 +682,8 @@ def is_encounter_viable(species_id: str, entry: dict) -> bool:
         and bool(entry.get("base_stats"))
         and bool(entry.get("learnset"))
         and species_id != "EGG"
+        and not bool(entry.get("is_legendary", False))
+        and not bool(entry.get("is_mythical", False))
     )
 
 
@@ -912,6 +914,8 @@ class Importer:
             current = self.current_entries[species_id]
             if folder in synthetic:
                 entry = dict(current)
+                entry["is_legendary"] = False
+                entry["is_mythical"] = False
                 entry["held_items"] = []
                 entry["abilities"] = []
                 entries[species_id] = entry
@@ -1023,6 +1027,8 @@ class Importer:
             "back_path": current["back_path"],
             "overworld_path": current["overworld_path"],
             "shiny_overworld_path": current["shiny_overworld_path"],
+            "is_legendary": bool(species.get("is_legendary", False)),
+            "is_mythical": bool(species.get("is_mythical", False)),
             "held_items": held_items,
             "abilities": abilities,
         }
@@ -1564,8 +1570,8 @@ def write_import_report(importer: Importer, pin: dict, counts: dict) -> None:
         "`encounter_species` is built in lowercase folder sort order. Iterate entries "
         "sorted by `slug` when building encounter tables, or seeded rng picks shift. "
         "Apply the same viability rule (front+back paths, catch_rate > 0, base_stats, "
-        "non-empty learnset, not EGG); the 9 newly-eligible species are listed in the "
-        "parity report.\n"
+        "non-empty learnset, not EGG, not is_legendary, not is_mythical); the "
+        "encounter-eligibility delta is listed in the parity report.\n"
         "- **Evolution `param` is a Variant**: int for LEVEL/LEVELDAY/LEVELNIGHT, string "
         "for ITEM/TRADEITEM/HAPPINESS/MOVE params, null for TRADE. `pokemon_rules.gd` "
         "reads both; coerce only numeric representations to int.\n"
@@ -1599,14 +1605,14 @@ def write_import_report(importer: Importer, pin: dict, counts: dict) -> None:
 
 SET_COMPARE_FIELDS = {"egg_groups", "egg_moves", "tmhm", "spawn_biomes"}
 DICT_COMPARE_FIELDS = {"base_stats", "field_moves", "overworld_behavior"}
-ADDITIVE_FIELDS = {"held_items", "abilities"}
+ADDITIVE_FIELDS = {"is_legendary", "is_mythical", "held_items", "abilities"}
 FIELD_ORDER = [
     "species_id", "slug", "display_name", "dex_number", "types", "base_stats",
     "learnset", "evolutions", "catch_rate", "base_exp", "growth_rate",
     "gender_ratio", "egg_groups", "egg_moves", "tmhm", "spawn_biomes",
     "field_moves", "overworld_behavior", "dex_entry", "weight_kg", "height_m",
     "front_path", "back_path", "overworld_path", "shiny_overworld_path",
-    "held_items", "abilities",
+    "is_legendary", "is_mythical", "held_items", "abilities",
 ]
 
 
