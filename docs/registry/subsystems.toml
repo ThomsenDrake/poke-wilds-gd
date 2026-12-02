@@ -444,6 +444,12 @@ quality_bucket = "data"
 # history preserves them). `--check` is the committed-JSON freshness gate, wired
 # into verify_all.py's static section. Field-move display names stay runtime-parsed
 # from assets/source/i18n/fieldmove.properties (not part of the migration).
+# ISSUE #74 (2026-12-02): import_pokeapi.py persists PokeAPI `is_legendary` and
+# `is_mythical` booleans onto species.json; pokemon_catalog.gd normalizes both and
+# excludes them from encounter_species; biome_encounters.gd (`is_legendary_or_mythical`
+# / `is_never_encounter`), overworld_mons_sim.gd, world_gen_spawns.gd, qa_data_checks.gd,
+# and legendary_spawn_scenario.gd enforce catalog-wide legendary/mythical exclusion
+# across every biome, fallback, roaming, night-ghost, and curated encounter pool.
 
 [[subsystems]]
 name = "pokemon_progression"

@@ -1178,7 +1178,7 @@ See `docs/generated/catalog-parity.md` for the field-level diff report (expected
 
 For the loader rewrite consuming these JSON files:
 
-- **Encounter order**: `species.json` keys are uppercase-sorted, but today's `encounter_species` is built in lowercase folder sort order. Iterate entries sorted by `slug` when building encounter tables, or seeded rng picks shift. Apply the same viability rule (front+back paths, catch_rate > 0, base_stats, non-empty learnset, not EGG); the 9 newly-eligible species are listed in the parity report.
+- **Encounter order**: `species.json` keys are uppercase-sorted, but today's `encounter_species` is built in lowercase folder sort order. Iterate entries sorted by `slug` when building encounter tables, or seeded rng picks shift. Apply the same viability rule (front+back paths, catch_rate > 0, base_stats, non-empty learnset, not EGG, not is_legendary, not is_mythical); the encounter-eligibility delta is listed in the parity report.
 - **Evolution `param` is a Variant**: int for LEVEL/LEVELDAY/LEVELNIGHT, string for ITEM/TRADEITEM/HAPPINESS/MOVE params, null for TRADE. `pokemon_rules.gd` reads both; coerce only numeric representations to int.
 - **Evolution lists are ASM-first**: existing entries reproduce today's ASM verbatim (including dead targets like `KOMMOO` — kept for parity); api-data entries are appended after them. `check_*_evolution` returns the first match, so ASM entries win.
 - **`egg` is synthetic**: no api-data resource; entry is the byte-exact current ASM state plus empty `held_items`/`abilities`.

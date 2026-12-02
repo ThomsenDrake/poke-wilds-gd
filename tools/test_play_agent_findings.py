@@ -380,6 +380,32 @@ class PlayAgentFindingsTests(unittest.TestCase):
             self.assertEqual(disabled["reason"], "disabled")
             self.assertTrue(disabled["quarantine"])
 
+    def test_legendary_roamer_spawn_is_fileable_anomaly(self) -> None:
+        roamer = _obs(trace_tail=[{
+            "event": "overworld_mon_spawned",
+            "ts_msec": 100,
+            "payload": {"slot": "mon_3,1", "species_id": "PALKIA", "tile": [26, 12]},
+        }])
+        verdict = evaluate_novelty(roamer)
+        self.assertTrue(verdict["anomaly"])
+        self.assertTrue(verdict["novel"])
+        self.assertTrue(verdict["live_fileable"])
+        self.assertIn("legendary_pool_leak:PALKIA", verdict["anomalies"])
+
+        normal = _obs(trace_tail=[{
+            "event": "overworld_mon_spawned",
+            "ts_msec": 101,
+            "payload": {"slot": "mon_3,1", "species_id": "WEEPINBELL", "tile": [26, 12]},
+        }])
+        self.assertEqual(detect_anomalies(normal), [])
+
+        chamber = _obs(trace_tail=[{
+            "event": "overworld_mon_spawned",
+            "ts_msec": 102,
+            "payload": {"slot": "legendary_dungeon_mewtwo", "species_id": "MEWTWO", "tile": [7, 2]},
+        }])
+        self.assertEqual(detect_anomalies(chamber), [])
+
 
 if __name__ == "__main__":
     unittest.main()

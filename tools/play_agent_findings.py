@@ -7,6 +7,7 @@ best-effort and skipped when the binary is missing.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import os
@@ -14,6 +15,26 @@ from pathlib import Path
 import shutil
 import subprocess
 from typing import Any
+
+SPECIES_CATALOG_PATH = Path(__file__).resolve().parent.parent / "assets" / "data" / "catalog" / "species.json"
+FROZEN_LEGENDARY_IDS = frozenset({
+    "MEWTWO", "REGIROCK", "REGICE", "REGISTEEL", "REGIELEKI", "REGIDRAGO", "REGIGIGAS",
+})
+
+
+@functools.lru_cache(maxsize=1)
+def special_species_ids() -> frozenset[str]:
+    """Catalog species flagged is_legendary or is_mythical (plus the frozen seven)."""
+    ids = set(FROZEN_LEGENDARY_IDS)
+    try:
+        doc = json.loads(SPECIES_CATALOG_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return frozenset(ids)
+    if isinstance(doc, dict):
+        for species_id, entry in doc.items():
+            if isinstance(entry, dict) and (entry.get("is_legendary") or entry.get("is_mythical")):
+                ids.add(str(species_id).upper())
+    return frozenset(ids)
 
 SIGNATURE_PARTS = 5
 FINDING_SCHEMA = "play_agent_finding/1"
@@ -173,6 +194,14 @@ def detect_anomalies(
         event = _event_name(record)
         if event.endswith("_failed"):
             found.append(f"failed:{event}")
+        elif event == "overworld_mon_spawned":
+            payload = _payload(record)
+            slot = str(payload.get("slot") or "")
+            species = str(payload.get("species_id") or "").upper()
+            if species and not slot.startswith("legendary_") and species in special_species_ids():
+                token = f"legendary_pool_leak:{species}"
+                if token not in found:
+                    found.append(token)
     labels = _screen_labels(observation)
     if len(set(labels.values())) > 1:
         found.append("screen_disagree:" + ",".join(sorted(set(labels.values()))))

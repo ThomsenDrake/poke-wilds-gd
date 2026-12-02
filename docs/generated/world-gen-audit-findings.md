@@ -80,17 +80,17 @@ Species are chosen by type/biome + source spawn-lines; encounter level is purely
 assignment). With ring tiers retired, "depth" no longer exists for biomes — ANY biome can
 occur near origin, so the measurements are per-biome:
 
-- **BST by biome (DAY pools, battle-viable):** medians 400-465 across land biomes, but every
-  biome's tail reaches high values (max 600-680; e.g. DESERT p90 530, FOREST max 680) — no
-  stats↔difficulty gating anywhere.
-- **Level-band strength:** dozens of high-BST (≥540) species (ARCANINE, DRAGONITE, TYRANITAR,
-  MEW, ARCEUS, ...) sit in land pools and are reachable at level 2-5 wherever their biome
-  touches the inner region — encounter level ignores strength today. (ARCEUS's pool presence
-  also explains the entity soak's honest overworld-sprite placeholder warning, re-pinned with
-  the slice.)
-- **Type coherence holds** (enforcing): no pool leaks a legendary/EGG; no biome currently
-  falls back to the full catalog (`biomes_with_fallback = 0`), so the fallback-disjoint leak
-  check is vacuously clean today.
+- **BST by biome (DAY pools, battle-viable):** medians 395-470 across land biomes, with tails
+  reaching high non-legendary values (max 540-670; e.g. DESERT p90 525, PLAINS/GRASSLAND/SAVANNA
+  max 670 from SLAKING) — no stats↔difficulty gating anywhere.
+- **Level-band strength:** 22 high-BST (≥540) non-legendary species (ARCANINE, BLISSEY,
+  DRAGONITE, GARCHOMP, METAGROSS, SLAKING, TYRANITAR, VOLCARONA, ...) sit in land pools and are
+  reachable at level 2-5 wherever their biome touches the inner region — encounter level ignores
+  strength today. (Catalog legendaries and mythicals — e.g. ARCEUS, MEW, PALKIA — are excluded
+  by `BiomeEncounters.is_never_encounter` since issue #74.)
+- **Type coherence holds** (enforcing): no pool leaks any catalog legendary/mythical or EGG; no
+  biome currently falls back to the full catalog (`biomes_with_fallback = 0`), so the
+  fallback-disjoint leak check is vacuously clean today.
 
 **Fix (still open):** stats-aware spawn gating (BST vs distance or a climate difficulty
 gradient) + level-vs-strength shaping. Promotes `level_band_strength` toward enforcing.

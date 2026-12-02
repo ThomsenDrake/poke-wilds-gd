@@ -23,12 +23,15 @@ func run_all(ctx: Dictionary) -> Dictionary:
 	var instances_checked := 0
 	for biome in _sorted_keys(_biome_defs()):
 		biomes_checked += 1
-		var filtered: Dictionary = _runtime()._biome_encounters.filter_species_ids(_catalog().species, biome)
-		var ids: Array = filtered.get("ids", [])
-		for species_id in ids:
-			species_seen[str(species_id)] = true
-			_audit_pool_species(biome, str(species_id))
-		instances_checked += _audit_instances(biome, ids)
+		for time_label in ["DAY", "NIGHT"]:
+			var filtered: Dictionary = _runtime()._biome_encounters.filter_species_ids(_catalog().species, biome, time_label)
+			var ids: Array = filtered.get("ids", [])
+			for species_id in ids:
+				species_seen[str(species_id)] = true
+				_audit_pool_species("%s/%s" % [biome, time_label], str(species_id))
+			if time_label == "DAY":
+				instances_checked += _audit_instances(biome, ids)
+	_audit_special_exclusions()
 	_audit_starting_bag()
 	return {
 		"failures": _failures,
@@ -47,6 +50,8 @@ func _audit_pool_species(biome: String, species_id: String) -> void:
 	if entry.is_empty():
 		_failures.append("%s/%s: id missing from catalog" % [biome, species_id])
 		return
+	if _runtime()._biome_encounters.is_never_encounter(species_id, entry):
+		_failures.append("%s/%s: banned legendary/mythical/egg species leaked into encounter pool" % [biome, species_id])
 	if str(entry.get("front_path", "")).is_empty() or str(entry.get("back_path", "")).is_empty():
 		_failures.append("%s/%s: pool species has no battle sprites" % [biome, species_id])
 	if int(entry.get("catch_rate", 0)) <= 0:
@@ -106,6 +111,32 @@ func _audit_instance(biome: String, species_id: String, level: int, mon: Diction
 			_failures.append("%s: move %s has no PP" % [label, move_id])
 		if _catalog().get_move(move_id).is_empty():
 			_failures.append("%s: move %s missing from the move catalog" % [label, move_id])
+
+
+func _audit_special_exclusions() -> void:
+	var filter = _runtime()._biome_encounters
+	var catalog_species: Dictionary = _catalog().species
+	var legendary_count := 0
+	var mythical_count := 0
+	for species_id in catalog_species.keys():
+		var entry: Dictionary = catalog_species[species_id]
+		if bool(entry.get("is_legendary", false)):
+			legendary_count += 1
+		if bool(entry.get("is_mythical", false)):
+			mythical_count += 1
+	if legendary_count == 0 or mythical_count == 0:
+		_failures.append("catalog missing legendary/mythical metadata (is_legendary=%d, is_mythical=%d)" % [legendary_count, mythical_count])
+	for species_id in _catalog().encounter_species:
+		var sid := str(species_id)
+		if filter.is_never_encounter(sid, _catalog().get_species(sid)):
+			_failures.append("encounter_species/%s: banned legendary/mythical/egg species in random encounter table" % sid)
+	var fallback: Dictionary = filter.filter_species_ids(catalog_species, "__no_such_biome__", "DAY")
+	if not bool(fallback.get("used_fallback", false)):
+		_failures.append("fallback probe did not exercise the full-catalog fallback")
+	for species_id in fallback.get("ids", []):
+		var sid := str(species_id)
+		if filter.is_never_encounter(sid, _catalog().get_species(sid)):
+			_failures.append("fallback/%s: banned legendary/mythical/egg species leaked through full-catalog fallback" % sid)
 
 
 func _audit_starting_bag() -> void:

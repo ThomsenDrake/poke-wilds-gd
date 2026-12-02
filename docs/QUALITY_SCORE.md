@@ -10,6 +10,21 @@ Scores use `0-3` where `3` means strong, mechanically supported coverage.
 New-game creation: `new_game_flow` verifies that the GO title and all summary
 text fit inside the confirmation plate, including a 10-digit custom seed.
 
+Catalog legendary/mythical wild-pool exclusion (2026-12-02, issue #74):
+`tools/import_pokeapi.py` now persists PokeAPI `is_legendary` and `is_mythical`
+booleans onto every species in `assets/data/catalog/species.json`, and
+`pokemon_catalog.gd`, `biome_encounters.gd` (`is_legendary_or_mythical` /
+`is_never_encounter` across `is_battle_viable` and the full-catalog fallback),
+and `overworld_mons_sim.gd` bar all 85 catalog legendaries/mythicals from
+roaming, grass, night-ghost, curated, and fallback pools (closing the 19
+TYPE-sentinel leaks including PALKIA/ARCEUS/LUNALA and the dead `"UNDISCOVERED"`
+egg-group check). `world_gen_spawns.gd`, `qa_data_checks.gd` (`data_audit`),
+`legendary_spawn_scenario.gd`, and `tools/play_agent_findings.py` enforce the
+same catalog-wide predicate. `playtest_entity_soak` re-calibrated to
+`SOAK_SEED := 2026072822` (eliminating the ARCEUS placeholder warning; pin 2->1)
+and `playtest_soak` warning pin updated 8->19 for the shifted wild-battle moves.
+Scores unchanged.
+
 Closed-loop play agent (2026-09-11): optional `play_agent_loop` file bridge,
 novelty gate, silent-failure oracles, and F filing land beside the existing
 `play_agent` one-shot. The default explorer keeps playing after harvest, build,

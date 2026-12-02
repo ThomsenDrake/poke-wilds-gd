@@ -42,9 +42,9 @@ static func audit(species: Dictionary, biome_encounters) -> Dictionary:
 		for time in TIMES:
 			var pool: Dictionary = day_pool if time == "DAY" else night_pool
 			for species_id in (pool.get("ids", []) as Array):
-				if _is_banned(species_id):
+				if _is_banned(species_id, species):
 					leak_count += 1
-					failures.append("%s/%s: pool contains %s (legendary/egg leak)" % [biome, time, species_id])
+					failures.append("%s/%s: pool contains %s (legendary/mythical/egg leak)" % [biome, time, species_id])
 
 	enforcing["pool_leaks"] = leak_count
 	enforcing["biomes_with_fallback"] = day_fallback_biomes.size()
@@ -115,8 +115,9 @@ static func _has_direct_match(entry: Dictionary, biome: String) -> bool:
 	return false
 
 
-static func _is_banned(species_id: String) -> bool:
-	return BiomeEncounters.LEGENDARY_IDS.has(species_id) or BiomeEncounters.NEVER_ENCOUNTER_IDS.has(species_id)
+static func _is_banned(species_id: String, species: Dictionary) -> bool:
+	var entry: Variant = species.get(species_id, {})
+	return BiomeEncounters.is_never_encounter(species_id, entry as Dictionary if entry is Dictionary else {})
 
 
 # Memoized pool fetch: 11 biomes x 2 times, and the fallback/depth passes reuse the DAY

@@ -123,9 +123,12 @@ func filter_species_ids(species_dict: Dictionary, biome: String, time_of_day := 
 
 	if ids.is_empty():
 		for key in species_dict.keys():
-			# The frozen seven never enter a pool — not even the unguarded fallback
-			# (world-depth.md § Legendaries; the only path that could surface one).
-			if LEGENDARY_IDS.has(str(key)):
+			var fallback_entry = species_dict[key]
+			if not (fallback_entry is Dictionary):
+				continue
+			# EGG and catalog legendaries/mythicals never enter any pool — not even
+			# the full-catalog fallback (issue #74; world-depth.md § Legendaries).
+			if is_never_encounter(str(key), fallback_entry as Dictionary):
 				continue
 			ids.append(str(key))
 		ids.sort()
@@ -142,6 +145,20 @@ func known_biomes() -> Array:
 	return BIOME_TYPES.keys()
 
 
+# Catalog-wide legendary/mythical gate: bars the frozen dungeon seven AND every
+# species stamped is_legendary or is_mythical by the PokeAPI catalog importer.
+static func is_legendary_or_mythical(species_id: String, entry: Dictionary = {}) -> bool:
+	if LEGENDARY_IDS.has(species_id):
+		return true
+	return bool(entry.get("is_legendary", false)) or bool(entry.get("is_mythical", false))
+
+
+# Single never-encounter predicate shared by is_battle_viable, the full-catalog
+# fallback, and world_gen_spawns / data_audit no-leak checks.
+static func is_never_encounter(species_id: String, entry: Dictionary = {}) -> bool:
+	return NEVER_ENCOUNTER_IDS.has(species_id) or is_legendary_or_mythical(species_id, entry)
+
+
 # Shared sanitizer for authored scope additions. Curated IDs bypass filter_species_ids,
 # so landmark/dungeon facades call this before their single deterministic pool draw.
 func battle_viable_ids(species_dict: Dictionary, candidates: Array) -> Array:
@@ -156,19 +173,12 @@ func battle_viable_ids(species_dict: Dictionary, candidates: Array) -> Array:
 
 
 # A species must be battle-viable to enter any match path (direct biome hit
-# or type fallback): both battle sprites (battle renders 2x2 placeholder
-# squares without them), a parsed base_stats block with a real catch rate,
-# and a non-empty learnset. The catalog zero-fills missing base_stats.asm
-# (CORSOLA_GALARIAN, SHELLOS_EAST/WEST ship sprites + wilds_data only), which
-# would otherwise produce uncatchable encounters, and several form folders
-# (GMRMIME, the ROTOM appliance forms) ship no evos_attacks.asm at all.
-# The deliberate full-catalog fallback below is left untouched (the
-# LEGENDARY_IDS skip is its ONLY guard). Public so the night system's ghost
-# pool (injected Callable) shares this exact rule.
+# or type fallback): not EGG/legendary/mythical, both battle sprites (battle
+# renders 2x2 placeholder squares without them), a parsed base_stats block with
+# a real catch rate, and a non-empty learnset. Public so the night system's
+# ghost pool (injected Callable) shares this exact rule.
 func is_battle_viable(species_id: String, entry: Dictionary) -> bool:
-	if NEVER_ENCOUNTER_IDS.has(species_id):
-		return false
-	if LEGENDARY_IDS.has(species_id): # statics, never a pool entry (see :28-36)
+	if is_never_encounter(species_id, entry):
 		return false
 	if str(entry.get("front_path", "")) == "" or str(entry.get("back_path", "")) == "":
 		return false

@@ -178,9 +178,9 @@ func _spawn_nest(cell: Vector2i) -> void:
 		var guardian: Dictionary = _rt_ref.get_ref()._entities.get(guardian_id, {})
 		_rt_ref.get_ref()._emit("nest_found", {"tile": _rt_ref.get_ref()._t(guardian.get("tile", OverworldMons.cell_center(cell))), "guardian_species_id": str(guardian.get("species_id", "")), "eggs": eggs})
 
-# biome_encounters is the ONE biome truth (the same filter the grass stream rides), minus
-# Undiscovered-group species — legendaries/mythicals never roam (the prototype's banlist;
-# data-driven off the LIVE catalog, never a hardcoded list).
+# biome_encounters is the ONE biome truth (the same filter the grass stream rides).
+# filter_species_ids already excludes EGG and all catalog legendary/mythical species;
+# the defensive flag check below keeps roaming pools sealed even against custom dicts.
 func pool_for(biome: String, time_label: String) -> Array:
 	var key := biome + "|" + time_label
 	if _rt_ref.get_ref()._pool_cache.has(key):
@@ -190,9 +190,8 @@ func pool_for(biome: String, time_label: String) -> Array:
 		_rt_ref.get_ref()._trace.warning("OverworldMonsRuntime", "Overworld pool fell back to the full catalog.", {"biome": biome, "time": time_label})
 	var pool: Array = []
 	for species_id in filtered.get("ids", []):
-		var groups: Variant = _rt_ref.get_ref()._catalog.get_species(str(species_id)).get("egg_groups", PackedStringArray())
-		var undiscovered := (groups is PackedStringArray and (groups as PackedStringArray).has("UNDISCOVERED")) or (groups is Array and (groups as Array).has("UNDISCOVERED"))
-		if not undiscovered:
+		var entry: Dictionary = _rt_ref.get_ref()._catalog.get_species(str(species_id))
+		if not _rt_ref.get_ref()._biome_encounters.is_never_encounter(str(species_id), entry):
 			pool.append(str(species_id))
 	_rt_ref.get_ref()._pool_cache[key] = pool
 	return pool

@@ -48,6 +48,8 @@
     "held_items": [
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -249,6 +251,8 @@
     "held_items": [
       "TWISTED_SPOON"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -404,6 +408,8 @@
     "held_items": [
       "LIFE_ORB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -609,6 +615,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -815,6 +823,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -947,6 +957,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -1088,6 +1100,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -1287,6 +1301,8 @@
     "held_items": [
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -1539,6 +1555,8 @@
     "growth_rate": "FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -1730,6 +1748,8 @@
     "held_items": [
       "TWISTED_SPOON"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -1917,6 +1937,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -2085,6 +2107,8 @@
     "growth_rate": "FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -2255,6 +2279,8 @@
     "held_items": [
       "DRAGON_FANG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -2464,6 +2490,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -2672,6 +2700,8 @@
     "growth_rate": "FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -2867,6 +2897,8 @@
       "BIG_MUSHROOM",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -3032,6 +3064,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -3245,6 +3279,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -3412,6 +3448,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -3603,6 +3641,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -3690,6 +3730,8 @@
     "held_items": [
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -3875,6 +3917,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -4080,6 +4124,8 @@
     "held_items": [
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -4278,6 +4324,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -4514,6 +4562,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -4712,6 +4762,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -4920,6 +4972,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -5079,6 +5133,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -5251,6 +5307,8 @@
     "growth_rate": "FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -5441,6 +5499,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -5623,6 +5683,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -5836,6 +5898,8 @@
     "held_items": [
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -6035,6 +6099,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -6174,6 +6240,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -6368,6 +6436,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -6591,6 +6661,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -6794,6 +6866,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -7007,6 +7081,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -7200,6 +7276,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -7413,6 +7491,8 @@
     "growth_rate": "FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -7637,6 +7717,8 @@
     "growth_rate": "FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -7797,6 +7879,8 @@
       "DRAGON_FANG",
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -7969,6 +8053,8 @@
     "held_items": [
       "LIGHT_CLAY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -8176,6 +8262,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -8356,6 +8444,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -8580,6 +8670,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -8734,6 +8826,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -8889,6 +8983,8 @@
     "held_items": [
       "DEEP_SEA_TOOTH"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -9080,6 +9176,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -9270,6 +9368,8 @@
     "held_items": [
       "MIRACLE_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -9438,6 +9538,8 @@
     "held_items": [
       "ASPEAR_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -9658,6 +9760,8 @@
       "SHED_SHELL",
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -9806,6 +9910,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -9980,6 +10086,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -10184,6 +10292,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -10274,6 +10384,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -10472,6 +10584,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -10646,6 +10760,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -10820,6 +10936,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -11014,6 +11132,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -11200,6 +11320,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -11354,6 +11476,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -11545,6 +11669,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -11747,6 +11873,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -11948,6 +12076,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -12164,6 +12294,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -12394,6 +12526,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -12476,6 +12610,8 @@
       "LUCKY_EGG",
       "OVAL_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -12729,6 +12865,8 @@
     "held_items": [
       "CHERI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -12888,6 +13026,8 @@
       "EVERSTONE",
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -13055,6 +13195,8 @@
     "growth_rate": "FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -13226,6 +13368,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -13400,6 +13544,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -13589,6 +13735,8 @@
     "held_items": [
       "GRASSY_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -13746,6 +13894,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -13934,6 +14084,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -14121,6 +14273,8 @@
       "KEBIA_BERRY",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -14327,6 +14481,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -14504,6 +14660,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -14725,6 +14883,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -14914,6 +15074,8 @@
     "held_items": [
       "RAZOR_FANG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -15102,6 +15264,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -15263,6 +15427,8 @@
     "held_items": [
       "WACAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -15446,6 +15612,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -15649,6 +15817,8 @@
       "CHOPLE_BERRY",
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -15821,6 +15991,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -16009,6 +16181,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -16093,6 +16267,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -16177,6 +16353,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -16257,6 +16435,8 @@
     "held_items": [
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -16450,6 +16630,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -16658,6 +16840,8 @@
       "POISON_BARB",
       "STICKY_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -16842,6 +17026,8 @@
       "POISON_BARB",
       "STICKY_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -17035,6 +17221,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -17224,6 +17412,8 @@
     "held_items": [
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -17404,6 +17594,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -17592,6 +17784,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -17759,6 +17953,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -17899,6 +18095,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -18114,6 +18312,8 @@
       "BLACK_GLASSES",
       "DEEP_SEA_TOOTH"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -18293,6 +18493,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -18390,6 +18592,8 @@
     "held_items": [
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -18561,6 +18765,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -18646,6 +18852,8 @@
     "held_items": [
       "LUM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -18846,6 +19054,8 @@
     "growth_rate": "SLOW",
     "height_m": 9.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -19035,6 +19245,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 3.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -19201,6 +19413,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -19404,6 +19618,8 @@
       "LUCKY_PUNCH",
       "OVAL_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -19650,6 +19866,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -19882,6 +20100,8 @@
     "held_items": [
       "CELL_BATTERY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -20058,6 +20278,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -20254,6 +20476,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -20443,6 +20667,8 @@
     "held_items": [
       "METRONOME"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -20586,6 +20812,8 @@
     "held_items": [
       "MIRACLE_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -20747,6 +20975,8 @@
     "held_items": [
       "MIRACLE_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -20893,6 +21123,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -21123,6 +21355,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -21319,6 +21553,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -21463,6 +21699,8 @@
     "held_items": [
       "LUM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -21643,6 +21881,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -21831,6 +22071,8 @@
       "CLEANSE_TAG",
       "COLBUR_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -22030,6 +22272,8 @@
       "DEEP_SEA_SCALE",
       "YELLOW_SHARD"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -22214,6 +22458,8 @@
       "CLEANSE_TAG",
       "COLBUR_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -22392,6 +22638,8 @@
     "held_items": [
       "CHESTO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -22545,6 +22793,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -22749,6 +22999,8 @@
       "BLUE_SHARD",
       "PEARL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -22877,6 +23129,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -23035,6 +23289,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -23214,6 +23470,8 @@
     "held_items": [
       "LIGHT_CLAY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -23463,6 +23721,8 @@
       "LEPPA_BERRY",
       "MOON_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -23668,6 +23928,8 @@
       "LEPPA_BERRY",
       "MOON_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -23937,6 +24199,8 @@
       "LEPPA_BERRY",
       "MOON_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -24120,6 +24384,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -24268,6 +24534,8 @@
       "BIG_PEARL",
       "PEARL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -24465,6 +24733,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -24633,6 +24903,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -24821,6 +25093,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -25028,6 +25302,8 @@
     "held_items": [
       "HONEY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -25136,6 +25412,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -25341,6 +25619,8 @@
     "held_items": [
       "MISTY_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -25552,6 +25832,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -25741,6 +26023,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 3.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -25929,6 +26213,8 @@
     "growth_rate": "FLUCTUATING",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -26128,6 +26414,8 @@
       "LUMINOUS_MOSS",
       "RED_SHARD"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -26333,6 +26621,8 @@
     "growth_rate": "FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -26463,6 +26753,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -26643,6 +26935,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -26795,6 +27089,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -26880,6 +27176,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -26972,6 +27270,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -27155,6 +27455,8 @@
     "held_items": [
       "CHERI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -27340,6 +27642,8 @@
     "held_items": [
       "ASPEAR_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 5,
@@ -27503,6 +27807,8 @@
     "held_items": [
       "BIG_ROOT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -27700,6 +28006,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -27865,6 +28173,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -28045,6 +28355,8 @@
     "growth_rate": "FLUCTUATING",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -28246,6 +28558,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -28451,6 +28765,8 @@
     "held_items": [
       "BLACK_SLUDGE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -28649,6 +28965,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -28819,6 +29137,8 @@
     "held_items": [
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -29001,6 +29321,8 @@
       "HARD_STONE",
       "RARE_BONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -29184,6 +29506,8 @@
     "held_items": [
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -29386,6 +29710,8 @@
     "held_items": [
       "ASPEAR_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -29587,6 +29913,8 @@
     "held_items": [
       "THICK_CLUB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -29792,6 +30120,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -29949,6 +30279,8 @@
     "growth_rate": "FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -30145,6 +30477,8 @@
     "held_items": [
       "HONEY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -30330,6 +30664,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -30496,6 +30832,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -30679,6 +31017,8 @@
     "held_items": [
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -30887,6 +31227,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -31016,6 +31358,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -31147,6 +31491,8 @@
     "held_items": [
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -31288,6 +31634,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -31474,6 +31822,8 @@
     "held_items": [
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -31668,6 +32018,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -31799,6 +32151,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -32017,6 +32371,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -32222,6 +32578,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -32419,6 +32777,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -32583,6 +32943,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -32775,6 +33137,8 @@
       "LEPPA_BERRY",
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -32931,6 +33295,8 @@
     "held_items": [
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -33073,6 +33439,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -33288,6 +33656,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -33496,6 +33866,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -33712,6 +34084,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -33920,6 +34294,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -34144,6 +34520,8 @@
       "ASPEAR_BERRY",
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -34342,6 +34720,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -34528,6 +34908,8 @@
     "held_items": [
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -34693,6 +35075,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 3.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -34900,6 +35284,8 @@
     "growth_rate": "SLOW",
     "height_m": 5.4,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -35092,6 +35478,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -35292,6 +35680,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -35516,6 +35906,8 @@
     "held_items": [
       "SOFT_SAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -35685,6 +36077,8 @@
       "METAL_POWDER",
       "QUICK_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -35766,6 +36160,8 @@
     "held_items": [
       "SHARP_BEAK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -35945,6 +36341,8 @@
     "held_items": [
       "SHARP_BEAK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -36102,6 +36500,8 @@
     "held_items": [
       "PASSHO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -36290,6 +36690,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -36419,6 +36821,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -36589,6 +36993,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -36753,6 +37159,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -36922,6 +37330,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -37097,6 +37507,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -37297,6 +37709,8 @@
       "DRAGON_FANG",
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -37479,6 +37893,8 @@
       "DRAGON_FANG",
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -37725,6 +38141,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -37910,6 +38328,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -38112,6 +38532,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -38298,6 +38720,8 @@
     "held_items": [
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -38478,6 +38902,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -38675,6 +39101,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -38778,6 +39206,8 @@
     "held_items": [
       "AIR_BALLOON"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -38993,6 +39423,8 @@
     "growth_rate": "FLUCTUATING",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -39191,6 +39623,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -39372,6 +39806,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -39529,6 +39965,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -39725,6 +40163,8 @@
     "held_items": [
       "DRAGON_FANG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -39921,6 +40361,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -40084,6 +40526,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -40246,6 +40690,8 @@
     "held_items": [
       "SOFT_SAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -40438,6 +40884,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -40651,6 +41099,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -40850,6 +41300,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -41022,6 +41474,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -41218,6 +41672,8 @@
       "KASIB_BERRY",
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -41443,6 +41899,8 @@
       "KASIB_BERRY",
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -41681,6 +42139,8 @@
       "KASIB_BERRY",
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -41861,6 +42321,8 @@
       "SHED_SHELL",
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -42025,6 +42487,8 @@
       "HARD_STONE",
       "RARE_BONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -42201,6 +42665,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -42369,6 +42835,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -42590,6 +43058,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -42746,6 +43216,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [],
     "overworld_behavior": {},
     "overworld_path": "",
@@ -42833,6 +43305,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -42996,6 +43470,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -43179,6 +43655,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -43344,6 +43822,8 @@
     "held_items": [
       "ELECTIRIZER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -43542,6 +44022,8 @@
     "held_items": [
       "ELECTIRIZER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -43752,6 +44234,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -43920,6 +44404,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -44102,6 +44588,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -44258,6 +44746,8 @@
     "held_items": [
       "ELECTIRIZER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -44445,6 +44935,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -44638,6 +45130,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -44841,6 +45335,8 @@
     "held_items": [
       "CHERI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -45025,6 +45521,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -45224,6 +45722,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -45419,6 +45919,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -45625,6 +46127,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -45866,6 +46370,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -46036,6 +46542,8 @@
     "growth_rate": "SLOW",
     "height_m": 20.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -46206,6 +46714,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -46404,6 +46914,8 @@
     "held_items": [
       "PSYCHIC_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -46575,6 +47087,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -46778,6 +47292,8 @@
     "growth_rate": "SLOW",
     "height_m": 10.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -46921,6 +47437,8 @@
     "held_items": [
       "CHESTO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -47138,6 +47656,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 3.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -47318,6 +47838,8 @@
     "held_items": [
       "STICK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -47484,6 +48006,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -47615,6 +48139,8 @@
     "held_items": [
       "SHARP_BEAK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -47800,6 +48326,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -47930,6 +48458,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -48106,6 +48636,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -48312,6 +48844,8 @@
     "held_items": [
       "STICKY_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -48479,6 +49013,8 @@
     "held_items": [
       "STICKY_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -48683,6 +49219,8 @@
     "held_items": [
       "RINDO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -48850,6 +49388,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -49032,6 +49572,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -49167,6 +49709,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -49302,6 +49846,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -49437,6 +49983,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -49572,6 +50120,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -49698,6 +50248,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -49868,6 +50420,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -50095,6 +50649,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -50271,6 +50827,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -50428,6 +50986,8 @@
     "held_items": [
       "WACAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -50619,6 +51179,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -50789,6 +51351,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -50959,6 +51523,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -51129,6 +51695,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -51299,6 +51867,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -51463,6 +52033,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -51623,6 +52195,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -51783,6 +52357,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -51943,6 +52519,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -52103,6 +52681,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -52277,6 +52857,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -52497,6 +53079,8 @@
     "held_items": [
       "MIRACLE_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -52673,6 +53257,8 @@
       "BIG_MUSHROOM",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -52833,6 +53419,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -53033,6 +53621,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -53245,6 +53835,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -53435,6 +54027,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -53620,6 +54214,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -53799,6 +54395,8 @@
     "held_items": [
       "BABIRI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -54020,6 +54618,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -54203,6 +54803,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -54377,6 +54979,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -54578,6 +55182,8 @@
     "held_items": [
       "HABAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -54747,6 +55353,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -55067,6 +55675,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -55256,6 +55866,8 @@
       "NUGGET",
       "SILK_SCARF"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -55458,6 +56070,8 @@
     "held_items": [
       "HABAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -55647,6 +56261,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -55897,6 +56513,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -56087,6 +56705,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -56254,6 +56874,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -56451,6 +57073,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -56689,6 +57313,8 @@
     "held_items": [
       "EVERSTONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -56878,6 +57504,8 @@
     "held_items": [
       "HABAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -57048,6 +57676,8 @@
       "EVERSTONE",
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -57237,6 +57867,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -57429,6 +58061,8 @@
     "growth_rate": "SLOW",
     "height_m": 4.5,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -57627,6 +58261,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -57850,6 +58486,8 @@
       "BABIRI_BERRY",
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -58062,6 +58700,8 @@
     "held_items": [
       "CHERI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -58205,6 +58845,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.2,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -58384,6 +59026,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -58576,6 +59220,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -58795,6 +59441,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -58973,6 +59621,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -59146,6 +59796,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -59342,6 +59994,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -59507,6 +60161,8 @@
     "held_items": [
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -59675,6 +60331,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -59890,6 +60548,8 @@
       "EVERSTONE",
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -60080,6 +60740,8 @@
     "held_items": [
       "LIGHT_CLAY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -60277,6 +60939,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -60490,6 +61154,8 @@
     "held_items": [
       "LIGHT_CLAY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -60705,6 +61371,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -60919,6 +61587,8 @@
     "held_items": [
       "SHED_SHELL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -61072,6 +61742,8 @@
     "held_items": [
       "DEEP_SEA_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -61256,6 +61928,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -61409,6 +62083,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -61604,6 +62280,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -61813,6 +62491,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -62002,6 +62682,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -62210,6 +62892,8 @@
     "growth_rate": "FAST",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -62417,6 +63101,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -62602,6 +63288,8 @@
       "EVERSTONE",
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -62777,6 +63465,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -62947,6 +63637,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -63164,6 +63856,8 @@
       "BLACK_SLUDGE",
       "NUGGET"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -63367,6 +64061,8 @@
     "held_items": [
       "BLACK_SLUDGE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -63551,6 +64247,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -63758,6 +64456,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -63924,6 +64624,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -64080,6 +64782,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.5,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -64297,6 +65001,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -64507,6 +65213,8 @@
     "held_items": [
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -64705,6 +65413,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -64893,6 +65603,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -65043,6 +65755,8 @@
       "PERSIM_BERRY",
       "TANGA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -65257,6 +65971,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -65436,6 +66152,8 @@
     "held_items": [
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -65618,6 +66336,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -65800,6 +66520,8 @@
     "growth_rate": "SLOW",
     "height_m": 5.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -66002,6 +66724,8 @@
     "growth_rate": "SLOW",
     "height_m": 6.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -66235,6 +66959,8 @@
     "held_items": [
       "RAZOR_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -66376,6 +67102,8 @@
       "LUCKY_PUNCH",
       "OVAL_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -66527,6 +67255,8 @@
     "held_items": [
       "KINGS_ROCK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -66739,6 +67469,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -66892,6 +67624,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -67069,6 +67803,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -67224,6 +67960,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -67429,6 +68167,8 @@
     "held_items": [
       "KINGS_ROCK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -67646,6 +68386,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -67866,6 +68608,8 @@
     "held_items": [
       "FLAME_ORB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -68058,6 +68802,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -68248,6 +68994,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -68454,6 +69202,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -68633,6 +69383,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -68831,6 +69583,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -69018,6 +69772,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -69190,6 +69946,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -69392,6 +70150,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -69606,6 +70366,8 @@
     "held_items": [
       "BLACK_BELT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -69818,6 +70580,8 @@
     "held_items": [
       "BLACK_BELT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -70015,6 +70779,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -70188,6 +70954,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -70356,6 +71124,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -70584,6 +71354,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -70782,6 +71554,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -70975,6 +71749,8 @@
     "held_items": [
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -71140,6 +71916,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -71345,6 +72123,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -71528,6 +72308,8 @@
     "held_items": [
       "SACRED_ASH"
     ],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -71659,6 +72441,8 @@
     "held_items": [
       "DEEP_SEA_TOOTH"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -71826,6 +72610,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -72065,6 +72851,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -72277,6 +73065,8 @@
     "held_items": [
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -72446,6 +73236,8 @@
     "held_items": [
       "BRIGHT_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -72635,6 +73427,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -72796,6 +73590,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -73015,6 +73811,8 @@
     "growth_rate": "FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -73178,6 +73976,8 @@
     "growth_rate": "FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -73353,6 +74153,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -73560,6 +74362,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -73754,6 +74558,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -73938,6 +74744,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -74138,6 +74946,8 @@
     "held_items": [
       "RAZOR_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -74260,6 +75070,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -74455,6 +75267,8 @@
       "MOON_STONE",
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -74692,6 +75506,8 @@
     "held_items": [
       "STAR_PIECE"
     ],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -74905,6 +75721,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -75144,6 +75962,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -75320,6 +76140,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -75502,6 +76324,8 @@
     "held_items": [
       "ASPEAR_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -75730,6 +76554,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -75908,6 +76734,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -76122,6 +76950,8 @@
     "held_items": [
       "TWISTED_SPOON"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -76304,6 +77134,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -76389,6 +77221,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -76611,6 +77445,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -76773,6 +77609,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -76958,6 +77796,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -77173,6 +78013,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -77377,6 +78219,8 @@
     "held_items": [
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -77563,6 +78407,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -77765,6 +78611,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -77973,6 +78821,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -78147,6 +78997,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -78325,6 +79177,8 @@
     "growth_rate": "FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -78507,6 +79361,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -78675,6 +79531,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -78875,6 +79733,8 @@
     "held_items": [
       "SMOKE_BALL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -79056,6 +79916,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -79224,6 +80086,8 @@
     "held_items": [
       "RAZOR_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -79374,6 +80238,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -79560,6 +80426,8 @@
     "held_items": [
       "METRONOME"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -79652,6 +80520,8 @@
     "held_items": [
       "METRONOME"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -79833,6 +80703,8 @@
     "held_items": [
       "BLACK_GLASSES"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -80034,6 +80906,8 @@
     "held_items": [
       "BLACK_GLASSES"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -80264,6 +81138,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -80427,6 +81303,8 @@
     "growth_rate": "SLOW",
     "height_m": 4.5,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -80609,6 +81487,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -80815,6 +81695,8 @@
     "held_items": [
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -81019,6 +81901,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -81203,6 +82087,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -81412,6 +82298,8 @@
       "DEEP_SEA_SCALE",
       "YELLOW_SHARD"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -81610,6 +82498,8 @@
     "held_items": [
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -81817,6 +82707,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -81998,6 +82890,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -82187,6 +83081,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -82408,6 +83304,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -82627,6 +83525,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -82865,6 +83765,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -83041,6 +83943,8 @@
     "growth_rate": "FAST",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -83238,6 +84142,8 @@
     "growth_rate": "FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -83411,6 +84317,8 @@
     "held_items": [
       "LAGGING_TAIL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -83602,6 +84510,8 @@
     "held_items": [
       "LAGGING_TAIL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -83775,6 +84685,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -83972,6 +84884,8 @@
     "held_items": [
       "BIG_ROOT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -84149,6 +85063,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -84360,6 +85276,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -84539,6 +85457,8 @@
       "POTION",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -84755,6 +85675,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -84939,6 +85861,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -85123,6 +86047,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -85323,6 +86249,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -85525,6 +86453,8 @@
       "CHOPLE_BERRY",
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -85724,6 +86654,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -85896,6 +86828,8 @@
     "held_items": [
       "CHESTO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -86077,6 +87011,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -86351,6 +87287,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -86503,6 +87441,8 @@
     "growth_rate": "SLOW",
     "height_m": 5.2,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -86717,6 +87657,8 @@
     "held_items": [
       "RINDO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -86878,6 +87820,8 @@
     "growth_rate": "SLOW",
     "height_m": 4.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -87089,6 +88033,8 @@
       "MOON_STONE",
       "STARDUST"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -87302,6 +88248,8 @@
     "held_items": [
       "MIRACLE_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -87494,6 +88442,8 @@
     "held_items": [
       "HEART_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -87668,6 +88618,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -87840,6 +88792,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -88023,6 +88977,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -88219,6 +89175,8 @@
     "held_items": [
       "FOCUS_BAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -88406,6 +89364,8 @@
     "held_items": [
       "FOCUS_BAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -88586,6 +89546,8 @@
     "held_items": [
       "FOCUS_BAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -88767,6 +89729,8 @@
       "MAGMARIZER",
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -88950,6 +89914,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -89131,6 +90097,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -89338,6 +90306,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -89444,6 +90414,8 @@
       "MAGMARIZER",
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -89641,6 +90613,8 @@
     "held_items": [
       "MAGMARIZER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -89848,6 +90822,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -90035,6 +91011,8 @@
       "MAGNET",
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -90222,6 +91200,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -90437,6 +91417,8 @@
     "held_items": [
       "BLACK_BELT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -90627,6 +91609,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -90835,6 +91819,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -91023,6 +92009,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -91202,6 +92190,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -91397,6 +92387,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -91595,6 +92587,8 @@
     "held_items": [
       "PAYAPA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -91805,6 +92799,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -91981,6 +92977,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -92130,6 +93128,8 @@
     "held_items": [
       "MIRACLE_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -92342,6 +93342,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -92523,6 +93525,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -92704,6 +93708,8 @@
     "growth_rate": "FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -92910,6 +93916,8 @@
     "held_items": [
       "THICK_CLUB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -93107,6 +94115,8 @@
     "held_items": [
       "THICK_CLUB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -93255,6 +94265,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -93489,6 +94501,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -93681,6 +94695,8 @@
     "held_items": [
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -93855,6 +94871,8 @@
       "IRON_BALL",
       "OCCA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -94069,6 +95087,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -94296,6 +95316,8 @@
     "held_items": [
       "TWISTED_SPOON"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -94494,6 +95516,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -94674,6 +95698,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -94845,6 +95871,8 @@
     "held_items": [
       "STAR_PIECE"
     ],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -95055,6 +96083,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -95173,6 +96203,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -95394,6 +96426,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -95628,6 +96662,8 @@
       "NUGGET",
       "QUICK_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -95810,6 +96846,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -96020,6 +97058,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -96229,6 +97269,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -96429,6 +97471,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -96507,6 +97551,8 @@
     "held_items": [
       "LUM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -96907,6 +97953,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -97164,6 +98212,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -97358,6 +98408,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -97563,6 +98615,8 @@
     "held_items": [
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -97765,6 +98819,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -97908,6 +98964,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 6.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -98123,6 +99181,8 @@
     "held_items": [
       "MOOMOO_MILK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -98333,6 +99393,8 @@
     "held_items": [
       "LEPPA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -98434,6 +99496,8 @@
     "held_items": [
       "CHESTO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -98642,6 +99706,8 @@
     "held_items": [
       "CHESTO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -98819,6 +99885,8 @@
     "held_items": [
       "STAR_PIECE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -98957,6 +100025,8 @@
     "held_items": [
       "CELL_BATTERY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -99158,6 +100228,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -99330,6 +100402,8 @@
     "growth_rate": "FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -99487,6 +100561,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -99691,6 +100767,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -99892,6 +100970,8 @@
       "BIG_MUSHROOM",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -100061,6 +101141,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -100231,6 +101313,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -100404,6 +101488,8 @@
     "held_items": [
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -100554,6 +101640,8 @@
     "held_items": [
       "LEPPA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -100700,6 +101788,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -100874,6 +101964,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -101078,6 +102170,8 @@
     "held_items": [
       "LIGHT_CLAY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -101256,6 +102350,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -101437,6 +102533,8 @@
     "held_items": [
       "LIGHT_CLAY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -101610,6 +102708,8 @@
       "NUGGET",
       "TOXIC_ORB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -101804,6 +102904,8 @@
     "held_items": [
       "BLACK_SLUDGE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -102010,6 +103112,8 @@
     "held_items": [
       "LEFTOVERS"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -102225,6 +103329,8 @@
     "growth_rate": "FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -102430,6 +103536,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -102602,6 +103710,8 @@
     "growth_rate": "FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -102797,6 +103907,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -103019,6 +104131,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -103198,6 +104312,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.4,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -103418,6 +104534,8 @@
     "growth_rate": "FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -103559,6 +104677,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -103782,6 +104902,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -104019,6 +105141,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -104183,6 +105307,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -104336,6 +105462,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -104513,6 +105641,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -104682,6 +105812,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -104898,6 +106030,8 @@
     "held_items": [
       "SOFT_SAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -105051,6 +106185,8 @@
       "CHARCOAL",
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -105196,6 +106332,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -105401,6 +106539,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -105595,6 +106735,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -105783,6 +106925,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -106009,6 +107153,8 @@
       "HARD_STONE",
       "MAGNET"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -106217,6 +107363,8 @@
       "CHARCOAL",
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -106397,6 +107545,8 @@
     "held_items": [
       "POWER_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -106611,6 +107761,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -106831,6 +107983,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -107009,6 +108163,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -107193,6 +108349,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -107370,6 +108528,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -107573,6 +108733,8 @@
     "held_items": [
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -107738,6 +108900,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -107938,6 +109102,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -108124,6 +109290,8 @@
     "held_items": [
       "HONEY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -108306,6 +109474,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -108492,6 +109662,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -108665,6 +109837,8 @@
     "growth_rate": "SLOW",
     "height_m": 4.2,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -108862,6 +110036,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -109048,6 +110224,8 @@
       "PECHA_BERRY",
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -109233,6 +110411,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -109431,6 +110611,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -109682,6 +110864,8 @@
       "ORAN_BERRY",
       "RINDO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -109893,6 +111077,8 @@
       "OCCA_BERRY",
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -110101,6 +111287,8 @@
       "ORAN_BERRY",
       "PASSHO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -110316,6 +111504,8 @@
       "BIG_MUSHROOM",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -110469,6 +111659,8 @@
       "BIG_MUSHROOM",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -110626,6 +111818,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -110837,6 +112031,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -111028,6 +112224,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -111226,6 +112424,8 @@
       "LUCKY_EGG",
       "PRETTY_WING"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -111428,6 +112628,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -111615,6 +112817,8 @@
     "held_items": [
       "QUICK_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -111826,6 +113030,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -112020,6 +113226,8 @@
     "held_items": [
       "PASSHO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -112187,6 +113395,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -112374,6 +113584,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -112560,6 +113772,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -112733,6 +113947,8 @@
     "held_items": [
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -112880,6 +114096,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -113048,6 +114266,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -113223,6 +114443,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -113396,6 +114618,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -113565,6 +114789,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -113763,6 +114989,8 @@
       "LIGHT_BALL",
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -113989,6 +115217,8 @@
     "held_items": [
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -114166,6 +115396,8 @@
       "NEVER_MELT_ICE",
       "SOFT_SAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -114348,6 +115580,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -114521,6 +115755,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -114694,6 +115930,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -114896,6 +116134,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -115069,6 +116309,8 @@
     "held_items": [
       "CELL_BATTERY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -115258,6 +116500,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -115435,6 +116679,8 @@
     "held_items": [
       "KINGS_ROCK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -115597,6 +116843,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -115774,6 +117022,8 @@
     "held_items": [
       "KINGS_ROCK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -115955,6 +117205,8 @@
     "held_items": [
       "KINGS_ROCK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -116110,6 +117362,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -116288,6 +117542,8 @@
     "held_items": [
       "SHUCA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -116448,6 +117704,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -116584,6 +117842,8 @@
     "held_items": [
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -116762,6 +118022,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -116943,6 +118205,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -117137,6 +118401,8 @@
     "held_items": [
       "UP_GRADE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -117326,6 +118592,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -117471,6 +118739,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -117668,6 +118938,8 @@
     "held_items": [
       "PAYAPA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -117891,6 +119163,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -118068,6 +119342,8 @@
       "HARD_STONE",
       "MAGNET"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -118287,6 +119563,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -118486,6 +119764,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -118673,6 +119953,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -118881,6 +120163,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -119059,6 +120343,8 @@
     "held_items": [
       "CHERI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -119210,6 +120496,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -119396,6 +120684,8 @@
     "growth_rate": "FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -119550,6 +120840,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -119753,6 +121045,8 @@
     "held_items": [
       "CHARCOAL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -119939,6 +121233,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -120142,6 +121438,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -120351,6 +121649,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -120504,6 +121804,8 @@
     "held_items": [
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -120726,6 +122028,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -120880,6 +122184,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -121098,6 +122404,8 @@
     "held_items": [
       "TWISTED_SPOON"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -121304,6 +122612,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -121497,6 +122807,8 @@
     "held_items": [
       "SHUCA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -121653,6 +122965,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -121791,6 +123105,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -121995,6 +123311,8 @@
     "held_items": [
       "CHILAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -122164,6 +123482,8 @@
     "growth_rate": "SLOW",
     "height_m": 7.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -122380,6 +123700,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -122570,6 +123892,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -122717,6 +124041,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -122877,6 +124203,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.7,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -123074,6 +124402,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -123268,6 +124598,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -123477,6 +124809,8 @@
       "DEEP_SEA_SCALE",
       "GREEN_SHARD"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -123672,6 +125006,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -123819,6 +125155,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.2,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -124028,6 +125366,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -124257,6 +125597,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -124497,6 +125839,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -124698,6 +126042,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -124937,6 +126283,8 @@
     "held_items": [
       "HONEY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -125125,6 +126473,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -125331,6 +126681,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -125538,6 +126890,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -125721,6 +127075,8 @@
       "EVERSTONE",
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -125893,6 +127249,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -126044,6 +127402,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -126202,6 +127562,8 @@
       "ABSORB_BULB",
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -126355,6 +127717,8 @@
       "ABSORB_BULB",
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -126508,6 +127872,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -126682,6 +128048,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -126802,6 +128170,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -126922,6 +128292,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -127042,6 +128414,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -127162,6 +128536,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -127295,6 +128671,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -127476,6 +128854,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -127648,6 +129028,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -127856,6 +129238,8 @@
     "held_items": [
       "WIDE_LENS"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -128078,6 +129462,8 @@
       "DRAGON_FANG",
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -128294,6 +129680,8 @@
     "held_items": [
       "SMOKE_BALL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -128467,6 +129855,8 @@
     "held_items": [
       "SMOKE_BALL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -128685,6 +130075,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -128876,6 +130268,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -129072,6 +130466,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 3.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -129241,6 +130637,8 @@
     "held_items": [
       "BLACK_GLASSES"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -129442,6 +130840,8 @@
       "GRIP_CLAW",
       "QUICK_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -129646,6 +131046,8 @@
       "QUICK_CLAW",
       "SOFT_SAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -129864,6 +131266,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -130039,6 +131443,8 @@
       "BLACK_BELT",
       "EXPERT_BELT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -130223,6 +131629,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -130401,6 +131809,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -130503,6 +131913,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -130716,6 +132128,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -130919,6 +132333,8 @@
       "PECHA_BERRY",
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -131124,6 +132540,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -131281,6 +132699,8 @@
     "held_items": [
       "SHED_SHELL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -131504,6 +132924,8 @@
     "held_items": [
       "SHED_SHELL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -131726,6 +133148,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -131916,6 +133340,8 @@
     "held_items": [
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -132086,6 +133512,8 @@
     "held_items": [
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -132258,6 +133686,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -132416,6 +133846,8 @@
     "held_items": [
       "POWER_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -132604,6 +134036,8 @@
       "ASPEAR_BERRY",
       "MYSTIC_WATER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -132786,6 +134220,8 @@
       "PECHA_BERRY",
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -133004,6 +134440,8 @@
     "held_items": [
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -133191,6 +134629,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 3.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -133383,6 +134823,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -133565,6 +135007,8 @@
       "PERSIM_BERRY",
       "SHED_SHELL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -133765,6 +135209,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -133910,6 +135356,8 @@
     "held_items": [
       "DEEP_SEA_TOOTH"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -134104,6 +135552,8 @@
     "held_items": [
       "LUM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -134260,6 +135710,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -134451,6 +135903,8 @@
       "DRAGON_FANG",
       "DRAGON_SCALE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -134635,6 +136089,8 @@
       "BIG_PEARL",
       "PEARL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -134808,6 +136264,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -134970,6 +136428,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -135102,6 +136562,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -135227,6 +136689,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -135402,6 +136866,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -135593,6 +137059,8 @@
     "held_items": [
       "POWER_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -135770,6 +137238,8 @@
       "BIG_MUSHROOM",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -135953,6 +137423,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -136141,6 +137613,8 @@
       "KEBIA_BERRY",
       "TINY_MUSHROOM"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -136308,6 +137782,8 @@
       "BERRY_JUICE",
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -136510,6 +137986,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -136688,6 +138166,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -136891,6 +138371,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -136989,6 +138471,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -137128,6 +138612,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.3,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -137360,6 +138846,8 @@
       "ORAN_BERRY",
       "RINDO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -137512,6 +139000,8 @@
       "OCCA_BERRY",
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -137660,6 +139150,8 @@
       "ORAN_BERRY",
       "PASSHO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -137814,6 +139306,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -137955,6 +139449,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -138108,6 +139604,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -138264,6 +139762,8 @@
       "METAL_COAT",
       "SHARP_BEAK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -138458,6 +139958,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -138636,6 +140138,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -138838,6 +140342,8 @@
       "LEPPA_BERRY",
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -139047,6 +140553,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -139211,6 +140719,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -139378,6 +140888,8 @@
     "held_items": [
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -139582,6 +141094,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -139729,6 +141243,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -139932,6 +141448,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -140104,6 +141622,8 @@
     "held_items": [
       "SHED_SHELL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -140270,6 +141790,8 @@
     "held_items": [
       "KINGS_ROCK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -140510,6 +142032,8 @@
     "held_items": [
       "KINGS_ROCK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -140769,6 +142293,8 @@
       "KINGS_ROCK",
       "LAGGING_TAIL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -140998,6 +142524,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -141162,6 +142690,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -141345,6 +142875,8 @@
     "growth_rate": "FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -141431,6 +142963,8 @@
     "held_items": [
       "ASPEAR_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -141639,6 +143173,8 @@
       "GRIP_CLAW",
       "QUICK_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -141843,6 +143379,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -142022,6 +143560,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -142123,6 +143663,8 @@
       "CHESTO_BERRY",
       "LEFTOVERS"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -142410,6 +143952,8 @@
       "BABIRI_BERRY",
       "SNOWBALL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -142590,6 +144134,8 @@
     "held_items": [
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -142764,6 +144310,8 @@
     "growth_rate": "FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -142972,6 +144520,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -143111,6 +144661,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.4,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -143336,6 +144888,8 @@
     "held_items": [
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -143533,6 +145087,8 @@
       "STARDUST",
       "SUN_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -143768,6 +145324,8 @@
     "held_items": [
       "SHARP_BEAK"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -143921,6 +145479,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -144086,6 +145646,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -144186,6 +145748,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -144339,6 +145903,8 @@
     "growth_rate": "FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -144530,6 +146096,8 @@
     "held_items": [
       "CHESTO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -144717,6 +146285,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -144918,6 +146488,8 @@
       "PERSIM_BERRY",
       "TANGA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -145101,6 +146673,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -145292,6 +146866,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -145479,6 +147055,8 @@
     "growth_rate": "SLOW",
     "height_m": 5.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -145680,6 +147258,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -145859,6 +147439,8 @@
     "held_items": [
       "YACHE_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -146026,6 +147608,8 @@
     "held_items": [
       "YACHE_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -146192,6 +147776,8 @@
     "held_items": [
       "YACHE_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -146346,6 +147932,8 @@
       "STARDUST",
       "STAR_PIECE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -146558,6 +148146,8 @@
       "STARDUST",
       "STAR_PIECE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -146747,6 +148337,8 @@
     "held_items": [
       "METAL_COAT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -146929,6 +148521,8 @@
     "held_items": [
       "GRASSY_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -147090,6 +148684,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -147249,6 +148845,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -147453,6 +149051,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -147637,6 +149237,8 @@
     "held_items": [
       "SOFT_SAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -147836,6 +149438,8 @@
     "held_items": [
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -148033,6 +149637,8 @@
     "held_items": [
       "HARD_STONE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -148241,6 +149847,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -148438,6 +150046,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -148630,6 +150240,8 @@
     "held_items": [
       "COBA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -148805,6 +150417,8 @@
     "held_items": [
       "HONEY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -148964,6 +150578,8 @@
     "growth_rate": "ERRATIC",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -149147,6 +150763,8 @@
     "held_items": [
       "MENTAL_HERB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -149299,6 +150917,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -149496,6 +151116,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -149709,6 +151331,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -149873,6 +151497,8 @@
     "held_items": [
       "CHARTI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -150052,6 +151678,8 @@
       "ASPEAR_BERRY",
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -150224,6 +151852,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -150398,6 +152028,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -150600,6 +152232,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -150842,6 +152476,8 @@
     "held_items": [
       "CHARTI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -150998,6 +152634,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -151195,6 +152833,8 @@
     "held_items": [
       "MIRACLE_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -151346,6 +152986,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -151515,6 +153157,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -151652,6 +153296,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -151793,6 +153439,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -151930,6 +153578,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -152071,6 +153721,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -152285,6 +153937,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -152485,6 +154139,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -152676,6 +154332,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -152872,6 +154530,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -153043,6 +154703,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -153232,6 +154894,8 @@
     "growth_rate": "FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -153398,6 +155062,8 @@
       "BLACK_BELT",
       "EXPERT_BELT"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -153581,6 +155247,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -153802,6 +155470,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -153967,6 +155637,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -154162,6 +155834,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -154365,6 +156039,8 @@
     "held_items": [
       "ELECTRIC_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -154552,6 +156228,8 @@
     "growth_rate": "FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -154761,6 +156439,8 @@
     "growth_rate": "FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -154932,6 +156612,8 @@
     "growth_rate": "FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -155133,6 +156815,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -155322,6 +157006,8 @@
     "held_items": [
       "CHARCOAL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -155517,6 +157203,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -155728,6 +157416,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -155913,6 +157603,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -156109,6 +157801,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -156295,6 +157989,8 @@
     "held_items": [
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -156467,6 +158163,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -156659,6 +158357,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -156766,6 +158466,8 @@
     "held_items": [
       "BLACK_SLUDGE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -156973,6 +158675,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -157178,6 +158882,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -157389,6 +159095,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -157564,6 +159272,8 @@
     "held_items": [
       "SOFT_SAND"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -157741,6 +159451,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -157935,6 +159647,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -158146,6 +159860,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -158339,6 +160055,8 @@
       "NUGGET",
       "SILK_SCARF"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -158531,6 +160249,8 @@
     "held_items": [
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -158692,6 +160412,8 @@
     "held_items": [
       "GRASSY_SEED"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -158883,6 +160605,8 @@
     "held_items": [
       "CHARCOAL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -159100,6 +160824,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -159272,6 +160998,8 @@
       "PECHA_BERRY",
       "PERSIM_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -159441,6 +161169,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -159535,6 +161265,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -159663,6 +161395,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -159858,6 +161592,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -160001,6 +161737,8 @@
     "held_items": [
       "NUGGET"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -160260,6 +161998,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 2.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -160486,6 +162226,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -160623,6 +162365,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -160811,6 +162555,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -161039,6 +162785,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -161201,6 +162949,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -161277,6 +163027,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -161491,6 +163243,8 @@
       "ORAN_BERRY",
       "SITRUS_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -161690,6 +163444,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -161826,6 +163582,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -161962,6 +163720,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -162178,6 +163938,8 @@
     "held_items": [
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -162358,6 +164120,8 @@
     "held_items": [
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -162525,6 +164289,8 @@
     "held_items": [
       "NEVER_MELT_ICE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -162705,6 +164471,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -162946,6 +164714,8 @@
       "PECHA_BERRY",
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -163111,6 +164881,8 @@
       "SHED_SHELL",
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -163298,6 +165070,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -163457,6 +165231,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -163659,6 +165435,8 @@
     "held_items": [
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -163880,6 +165658,8 @@
     "held_items": [
       "DRAGON_FANG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -164065,6 +165845,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -164302,6 +166084,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -164441,6 +166225,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -164620,6 +166406,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -164808,6 +166596,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -164986,6 +166776,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -165177,6 +166969,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -165350,6 +167144,8 @@
     "held_items": [
       "BRIGHT_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -165526,6 +167322,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -165736,6 +167534,8 @@
     "held_items": [
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -165961,6 +167761,8 @@
     "held_items": [
       "MAGNET"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -166146,6 +167948,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -166294,6 +168098,8 @@
     "growth_rate": "SLOW",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -166491,6 +168297,8 @@
       "CHARCOAL",
       "RAWST_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -166690,6 +168498,8 @@
     "growth_rate": "FLUCTUATING",
     "height_m": 2.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -166872,6 +168682,8 @@
     "growth_rate": "FLUCTUATING",
     "height_m": 14.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -167067,6 +168879,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -167238,6 +169052,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -167423,6 +169239,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.1,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -167636,6 +169454,8 @@
       "GRIP_CLAW",
       "QUICK_CLAW"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -167863,6 +169683,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -167961,6 +169783,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.0,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -168127,6 +169951,8 @@
     "held_items": [
       "SMOKE_BALL"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -168322,6 +170148,8 @@
     "held_items": [
       "ABSORB_BULB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -168543,6 +170371,8 @@
       "PECHA_BERRY",
       "POISON_BARB"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -168709,6 +170539,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.9,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -168908,6 +170740,8 @@
     "held_items": [
       "CHESTO_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -169074,6 +170908,8 @@
       "MOON_STONE",
       "ORAN_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -169331,6 +171167,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -169461,6 +171299,8 @@
     "held_items": [
       "PRETTY_WING"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -169622,6 +171462,8 @@
     "growth_rate": "FAST",
     "height_m": 0.2,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -169790,6 +171632,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -169909,6 +171753,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -170117,6 +171963,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -170270,6 +172118,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -170447,6 +172297,8 @@
     "held_items": [
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -170592,6 +172444,8 @@
     "held_items": [
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -170737,6 +172591,8 @@
     "held_items": [
       "SILVER_POWDER"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -170894,6 +172750,8 @@
       "BRIGHT_POWDER",
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -170980,6 +172838,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -171087,6 +172947,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -171278,6 +173140,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -171480,6 +173344,8 @@
     "growth_rate": "SLOW",
     "height_m": 3.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -171671,6 +173537,8 @@
     "held_items": [
       "SPELL_TAG"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -171865,6 +173733,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -172064,6 +173934,8 @@
     "growth_rate": "FAST",
     "height_m": 0.3,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -172217,6 +174089,8 @@
     "held_items": [
       "WIDE_LENS"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -172389,6 +174263,8 @@
     "held_items": [
       "WIDE_LENS"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -172573,6 +174449,8 @@
     "held_items": [
       "PECHA_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -172731,6 +174609,8 @@
     "growth_rate": "SLOW",
     "height_m": 5.8,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -172934,6 +174814,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.8,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -173103,6 +174985,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -173288,6 +175172,8 @@
       "QUICK_CLAW",
       "SILK_SCARF"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -173485,6 +175371,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -173671,6 +175559,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -173874,6 +175764,8 @@
     "held_items": [
       "CHERI_BERRY"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -174028,6 +175920,8 @@
     "growth_rate": "SLOW",
     "height_m": 2.9,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -174230,6 +176124,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.5,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": true,
     "learnset": [
       {
         "level": 1,
@@ -174458,6 +176354,8 @@
       "POTION",
       "REVIVE"
     ],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -174637,6 +176535,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 1.6,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -174850,6 +176750,8 @@
     "growth_rate": "MEDIUM_SLOW",
     "height_m": 0.7,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -175048,6 +176950,8 @@
     "growth_rate": "MEDIUM_FAST",
     "height_m": 0.8,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -175202,6 +177106,8 @@
     "growth_rate": "SLOW",
     "height_m": 1.4,
     "held_items": [],
+    "is_legendary": false,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
@@ -175395,6 +177301,8 @@
     "growth_rate": "SLOW",
     "height_m": 5.0,
     "held_items": [],
+    "is_legendary": true,
+    "is_mythical": false,
     "learnset": [
       {
         "level": 1,
