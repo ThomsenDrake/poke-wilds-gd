@@ -227,6 +227,47 @@ def _workflow_job_blocks(text: str) -> dict[str, list[str]]:
     return blocks
 
 
+PR_ALWAYS_REPORT_GATES = {
+    ".github/workflows/repo-contracts.yml": ("static-contracts", "legibility"),
+    ".github/workflows/playtests-headless.yml": ("headless-gate",),
+}
+
+
+def pr_gate_always_reports_issues(root: Path) -> list[str]:
+    """Keep the PR gates reporting on every PR so they can be required checks.
+
+    A PR-level ``paths:`` filter leaves a required check pending forever on a
+    PR outside those paths. The PR trigger stays unfiltered; a ``changes`` job
+    matches the diff against the push paths and each gate skips (reports
+    success) only when that job explicitly says nothing matched.
+    """
+    issues: list[str] = []
+    for rel, gates in PR_ALWAYS_REPORT_GATES.items():
+        path = root / rel
+        if not path.exists():
+            issues.append(f"Missing PR gate workflow: {rel}")
+            continue
+        text = _active_yaml_text(path.read_text(encoding="utf-8"))
+        if _yaml_mapping_block(text, "  pull_request:") != ["  pull_request:"]:
+            issues.append(f"{rel} pull_request trigger must not filter paths or branches")
+        if "    paths:" not in _yaml_mapping_block(text, "  push:"):
+            issues.append(f"{rel} push trigger must list the gated paths")
+        if f"WORKFLOW_FILE: {rel}" not in text:
+            issues.append(f"{rel} changes job must read its own push paths")
+        jobs = _yaml_mapping_block(text, "jobs:")
+        for gate in gates:
+            block = _yaml_mapping_block("\n".join(jobs), f"  {gate}:")
+            if "    needs: changes" not in block or not any(
+                line.startswith("    if: ${{ !cancelled() && !github.event.repository.private"
+                                " && needs.changes.outputs.gated != 'false'")
+                for line in block
+            ):
+                issues.append(
+                    f"{rel} job {gate} must need changes and run unless it reports gated=false"
+                )
+    return issues
+
+
 def pokeapi_ci_cache_issues(root: Path) -> list[str]:
     """Keep CI freshness checks tied to the committed PokeAPI pin.
 
@@ -899,13 +940,14 @@ def playtest_release_workflow_issues(root: Path) -> list[str]:
         issues.append("Missing playtests-headless workflow")
     else:
         headless = _active_yaml_text(headless_path.read_text(encoding="utf-8"))
-        if headless.count('      - "export_presets.cfg"') < 2:
+        push_paths = _yaml_mapping_block(headless, "  push:")
+        if '      - "export_presets.cfg"' not in push_paths:
             issues.append(
-                "playtests-headless.yml must include export_presets.cfg on push and pull_request"
+                "playtests-headless.yml must include export_presets.cfg in push paths"
             )
-        if headless.count('      - "services/feedback-relay/**"') < 2:
+        if '      - "services/feedback-relay/**"' not in push_paths:
             issues.append(
-                "playtests-headless.yml must include services/feedback-relay/** on push and pull_request"
+                "playtests-headless.yml must include services/feedback-relay/** in push paths"
             )
     if "GITHUB_PRIVATE_KEY" in text:
         issues.append(
@@ -1512,6 +1554,7 @@ def run(root: Path | None = None, *, overdue_reviews: list[str] | None = None) -
     issues.extend(region_coverage_issues(root))
     issues.extend(core_tools_stdlib_issues(root))
     issues.extend(pokeapi_ci_cache_issues(root))
+    issues.extend(pr_gate_always_reports_issues(root))
     issues.extend(feedback_relay_deploy_issues(root))
     issues.extend(playtest_release_workflow_issues(root))
     issues.extend(public_release_workflow_issues(root))
