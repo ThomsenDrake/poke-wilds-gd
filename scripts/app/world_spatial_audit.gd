@@ -69,8 +69,15 @@ func audit_z_order(world, player, runtime, center: Vector2i, runner) -> Dictiona
 			break
 	# Phase 6 entity scan (entity_layer.gd exposes get_entity_sprite, the
 	# get_prop_sprite precedent): an off-convention sprite fails red exactly.
+	# Re-center at `center` before awaiting frames: the tall-prop loop above
+	# teleports the player away from `center`, and EntityLayer._live_entities()
+	# culls around `_player_tile()`, which otherwise drops edge sprites inside
+	# `center ± SAMPLE_RADIUS` and triggers a false-positive vacuous failure.
 	var layer := _entity_layer(player)
 	if layer != null and layer.has_method("get_entity_sprite"):
+		runner.teleport_player(world, player, runtime, center)
+		if runtime != null and runtime.has_method("note_player_step"):
+			runtime.note_player_step()
 		for _frame in range(4): # settle the presentation lerp onto the logic tiles
 			await (player as Node).get_tree().process_frame
 		var entities := 0
