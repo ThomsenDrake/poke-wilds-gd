@@ -73,10 +73,11 @@ jobs:
             echo "no push paths parsed from $WORKFLOW_FILE" >&2
             exit 1
           fi
-          changed="$(git diff --name-only "origin/$BASE_REF...HEAD")"
+          # -z: no path quoting; --no-renames: a move lists its source path too.
+          changed="$(mktemp)"
+          git diff --name-only --no-renames -z "origin/$BASE_REF...HEAD" > "$changed"
           gated=false
-          while IFS= read -r file; do
-            [ -n "$file" ] || continue
+          while IFS= read -r -d '' file; do
             for pattern in "${patterns[@]}"; do
               # Unquoted so the push-path glob matches; * also crosses "/".
               if [[ "$file" == $pattern ]]; then
@@ -84,7 +85,7 @@ jobs:
                 break 2
               fi
             done
-          done <<< "$changed"
+          done < "$changed"
           echo "gated=$gated" >> "$GITHUB_OUTPUT"
 
   headless-gate:
