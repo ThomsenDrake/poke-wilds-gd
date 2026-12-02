@@ -40,30 +40,119 @@ class GitHubBundle:
     sha256: str
 
 
-def resolve_report_id(report: str, *, urlopen=urllib.request.urlopen) -> str:
+def _github_token() -> str:
+    return (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+
+
+def _gh_http_error(stderr: bytes | str | None) -> str:
+    if not stderr:
+        return ""
+    text = stderr.decode("utf-8", errors="replace") if isinstance(stderr, bytes) else stderr
+    match = re.search(r"\bHTTP\s+(\d{3})\b", text)
+    return f"HTTP {match.group(1)}" if match else ""
+
+
+def _fetch_issue_http(
+    owner: str,
+    repo: str,
+    number: str,
+    *,
+    urlopen=open_no_redirect,
+    token: str | None = None,
+) -> object:
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": USER_AGENT}
+    auth_token = _github_token() if token is None else token.strip()
+    if auth_token:
+        headers["Authorization"] = f"Bearer {auth_token}"
+    request = urllib.request.Request(
+        "https://api.github.com/repos/%s/%s/issues/%s" % (owner, repo, number),
+        headers=headers,
+    )
+    try:
+        with urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise ValueError("GitHub issue lookup failed: HTTP %d" % exc.code) from exc
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("GitHub issue lookup failed") from exc
+
+
+def _fetch_issue_payload(
+    owner: str,
+    repo: str,
+    number: str,
+    *,
+    run=subprocess.run,
+    urlopen=None,
+    token: str | None = None,
+) -> object:
+    if urlopen is not None:
+        return _fetch_issue_http(owner, repo, number, urlopen=urlopen, token=token)
+    if token is not None and token.strip():
+        return _fetch_issue_http(owner, repo, number, urlopen=open_no_redirect, token=token)
+    command = [
+        "gh",
+        "api",
+        "--hostname",
+        "github.com",
+        f"repos/{owner}/{repo}/issues/{number}",
+    ]
+    try:
+        output = run(
+            command,
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=30,
+        ).stdout
+    except FileNotFoundError:
+        return _fetch_issue_http(owner, repo, number, urlopen=open_no_redirect, token=token)
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode == 4:
+            return _fetch_issue_http(owner, repo, number, urlopen=open_no_redirect, token=token)
+        detail = _gh_http_error(exc.stderr)
+        message = f"GitHub issue lookup failed: {detail}" if detail else "GitHub issue lookup failed"
+        raise ValueError(message) from exc
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError("GitHub issue lookup failed") from exc
+    try:
+        return json.loads(output.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("GitHub issue lookup failed") from exc
+
+
+def resolve_report_id(
+    report: str,
+    *,
+    urlopen=None,
+    run=subprocess.run,
+    token: str | None = None,
+) -> str:
     """Return a report UUID directly or resolve it from a public GitHub issue."""
-    return resolve_report(report, urlopen=urlopen)[0]
+    return resolve_report(report, urlopen=urlopen, run=run, token=token)[0]
 
 
-def resolve_report(report: str, repository: str | None = None, *, urlopen=open_no_redirect
-                   ) -> tuple[str, GitHubBundle | None]:
+def resolve_report(
+    report: str,
+    repository: str | None = None,
+    *,
+    urlopen=None,
+    run=subprocess.run,
+    token: str | None = None,
+) -> tuple[str, GitHubBundle | None]:
     if REPORT_ID.fullmatch(report):
         return report.lower(), None
     issue = ISSUE_URL.fullmatch(report)
     if not issue:
         raise ValueError("report must be a feedback report UUID or public GitHub issue URL")
-    request = urllib.request.Request(
-        "https://api.github.com/repos/%s/%s/issues/%s"
-        % (issue["owner"], issue["repo"], issue["number"]),
-        headers={"Accept": "application/vnd.github+json", "User-Agent": USER_AGENT},
+    payload = _fetch_issue_payload(
+        issue["owner"],
+        issue["repo"],
+        issue["number"],
+        run=run,
+        urlopen=urlopen,
+        token=token,
     )
-    try:
-        with urlopen(request, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        raise ValueError("GitHub issue lookup failed: HTTP %d" % exc.code) from exc
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise ValueError("GitHub issue lookup failed") from exc
     body = payload.get("body") if isinstance(payload, dict) else None
     markers = REPORT_MARKER.findall(body) if isinstance(body, str) else []
     if len(markers) != 1:
