@@ -20,6 +20,11 @@ const WorldEntityAudit := preload("res://scripts/app/world_entity_audit.gd")
 const SAMPLE_RADIUS := 20
 const SAMPLES_PER_CATEGORY := 4
 const MAX_FAILURES := 20
+# Pinned regression seed (Run 1 `entity_z_order_vacuous` seed, spawn (18, -3)):
+# its north-edge roamers sit at the edge of EntityLayer's culling band, so any
+# regression that drops the post-prop-scan re-center in world_spatial_audit.gd
+# fails deterministically instead of flaking on random wall-clock seeds.
+const SEED := 526080324
 # Biomes carrying the tall-grass encounter mechanic (biome_defs.gd); the
 # others encounter biome-wide by design and render no overlay.
 const TALL_GRASS_BIOMES := ["GRASSLAND", "FOREST", "SAVANNA"]
@@ -36,6 +41,11 @@ var _spatial_checked := 0
 func run(ctx: Dictionary) -> void:
 	_ctx = ctx
 	await get_tree().create_timer(0.2).timeout
+	var runtime := _runtime()
+	runtime.seed_for_smoke(SEED)
+	runtime.new_game(SEED)
+	_world().rebuild(runtime.get_world_seed())
+	_runner.resync_player_tile(_world(), _player(), runtime)
 	var center: Vector2i = _player().tile_position
 	var saved_chance: float = _player().encounter_chance
 	_player().encounter_chance = 0.0
@@ -57,6 +67,7 @@ func run(ctx: Dictionary) -> void:
 			"tiles_checked": _tiles_checked,
 			"movement_checked": _movement_checked,
 			"spatial_checked": _spatial_checked,
+			"seed": _runtime().get_world_seed(),
 			"failures": 0
 		})
 	else:

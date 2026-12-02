@@ -1572,6 +1572,7 @@ def run(root: Path | None = None, *, overdue_reviews: list[str] | None = None) -
     issues.extend(world_depth_rng_issues(root))
     issues.extend(craft_state_pin_issues(root))
     issues.extend(input_gate_world_pin_issues(root))
+    issues.extend(world_consistency_audit_pin_issues(root))
     issues.extend(godot_script_uid_issues(root))
     issues.extend(shot_numbering_issues(root))
     issues.extend(agent_surface_issues(root))
@@ -2073,6 +2074,96 @@ def input_gate_world_pin_issues(root: Path) -> list[str]:
             f"{INPUT_GATE_MENU_REL}: _find_cut_tile must return Vector2i.MAX "
             "on not-found ((0,0) is a real tile)"
         )
+    return issues
+
+
+WORLD_CONSISTENCY_AUDIT_REL = Path("scripts") / "app" / "world_consistency_audit.gd"
+WORLD_SPATIAL_AUDIT_REL = Path("scripts") / "app" / "world_spatial_audit.gd"
+
+
+def world_consistency_audit_pin_issues(root: Path) -> list[str]:
+    """world_consistency_audit must pin its world seed and re-center before the
+    entity z-order scan.
+
+    Without the world pin the audit rode the wall-clock boot seed, and without
+    re-centering at `center` after the tall-prop loop in `audit_z_order`,
+    `EntityLayer._live_entities()` culled north-edge sprites relative to the
+    displaced `_player_tile()`, causing false-positive `entity_z_order_vacuous`
+    failures on seeds like 526080324.
+    """
+    issues: list[str] = []
+    audit = root / WORLD_CONSISTENCY_AUDIT_REL
+    spatial = root / WORLD_SPATIAL_AUDIT_REL
+    if not audit.exists():
+        return [f"{WORLD_CONSISTENCY_AUDIT_REL} is missing"]
+    if not spatial.exists():
+        return [f"{WORLD_SPATIAL_AUDIT_REL} is missing"]
+
+    run_body = _gd_func_body(audit.read_text(encoding="utf-8"), "run")
+    if run_body is None:
+        issues.append(f"{WORLD_CONSISTENCY_AUDIT_REL}: run() is missing")
+    else:
+        seed_at = run_body.find("seed_for_smoke")
+        new_at = run_body.find("new_game")
+        rebuild_at = run_body.find("rebuild")
+        resync_at = run_body.find("resync_player_tile")
+        if seed_at < 0:
+            issues.append(
+                f"{WORLD_CONSISTENCY_AUDIT_REL}: run must call seed_for_smoke "
+                "(world_consistency_audit world pin)"
+            )
+        elif new_at < 0 or new_at < seed_at:
+            issues.append(
+                f"{WORLD_CONSISTENCY_AUDIT_REL}: run must call new_game after "
+                "seed_for_smoke (world_consistency_audit world pin)"
+            )
+        elif rebuild_at < 0 or rebuild_at < new_at:
+            issues.append(
+                f"{WORLD_CONSISTENCY_AUDIT_REL}: run must rebuild the view after "
+                "new_game (world_consistency_audit world pin)"
+            )
+        elif resync_at < 0 or resync_at < rebuild_at:
+            issues.append(
+                f"{WORLD_CONSISTENCY_AUDIT_REL}: run must resync_player_tile after "
+                "rebuild (world_consistency_audit world pin)"
+            )
+
+    z_body = _gd_func_body(spatial.read_text(encoding="utf-8"), "audit_z_order")
+    if z_body is None:
+        issues.append(f"{WORLD_SPATIAL_AUDIT_REL}: audit_z_order() is missing")
+    else:
+        layer_at = z_body.find("_entity_layer(")
+        recenter_at = (
+            z_body.find("teleport_player(world, player, runtime, center)", layer_at)
+            if layer_at >= 0 else -1
+        )
+        settle_at = z_body.find("process_frame", layer_at) if layer_at >= 0 else -1
+        scan_at = z_body.find('call("get_entity_sprite"', layer_at) if layer_at >= 0 else -1
+        if layer_at < 0:
+            issues.append(
+                f"{WORLD_SPATIAL_AUDIT_REL}: audit_z_order must resolve _entity_layer"
+            )
+        elif recenter_at < 0:
+            issues.append(
+                f"{WORLD_SPATIAL_AUDIT_REL}: audit_z_order must re-center player at "
+                "`center` via runner.teleport_player(world, player, runtime, center) "
+                "before the entity scan"
+            )
+        elif settle_at < 0 or recenter_at > settle_at:
+            issues.append(
+                f"{WORLD_SPATIAL_AUDIT_REL}: audit_z_order must re-center player at "
+                "`center` before awaiting process_frame settle"
+            )
+        elif scan_at < 0 or settle_at > scan_at:
+            issues.append(
+                f"{WORLD_SPATIAL_AUDIT_REL}: audit_z_order must settle frames before "
+                "scanning get_entity_sprite"
+            )
+        if "entity_z_order_vacuous" not in z_body:
+            issues.append(
+                f"{WORLD_SPATIAL_AUDIT_REL}: audit_z_order must retain the "
+                "`entity_z_order_vacuous` loud-fail guard"
+            )
     return issues
 
 

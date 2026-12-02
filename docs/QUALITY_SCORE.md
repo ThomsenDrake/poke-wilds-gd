@@ -7,6 +7,16 @@ Source paths: .github/workflows/feedback-relay-deploy.yml, .github/workflows/pla
 
 Scores use `0-3` where `3` means strong, mechanically supported coverage.
 
+world_consistency_audit re-center & seed pin (2026-12-02): `WorldSpatialAudit.audit_z_order`
+now re-centers the player at `center` (and syncs the runtime step window) after the
+tall-prop loop and before awaiting `EntityLayer` settle frames, preventing false-positive
+`entity_z_order_vacuous` failures when `_player_tile()` drifted away from `center` and
+`EntityLayer._live_entities()` culled north-edge sprites. `world_consistency_audit` now
+self-pins its world to the regression seed `526080324` (`seed_for_smoke` + `new_game` +
+view rebuild + avatar resync), and `check_repo_contracts.world_consistency_audit_pin_issues`
+refuses any drop of the pin, post-prop re-center, or vacuous guard. `app_bootstrap` scores
+unchanged: audit-scenario fix, not player-facing game behavior.
+
 New-game creation: `new_game_flow` verifies that the GO title and all summary
 text fit inside the confirmation plate, including a 10-digit custom seed.
 
